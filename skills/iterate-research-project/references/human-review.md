@@ -8,6 +8,17 @@ For each round, summarize what changed and why. Keep a compact note in `5-plan/r
 
 Before starting, make the division of work explicit. For example, the agent may check a pilot and prepare an error table. Once the table is ready, the researcher decides whether to expand the sample. Agree on the reminder channel and what can continue while waiting.
 
+## Testing an experimental setting
+
+The setting defines the comparison. A method trial asks how to solve the task under those conditions. A main experiment tests the agreed claim. A study can move between the first two as often as needed.
+
+1. Write down the assumption most likely to invalidate the comparison. Keep a short list of candidate settings in the plan. Use the project's version names or assign S1, S2 and so on within the study. Name what changes and what remains fixed. If both the setting and the method change, isolate them with a matched comparison or limit the conclusion to their combined effect.
+2. Choose the smallest authorized check that can distinguish the settings. Use development or synthetic examples, including a control. Agree on the budget, stop condition and consequences before inspecting results. Protect held-out data. Record failures and uncertainty. A smaller pilot can expose a problem without establishing full-scale feasibility.
+3. Show the researcher which question each setting answers, which appeared feasible and what remains untested. Ask for one decision on the setting and the scope of the next run. A previously confirmed setting can be cited directly. Keep a proposal pending until covered by approval. Send a reminder only under the [agreed notification policy](#email-reminders).
+4. At a change, keep old results with their setting. List what can still be compared, what can be recomputed from saved outputs, and which baselines or methods require fresh runs under the new conditions. Confirm the revision before proceeding. If a main result prompted the change, disclose that dependence and plan independent confirmation for any new claim.
+
+**Example.** A benchmark needs one complete batch in 10 minutes. A short pilot suggests 8 minutes, but a representative load leaves 12 of 100 requests unfinished. Report the missing 12. Compare keeping the deadline with a smaller workload against keeping the workload with a longer deadline. The first changes coverage, the second changes the time budget. Ask which constraint matters. Preserve the failure and avoid ranking methods on only the 88 completions.
+
 ## Choosing between methods
 
 A plan can be useful with several methods still in play. Keep the agreed parts fixed and name the one uncertainty that would most change the next step. For each candidate, describe why it might work and what observation would count against it. Give the researcher a small, concrete choice.

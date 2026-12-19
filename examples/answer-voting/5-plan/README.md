@@ -38,7 +38,7 @@ One answer against a vote of five.
 
 ### E1 · A split vote on Q13
 
-*2026-07-02 · P1 · Paused*
+*2026-07-02 · P1 · Paused · Setting S1*
 
 Two votes for A, two for B and one for C.
 
@@ -68,7 +68,7 @@ Try two rules on four invented lists.
 
 ### E2 · Order changed the winner
 
-*2026-07-02 · P2 · Checked*
+*2026-07-02 · P2 · Checked · Method S1*
 
 Same split, different winner under the first rule.
 
@@ -99,7 +99,7 @@ Keep all 20 and score abstentions as incorrect.
 
 ### E3 · Check all 20 pairs
 
-*2026-07-03 · P3 · Reviewed*
+*2026-07-03 · P3 · Reviewed · Main S2*
 
 Voting got one more right and introduced two errors.
 
@@ -154,7 +154,7 @@ Voting got one more right and introduced two errors.
 
 ### E1 · 第 13 题遇到平票
 
-*2026-07-02 · P1 · 暂停计分*
+*2026-07-02 · P1 · 暂停计分 · Setting S1*
 
 A、B 各得两票，C 得一票。
 
@@ -184,7 +184,7 @@ A、B 各得两票，C 得一票。
 
 ### E2 · 调换顺序，答案变了
 
-*2026-07-02 · P2 · 已核验*
+*2026-07-02 · P2 · 已核验 · Method S1*
 
 票数不变，答案却从 A 变成 B。
 
@@ -215,7 +215,7 @@ A、B 各得两票，C 得一票。
 
 ### E3 · 核对 20 道题的得失
 
-*2026-07-03 · P3 · 初步验证完成*
+*2026-07-03 · P3 · 初步验证完成 · Main S2*
 
 投票多答对 1 道，但引入了 2 个新错误。
 
@@ -272,7 +272,7 @@ A、B 各得两票，C 得一票。
 
 ### E1 · 13 問目で最多票が同数
 
-*2026-07-02 · P1 · 採点保留*
+*2026-07-02 · P1 · 採点保留 · Setting S1*
 
 A と B が各 2 票、C が 1 票でした。
 
@@ -302,7 +302,7 @@ A と B が各 2 票、C が 1 票でした。
 
 ### E2 · 順番で答えが変わった
 
-*2026-07-02 · P2 · 確認済み*
+*2026-07-02 · P2 · 確認済み · Method S1*
 
 票数は同じでも選択が A から B に変わりました。
 
@@ -333,7 +333,7 @@ A と B が各 2 票、C が 1 票でした。
 
 ### E3 · 20 問の変化を確認
 
-*2026-07-03 · P3 · 初期検証完了*
+*2026-07-03 · P3 · 初期検証完了 · Main S2*
 
 正解が 1 問増え、新たな誤りは 2 問でした。
 

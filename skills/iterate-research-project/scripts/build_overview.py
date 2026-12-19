@@ -13,6 +13,7 @@ SLOT = '<script id="research-path" type="application/json">'
 BLOCK = re.compile(r"^<!-- overview (en|zh-CN|ja) (\S+) -->\n(.*?)^<!-- /overview -->$", re.M | re.S)
 NODE = re.compile(r"^### ([IPE][1-9]\d*) · (.+)$")
 LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+TRIAL = re.compile(r"(Setting|Method|Main)(?: (S[1-9]\d*(?:/S[1-9]\d*)*))?")
 
 
 def evidence(line, directory):
@@ -49,7 +50,16 @@ def parse_node(lines, known, directory):
     if not heading or len(lines) < 7:
         raise ValueError(f"Incomplete node: {lines[0]}")
     key, title = heading.groups()
-    when, parents, status = lines[1].strip("*").split(" · ")
+    when, parents, status, *extra = lines[1].strip("*").split(" · ")
+    purpose = setting = ""
+    if extra:
+        match = TRIAL.fullmatch(extra[0])
+        if len(extra) != 1 or not key.startswith("E") or not match:
+            raise ValueError(f"{key}: only experiments accept Setting, Method or Main and optional S numbers")
+        purpose, setting = match.groups(default="")
+        ids = setting.split("/")
+        if len(ids) != len(set(ids)):
+            raise ValueError(f"{key}: repeated setting version")
     date.fromisoformat(when)
     refs = [] if parents == "-" else [s.strip() for s in parents.split(",")]
     if key in known or not status or len(set(refs)) != len(refs) or any(p not in known for p in refs):
@@ -63,7 +73,7 @@ def parse_node(lines, known, directory):
     if not (lines[3].startswith("- ") and lines[4].startswith("- ") and lines[-2].startswith("> ")):
         raise ValueError(f"{key}: supply two bullets and a discussion question")
     return dict(id=key, title=title, date=when, parents=refs, status=status,
-                summary=lines[2], basis=lines[3][2:], result=lines[4][2:],
+                purpose=purpose, setting=setting, summary=lines[2], basis=lines[3][2:], result=lines[4][2:],
                 table=comparison(lines[5:-2]), question=lines[-2][2:],
                 links=evidence(lines[-1], directory))
 
@@ -91,23 +101,31 @@ def read_index(index):
     if not versions or len(versions) != raw.count("<!-- overview ") or len(versions) != raw.count("<!-- /overview -->"):
         raise ValueError("Check the overview markers in the plan index")
     # Optional translations must describe the same research path.
-    shapes = {(v["current"], tuple((n["id"], n["date"], tuple(n["parents"]), tuple(
-        url for _, url in n["links"])) for n in v["nodes"])) for v in versions.values()}
+    def signature(node):
+        return (node["id"], node["date"], tuple(node["parents"]), node["purpose"],
+                node["setting"], tuple(url for _, url in node["links"]))
+
+    shapes = {(v["current"], tuple(map(signature, v["nodes"]))) for v in versions.values()}
     if len(shapes) != 1:
-        raise ValueError("Translations disagree on current node, IDs, parents, dates or evidence")
+        raise ValueError("Translations disagree on nodes, dates, parents, purposes, settings or evidence")
     return versions
 
 
-def build(root, check=False):
-    directory = root.resolve() / "5-plan"
-    output = directory / "overview.html"
-    versions = read_index(directory / "README.md")
+def render(index):
+    """Return the checked page without writing to the project."""
+    versions = read_index(index)
     payload = json.dumps(versions, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     template = TEMPLATE.read_text(encoding="utf-8")
     prefix, slot, rest = template.partition(SLOT)
     if not slot or "</script>" not in rest:
         raise ValueError("Missing overview template slot")
-    html = prefix + slot + payload + rest[rest.index("</script>"):]
+    return prefix + slot + payload + rest[rest.index("</script>"):]
+
+
+def build(root, check=False):
+    directory = root.resolve() / "5-plan"
+    output = directory / "overview.html"
+    html = render(directory / "README.md")
     if output.is_symlink():
         raise ValueError("Refusing to replace a linked overview")
     if output.exists():

@@ -18,6 +18,18 @@ Use the [plan index](../assets/project-template/5-plan/README.md) to summarize t
 
 Keep IDs stable. Never recycle IDs or replace an unsuccessful attempt with a later success. When E1 changes the design, add P2 with E1 as its parent. A pilot can lead to several surviving options. Record exactly what remains undecided. If two experiments inform P3, list both as parents. The page draws adjacent transitions and lists all relationships in the detail. Use the current ID to indicate where discussion or work should resume, even if newer records exist.
 
+## What did the attempt test?
+
+Keep the same E number. For a new experimental attempt add a fourth field to its italic line. Choose the purpose from the question the attempt addressed, independently of whether it passed.
+
+| Field | Purpose |
+| --- | --- |
+| `Setting S1` | Check whether the task, data, baseline, metric or budget permits a valid comparison. |
+| `Method S1` | Test a candidate mechanism or implementation under those conditions. |
+| `Main S2` | Evaluate the agreed claim under the confirmed setting. Keep failed main runs visible. |
+
+The optional suffix is a study's setting identifier, independent of its plan version. Use `Setting S1/S2` to compare two settings, or just `Setting` when the version is unknown. Keep the status separate. Record the decision, identifying versions and effects on old baselines in the linked plan. A type or version on a card never authorizes work. Old three-field lines, reviews and administrative records can stay untyped. Use the same codes across translations. The view translates the labels and includes them in discussion briefs.
+
 ## Index format
 
 Use one block in the project's language in `5-plan/README.md`. A blank project has a title, one-line description and `-` as the current ID. Replace that with the first actual node when the question is recorded. In the following fictional example the linked projects use the template's standard paths.
@@ -56,7 +68,7 @@ Compare the mean, median and mean of the fastest nine responses.
 
 ### E1 · One exceptional delay
 
-*2026-07-02 · P1 · Awaiting review*
+*2026-07-02 · P1 · Awaiting review · Method S1*
 
 The mean crossed 200 ms with one stall.
 
@@ -74,9 +86,9 @@ The mean crossed 200 ms with one stall.
 <!-- /overview -->
 ```
 
-The opening marker contains the language (`en`, `zh-CN` or `ja`) and current ID. Give the project a level-two heading and a single-line takeaway. For each node use a level-three heading with `ID · title`, then an italic line with `date · parents · status`. List earlier parent IDs separated by commas. Only an initial question has no parent (`-`). A plan follows a question, plan or experiment. Each experiment names the plan that authorized it.
+The opening marker contains the language (`en`, `zh-CN` or `ja`) and current ID. Give the project a level-two heading and a single-line takeaway. For each node use a level-three heading with `ID · title`, then an italic line with `date · parents · status`. Experiment lines may append ` · purpose` or ` · purpose S1`. List earlier parent IDs separated by commas. Only an initial question has no parent (`-`). A plan follows a question, plan or experiment. Each experiment names the plan that authorized it.
 
-Write one sentence for the map, two single-line bullets for context and consequence, an optional short Markdown table with two to four columns, one quoted discussion question and a line of space-separated Markdown links. The links must resolve inside the project, relative to the index. Use a safe summary for restricted evidence. The renderer checks file paths and embeds only the index text. It never reads the linked files. Optional translations repeat the block with matching IDs, dates, parents, evidence paths and current ID.
+Write one sentence for the map, two single-line bullets for context and consequence, an optional short Markdown table with two to four columns, one quoted discussion question and a line of space-separated Markdown links. The links must resolve inside the project, relative to the index. Use a safe summary for restricted evidence. The renderer checks file paths and embeds only the index text. It never reads the linked files. Optional translations repeat the block with matching IDs, dates, parents, experiment purposes, setting IDs, evidence paths and current ID.
 
 ## Refresh and check
 

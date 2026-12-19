@@ -10,7 +10,7 @@
 
 [![単一プロジェクト用スキル](https://img.shields.io/badge/Codex-research_skill-22665a)](./skills/iterate-research-project/SKILL.md) [![MIT ライセンス](https://img.shields.io/badge/license-MIT-335a94)](./LICENSE)
 
-![着想を話し合い、先行研究を調べ、手法と主要実験を決めます。設計に問題があれば計画に戻り、改訂版の承認後に検証を再開します。](./assets/research-loop.svg)
+![着想を話し合い、先行研究を調べ、実験設定、手法、主要実験を決めます。設計に問題があれば計画に戻り、改訂版の承認後に検証を再開します。](./assets/research-loop.svg)
 
 [研究の全体像](./examples/answer-voting/5-plan/overview.html?lang=ja) · [使い方](#start) · [確認例](#review) · [構成](#files) · [ChatGPT Bridge とメール](#tools) · [貢献](#contribute) · [複数プロジェクト](#portfolio)
 
@@ -23,7 +23,7 @@
 話してみると、気になるのは、もともと正解だった問題が多数決でどれほど不正解になるかでした。この違いで、調べる先行研究も実験で示す結果も変わります。
 
 1. **問いを確定する。** この会話や ChatGPT Bridge で相談を重ねます。仮の問いが決まると、Codex は過去の試行と公開研究を自ら調べ、共通点、相違点、調査の限界を[文献調査](./examples/answer-voting/3-paper/paper-survey/README.md)に残します。違いが曖昧なら研究者が根拠を見て判断し、研究の貢献や追試の意義を確認します。
-2. **今回の計画に合意する。** [`5-plan/plan.md`](./skills/iterate-research-project/assets/project-template/5-plan/plan.md) に**具体的な手法**と**主要実験**をまとめます。迷う部分は複数の候補を残します。予想が分かれる例を選び、予算、判定基準、停止条件を決めて、その小実験だけを承認できます。
+2. **今回の計画に合意する。** [計画](./skills/iterate-research-project/assets/project-template/5-plan/plan.md) に**実験設定、手法、主要実験**をまとめます。データ、ベースライン、指標、予算に不確かな点があれば、小実験で確かめます。設定と手法を交互に検証できます。費用、中止条件、結果に応じた判断を決め、主要実験の前に設定の版と実行範囲を確認します。
 3. **実験と検証を進める。** Codex は承認された範囲で作業し、指定の時点で根拠を示します。許可があればメールで一度通知します。小実験で除外できた手法と未決の点を整理し、選択が必要なときや設計に問題があれば**第 2 段階に戻り**、改訂版の承認後に影響のある手順から再開します。
 
 手法が計画どおりに実装され、主要な結果がすべて検証され、必要な確認が済めば初期検証は完了です。結果が仮説を支持するかは別に報告します。
@@ -70,6 +70,12 @@ $iterate-research-project を使い、5 回の回答で多数決を取る価値�
 > 「E2 に戻って、最初の手法を除外した理由を教えてください。この結果で P3 の判断を裏付けられますか。」
 
 E2 を選び、**この項目を相談**を押すと、前後の判断を含む相談文を編集してコピーできます。会話で番号を直接指定することもできます。Codex は元の資料に決定を記録してから、[目次](./examples/answer-voting/5-plan/README.md)を基に[ページを更新](./skills/iterate-research-project/references/research-overview.md)します。オフラインで利用できます。
+
+### 比較が成立するかを確かめる
+
+[投票の例](./examples/answer-voting/5-plan/README.md)では、**E1 · 実験設定 S1** で全問を採点できるか調べ、同票時の規則が決まっていないことに気づきます。**E2 · 手法の検証 S1** で架空の票を使って二つの規則を比較します。研究者が無回答を不正解とすることを承認した後、**E3 · 主要実験 S2** で元の 20 問を採点します。変わったのは採点規則だけなので、元の票を再利用できます。
+
+[設定を変える](./skills/iterate-research-project/references/human-review.md#testing-an-experimental-setting)たびに、既存のベースラインと結果について、比較可能か、再集計や再実行が必要か、別に報告するかを示します。
 
 ### 小実験で手法を選ぶ
 

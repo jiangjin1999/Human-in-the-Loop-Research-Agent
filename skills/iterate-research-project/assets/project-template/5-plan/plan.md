@@ -16,6 +16,19 @@ What would we learn, and why does it matter? Summarize the closest existing work
 
 **Ready to approve** · What can we learn in this round and where do we stop?
 
+### Experimental setting
+
+Which question must the comparison answer? Define the task, population, sampling and splits, time window, allowed inputs, baseline, unit of comparison, metric, denominator, missing cases and resource limits as applicable. Name the held-out material and when it may be opened.
+
+| Setting and status | What changes and what stays fixed | Small check, budget and stop rule | Evidence, decision and remaining uncertainty |
+| --- | --- | --- | --- |
+
+If open, compare settings on pilot material. Alternate with method tests as needed. If settled, cite the existing setting and its approval.
+
+**Before the main comparison** · Which version is confirmed, by whom, for which methods and scope? What makes this comparison fair? Link the decision and pilot evidence. Keep exploration out of the main results.
+
+**When a setting changes** · Preserve both versions and the reason. For each affected baseline and result, state whether it remains comparable, needs rescoring from saved outputs, needs a new run or stays separate. Record the first affected step and what waits for approval.
+
 ### Method
 
 Explain the proposed mechanism, assumptions and constraints. Describe the inputs, operations, expected outputs and how to recognize a mistake before it affects the comparison. Specify when any withheld labels or outcomes may be opened.
@@ -35,7 +48,7 @@ After the test, link the evidence and record what changed, which alternatives re
 
 Outline these while methods are open. Settle the relevant row before running it.
 
-| Claim to test | Data and scope | Comparison and controls | Metric and decision rule | Evidence required for a valid test |
+| Claim to test | Setting version, data and scope | Comparison and controls | Metric and decision rule | Evidence required for a valid test |
 | --- | --- | --- | --- | --- |
 
 Specify the denominator and how to handle missing or ambiguous outcomes. What result would support the claim? What would count against it?
@@ -51,7 +64,7 @@ For each human review point, name the trigger, the evidence to show, one decisio
 
 ## 3. Main results and initial validation
 
-Link the verified implementation, main results and required reviews. Which checks passed? Which targets were missed? State the conclusion and limits separately from execution status.
+Check the actual setting against the confirmed version. Link the verified implementation, main results and required reviews. Which checks passed? Which targets were missed? State the conclusion and limits separately from execution status.
 
 ## Next step and revisions
 

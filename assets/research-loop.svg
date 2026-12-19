@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="270" viewBox="0 0 1080 270" role="img" aria-labelledby="title desc">
   <title id="title">A research cycle with human review</title>
-  <desc id="desc">First discuss the idea and check prior work. Then confirm the method and main experiments. Test and review the evidence. If the design needs to change, revise and confirm the plan before resuming.</desc>
+  <desc id="desc">First discuss the idea and check prior work. Then confirm the experimental setting, method and main experiments. Test and review the evidence. If the design needs to change, revise and confirm the plan before resuming.</desc>
   <style>
     svg { --paper:#f7f7f2; --ink:#182d40; --faint:#cfd9d5; --rule:#768796; --blue:#2259a6; --teal:#007363; --gold:#ab4c24; --page:white }
     @media (prefers-color-scheme:dark) {
@@ -54,7 +54,7 @@
   </g>
   <g class="detail">
     <text x="180" y="186">Discuss and check prior work</text>
-    <text x="540" y="186">Compare candidate methods</text>
+    <text x="540" y="186">Test settings and methods</text>
     <text x="900" y="186">Review key results together</text>
   </g>
   <path class="flow teal" stroke-dasharray="5 6" d="M900 201v11q0 18-18 18H823m-206 0H558q-18 0-18-18v-11"/>

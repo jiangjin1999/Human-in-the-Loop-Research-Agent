@@ -46,4 +46,4 @@ Both rules pass the clear majority check. Only the first rule changes its answer
 
 **Researcher · July 2, fictional decision** · Yes, I approve v2 for all 20. Count unanswered questions separately too. Use the original answers.
 
-**Stage 3 · Resume.** Check the rule again on the original votes. Then open the key and score the same 20 questions. Keep the four invented lists out of the main results. [Result review](2026-07-03__pilot.md)
+**Stage 3 · Resume.** Check the rule again on the original votes. Then open the key and score the same 20 questions. Keep the four invented lists out of the main results. Record S1 as superseded. Under S2 the original 20 inputs and baseline still apply. The new rule affects scoring only. [Result review](2026-07-03__pilot.md)

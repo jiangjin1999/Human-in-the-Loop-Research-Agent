@@ -4,6 +4,12 @@
 
 **Approved July 2 for the same 20 questions.** The researcher wants to know how often voting corrects a mistake and how often it spoils a correct answer. This fictional pilot tests a known approach locally.
 
+## Experimental setting
+
+**S1 · Check the comparison.** Compare five votes to one label on the same 20 questions. Before scoring, check whether every row gives an unambiguous winner. Q13 exposed an undefined case. The key stayed closed.
+
+**S2 · Confirmed for these 20 questions.** Keep the questions, one baseline, five votes and denominator. Score unanswered votes as incorrect and count them separately. The [researcher approved this setting with the method](reviews/2026-07-02__split-vote.md#confirm-the-main-experiment). Reuse all original labels. No S1 scores exist to combine with S2. Keep the four method checks separate.
+
 ## Method selection
 
 **Fixed** · Same 20 questions, five votes, one baseline and equal weight for each vote.

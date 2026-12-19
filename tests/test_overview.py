@@ -31,6 +31,7 @@ class OverviewTests(unittest.TestCase):
     def test_starter_is_empty_and_portable(self):
         overview.build(self.root, check=True)
         self.assertEqual(self.data()["en"]["nodes"], [])
+        self.assertEqual(overview.render(self.index), self.page.read_text(encoding="utf-8"))
         self.page.unlink()
         overview.build(self.root)
         self.assertEqual(self.page.read_bytes(), overview.TEMPLATE.read_bytes())
@@ -84,6 +85,40 @@ A new draft only.
         self.assertEqual(data["current"], "P2")
         self.assertEqual([n["id"] for n in data["nodes"] if n["parents"] == ["P1"]], ["E1", "E2"])
         self.assertEqual(data["nodes"][-1]["parents"], ["E1", "E2"])
+
+    def test_versions_and_purpose_survive_each_translation(self):
+        editions = overview.read_index(EXAMPLE / "5-plan/README.md")
+        for edition in editions.values():
+            labels = {n["id"]: (n["purpose"], n["setting"]) for n in edition["nodes"]
+                      if n["id"].startswith("E")}
+            self.assertEqual(labels, {"E1": ("Setting", "S1"), "E2": ("Method", "S1"),
+                                      "E3": ("Main", "S2")})
+
+    def test_old_and_new_experiments_maintain_their_ids(self):
+        for suffix, expected in [("", ("", "")), (" · Setting", ("Setting", "")),
+                                 (" · Setting S1/S2", ("Setting", "S1/S2")),
+                                 (" · Main S3", ("Main", "S3"))]:
+            with self.subTest(suffix=suffix):
+                self.index.write_text(self.sample.replace(" · Method S1*", suffix + "*"), encoding="utf-8")
+                overview.build(self.root)
+                item = self.data()["en"]["nodes"][-1]
+                self.assertEqual((item["id"], item["parents"]), ("E1", ["P1"]))
+                self.assertEqual((item["purpose"], item["setting"]), expected)
+                self.assertEqual(item["status"], "Awaiting review")
+
+    def test_invalid_purposes_and_inconsistent_translations_preserve_page(self):
+        before = self.page.read_bytes()
+        translated = (EXAMPLE / "5-plan/README.md").read_text(encoding="utf-8")
+        variants = [self.sample.replace(" · Method S1*", f" · {label}*")
+                    for label in ("Other", "Main S0", "Setting S1/S1", "Method · Main")]
+        variants.append(self.sample.replace(" · - · Agreed*", " · - · Agreed · Main*"))
+        variants.extend(translated.replace(" · Main S2*", suffix, 1)
+                        for suffix in (" · Method S2*", " · Main S3*", "*"))
+        for variant in variants:
+            self.index.write_text(variant, encoding="utf-8")
+            with self.assertRaises(ValueError):
+                overview.build(self.root)
+            self.assertEqual(self.page.read_bytes(), before)
 
     def test_invalid_records_leave_the_old_view_intact(self):
         before = self.page.read_bytes()

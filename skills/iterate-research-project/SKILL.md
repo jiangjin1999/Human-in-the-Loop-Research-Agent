@@ -1,6 +1,6 @@
 ---
 name: iterate-research-project
-description: Guide one human-led research project from an idea through a prior-work search, method selection, quick experiments, main experiments, plan revisions and initial validation. Resume from evidence and request authorized reviews. 用于单项目科研讨论、已有工作检索、定题、制定计划、按节点执行和修订。
+description: Guide one human-led research project from an idea through a prior-work search, experimental design, method selection, quick experiments, main experiments, plan revisions and initial validation. Resume from evidence and request authorized reviews. 用于单项目科研讨论、已有工作检索、定题、探索实验设置、制定计划、按节点执行和修订。
 ---
 
 # Research with human review
@@ -25,8 +25,12 @@ Once the question is clear, **automatically check for prior work**. Search earli
 
 Draft [the plan](assets/project-template/5-plan/plan.md) in `5-plan/`. Mark what is settled, what remains open and what can run now. The researcher can approve a round of small tests while the main experiments are still provisional.
 
+- **Experimental setting.** Define the task, population, splits, inputs, baseline, comparison unit, metrics and budget. Keep unresolved conditions open. [Test the setting](references/human-review.md#testing-an-experimental-setting) on permitted pilot material. A useful test might reveal that the baseline lacks fields, a window is too short, or an outcome cannot be measured. Alternate these checks with method trials when needed. For each test record what varies, what stays fixed, the decision rule and limits.
+
 - **Method.** Explain the mechanism, assumptions, inputs, outputs and critical checks. For unresolved parts, keep competing methods in play and find a case where their predictions differ. Propose a small, informative test with shared conditions, a budget, a stopping rule and a decision for each possible result. See [choosing between methods](references/human-review.md#choosing-between-methods).
 - **Main experiments.** Outline which comparison tests each claim. Before running it, settle the data, controls, evaluation, acceptance criteria and evidence to return. Separate a valid test from a favorable outcome.
+
+**Before the main experiment**, show the researcher the proposed setting, pilot evidence, remaining limitations and which comparisons it supports. Record the approved setting version and scope alongside the method and main experiment. A single decision can confirm all three. Honor existing approvals that cover the same conditions. Keep pilot observations separate from main evidence.
 
 Break these into executable steps. For each consequential method choice agree on an observable check, what the researcher wants to inspect, what waits and whether to send a reminder. Present the version and scope for confirmation. A question, draft or critique alone grants no execution authority.
 
@@ -38,15 +42,15 @@ Run only steps covered by the confirmed plan and the researcher's authorization.
 
 **After a small test**, report what it distinguishes, what remains uncertain and the cost of the next choice. Record the evidence in the study and the decision in the plan. If inconclusive, keep candidates open and propose a different test or stop. Follow a preapproved decision rule within its scope. Otherwise return to stage 2 to confirm the next round. Approval of a pilot alone never authorizes the main experiments.
 
-**Return to stage 2** if a check exposes a design problem or the agreed method, comparison or criteria need to change. Pause dependent work, preserve the original evidence and draft a revision in `5-plan/reviews/`. Explain what failed, why, the proposed change, reusable work and what must be repeated. After the researcher confirms the revision, update the active version, record the decision and resume stage 3 at the first affected step. If the question changes, revisit stage 1.
+**Return to stage 2** if a check exposes a design problem or the agreed setting, method, comparison or criteria need to change. Pause dependent work, preserve the original evidence and draft a revision in `5-plan/reviews/`. Explain the change and identify affected comparisons. Preserve the old setting. For each prior result and baseline, justify reuse, rescoring, a new run or a separate historical report. Compare like with like. Do not select settings for a favorable main result. After the researcher confirms the revision, update the active version, record the decision and resume stage 3 at the first affected step. If the question changes, revisit stage 1.
 
 **At a human review point**, explain what changed, show interpretable evidence, compare options, recommend a course and ask one concrete question. Send a reminder once through the configured channel when authorized. Hold the dependent steps until the researcher decides. Follow [the review procedure](references/human-review.md#when-a-checkpoint-is-reached) even after a restart.
 
-**Initial validation** requires a verified implementation, complete and checked main results and resolution of required reviews. State whether the agreed criteria were met and what the results support. Preserve negative findings and unmet targets. Never change the test to obtain a favorable result. Stop here. Stages 4 (supplementary analyses) and 5 (paper writing) are reserved.
+**Initial validation** requires a match to the approved setting, a verified implementation, complete and checked main results and resolution of required reviews. State whether the agreed criteria were met and what the results support. Preserve negative findings and unmet targets. Never change the test to obtain a favorable result. Stop here. Stages 4 (supplementary analyses) and 5 (paper writing) are reserved.
 
 ## Discuss the project from the overview
 
-Use the [research overview](references/research-overview.md) to discuss a specific question (I), plan (P) or experiment (E). Follow the researcher's reference to the evidence and explain how it affects the next decision. For example, “E2 ruled out the order-sensitive method, so P3 kept the other candidate.” A historical question never reopens the experiment by itself.
+Use the [research overview](references/research-overview.md) to discuss a specific question (I), plan (P) or experiment (E). For new experiments label the purpose `Setting`, `Method` or `Main` and cite the setting version when known. Keep older and administrative records unclassified when evidence is insufficient. Follow the researcher's reference to the evidence and explain how it affects the next decision. For example, “E2 ruled out the order-sensitive method, so P3 kept the other candidate.” A historical question never reopens the experiment by itself.
 
 New projects include `5-plan/overview.html`. After recording a meaningful choice, attempt or outcome, update the path in `5-plan/README.md` and [regenerate the page](references/research-overview.md#refresh-and-check). Keep earlier IDs and the link from each revision back to its evidence. Set the current ID to the node that needs attention. Respect existing layouts when adding this view to an older project.
 
@@ -54,7 +58,7 @@ New projects include `5-plan/overview.html`. After recording a meaningful choice
 
 | Record | Update |
 | --- | --- |
-| `5-plan/plan.md` | Confirmed question, method, main experiments, version, authority, checks and review points. Preserve reasons for revisions. |
+| `5-plan/plan.md` | Confirmed question, experimental setting, method, main experiments, version, authority, checks and review points. Preserve reasons for revisions. |
 | `5-plan/progress.md` | Prepend meaningful work with date, outcome, evidence link, unresolved issues and next step. |
 | `5-plan/milestones.md` | Append actual decisions, accepted stages, important negative results, pauses and changes of direction with date, version, effect and evidence. |
 | `5-plan/README.md` | Index the three files, discussion notes, reviews and study plans. Maintain the overview nodes here. |

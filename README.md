@@ -10,7 +10,7 @@ Bring an idea. Work with Codex to decide what to test, approve a plan and review
 
 [![Single project](https://img.shields.io/badge/Codex-research_skill-22665a)](./skills/iterate-research-project/SKILL.md) [![License MIT](https://img.shields.io/badge/license-MIT-335a94)](./LICENSE)
 
-![Discuss the idea and check prior work, agree on a method and main experiments, then test them. Return to the plan when a design problem appears.](./assets/research-loop.svg)
+![Discuss the idea and check prior work, agree on the setting, method and main experiments, then test them. Return to the plan when a design problem appears.](./assets/research-loop.svg)
 
 [Research overview](./examples/answer-voting/5-plan/overview.html) · [Start](#start) · [Review example](#review) · [Project files](#files) · [ChatGPT Bridge and email](#tools) · [Contribute](#contribute) · [Optional portfolio](#portfolio)
 
@@ -23,7 +23,7 @@ Bring an idea. Work with Codex to decide what to test, approve a plan and review
 A few turns later, the real concern emerges. How often would voting spoil a correct answer? That changes the search for earlier work and the results you want from an experiment.
 
 1. **Confirm the question.** Talk it through here or via ChatGPT Bridge. Once the idea is clear, Codex automatically checks earlier project attempts and public research. It records the closest work, differences and gaps in the [survey](./examples/answer-voting/3-paper/paper-survey/README.md). You judge uncertain overlap and confirm what the study could add or why a replication matters.
-2. **Confirm this round.** Put the **method** and **main experiments** in [`5-plan/plan.md`](./skills/iterate-research-project/assets/project-template/5-plan/plan.md). Keep several methods in play if needed. Ask for a case where their predictions differ, a budget and a stopping rule. You can approve just that small test.
+2. **Confirm this round.** Record the **experimental setting**, **method** and **main experiments** in [the plan](./skills/iterate-research-project/assets/project-template/5-plan/plan.md). Try a small test when the data, baseline, metric or budget is still in question. You can alternate setting and method tests. Agree on the budget, stopping rule and what each outcome changes. Confirm the setting and scope before the main experiment.
 3. **Run and verify.** Codex checks the approved steps and brings you evidence at agreed checkpoints, with one email per authorized reminder. A small test should show what it ruled out and what remains open. When you need to choose or a design problem arises, **return to stage 2**. After approval, resume at the first affected step.
 
 Initial validation closes when the method works as specified, the main results are complete and checked, and required reviews are resolved. Report separately whether the findings support the hypothesis.
@@ -51,7 +51,7 @@ Open Codex in your **research project folder**. For a new project, ask Codex to 
 ```text
 Use $iterate-research-project to discuss whether voting on five answers is worthwhile.
 Help me clarify the question, check prior work and agree on what we could learn.
-Once we agree, propose a quick test to distinguish candidate methods and outline the main experiments.
+Once we agree, propose a quick check of the setting or method and outline the main experiments.
 ```
 
 You can approve a single round while the method is open.
@@ -71,6 +71,12 @@ Open the [example overview](./examples/answer-voting/5-plan/overview.html) local
 > “Go back to E2. Why did we rule out the first method? Did the test justify P3?”
 
 Select E2 and choose **Discuss this node** to edit and copy a brief with the surrounding decisions. You can also cite the ID in conversation. Codex records decisions in the source files and [refreshes the overview](./skills/iterate-research-project/references/research-overview.md) from [the index](./examples/answer-voting/5-plan/README.md). The page works offline.
+
+### Does the comparison work?
+
+In the [voting example](./examples/answer-voting/5-plan/README.md), **E1 · Setting S1** checks whether every question has a scoreable answer. A split vote exposes a missing rule. **E2 · Method S1** tests two possible rules on invented votes. After the researcher approves how to handle missing answers, **E3 · Main S2** scores all 20 original questions. The votes are reusable because only the scoring rule changed.
+
+When a [setting changes](./skills/iterate-research-project/references/human-review.md#testing-an-experimental-setting), show which baselines and results still apply, which need rescoring or a new run and which belong in a separate comparison.
 
 ### Choosing a method with a small test
 

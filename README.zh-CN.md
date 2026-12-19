@@ -10,7 +10,7 @@
 
 [![单项目技能](https://img.shields.io/badge/Codex-research_skill-22665a)](./skills/iterate-research-project/SKILL.md) [![MIT 许可](https://img.shields.io/badge/license-MIT-335a94)](./LICENSE)
 
-![先讨论想法并查已有工作，再确认方法和主要实验。执行中发现设计问题，回到计划修订，确认后继续验证。](./assets/research-loop.svg)
+![先讨论想法并查已有工作，再确认实验设置、方法和主要实验。执行中发现设计问题，回到计划修订，确认后继续验证。](./assets/research-loop.svg)
 
 [研究总览](./examples/answer-voting/5-plan/overview.html?lang=zh-CN) · [快速开始](#start) · [审阅示例](#review) · [项目目录](#files) · [ChatGPT Bridge 与邮件](#tools) · [参与贡献](#contribute) · [多项目补充](#portfolio)
 
@@ -23,7 +23,7 @@
 聊过几轮才发现，你更在意的是投票会把多少原本答对的题改错。这个区别会改变查文献的方向，也会改变实验要交付的结果。
 
 1. **确认研究问题。** 先在当前对话或通过 ChatGPT Bridge 反复讨论。想法初步明确后，Codex 主动查项目里的旧尝试和公开研究，把重合点、差异和检索局限记入[文献调研](./examples/answer-voting/3-paper/paper-survey/README.md)。区分度存疑时，由你看证据判断。双方确认要回答的新问题或复现价值，再定题。
-2. **确认本轮计划。** 把**具体方法**和**主要实验**写入 [`5-plan/plan.md`](./skills/iterate-research-project/assets/project-template/5-plan/plan.md)。已定的部分写清楚，还拿不准的可以保留几种方法。让 AI 找一个最容易看出差别的情形，约定看什么结果、花多少成本、何时停。你可以只确认这轮小实验。
+2. **确认本轮计划。** 把**实验设置、具体方法和主要实验**写入[总计划](./skills/iterate-research-project/assets/project-template/5-plan/plan.md)。数据、基线、指标或预算拿不准时，先做一次小试。设置和方法可以交替探索。约定花多少、何时停、不同结果会怎样影响选择。主实验开始前，由你确认设置版本和执行范围。
 3. **执行和验证。** Codex 只做已确认的工作，到约定节点给你看证据，按授权发一次邮件。小实验做完，先说排除了什么、还分不清什么。需要取舍或发现设计问题，就**回到第 2 阶段**。计划修订确认后，从受影响的步骤继续。
 
 方法按计划实现、主要实验结果完整并经核验、必要的人工审阅完成，就可以结束初步验证。研究假设是否得到支持另行说明。
@@ -51,7 +51,7 @@ test ! -e "$HOME/.agents/skills/iterate-research-project" && \
 ```text
 用 $iterate-research-project 和我讨论，模型答五次再投票值不值得。
 先把我关心的问题聊清楚，看看以前谁做过、我们还能回答什么。
-确认题目后，列出候选方法，给出能快速区分它们的小实验和主要实验的大致方向。
+确认题目后，列出实验设置和方法的候选方案，给出能快速区分它们的小实验和主要实验的大致方向。
 ```
 
 如果还不想定下最终方案，可以这样确认本轮范围。
@@ -70,6 +70,12 @@ test ! -e "$HOME/.agents/skills/iterate-research-project" && \
 > “回到 E2。当时为什么排除了第一种规则？这次小试的结果足以支持 P3 吗？”
 
 选中 **E2 → 讨论这个节点**，可以编辑并复制一份带前后节点的讨论稿。你也可以直接在对话里引用编号。Codex 把决定记回原始材料后，从 [`5-plan/README.md`](./examples/answer-voting/5-plan/README.md) [刷新总览](./skills/iterate-research-project/references/research-overview.md)。本地页面无需启动服务。
+
+### 怎么知道实验设置是否合适？
+
+[投票示例](./examples/answer-voting/5-plan/README.md)里，**E1 · 实验设置 S1** 先检查每题能否计分，发现平票时规则不完整。**E2 · 方法探索 S1** 用虚构选票比较两种处理方法。研究者确认未答计错后，**E3 · 主要实验 S2** 才给原来的 20 道题计分。这次只改了计分规则，原始选票可以复用。
+
+每次[调整实验设置](./skills/iterate-research-project/references/human-review.md#testing-an-experimental-setting)，都要说明哪些基线和结果仍可比较，哪些要重算、重跑或分开报告。
 
 ### 一个小实验怎样帮你选方法
 

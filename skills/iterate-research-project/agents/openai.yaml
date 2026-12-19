@@ -1,4 +1,4 @@
 interface:
   display_name: "Human-in-the-Loop Research"
-  short_description: "Check prior work, agree on a method and test it"
-  default_prompt: "Use $iterate-research-project to clarify my idea, check prior work and confirm the question with me. Outline the main experiments. If methods are open, propose a quick test to help choose. Agree on the next round with me."
+  short_description: "Check prior work, refine the setting and test methods"
+  default_prompt: "Use $iterate-research-project to clarify my idea, check prior work and confirm the question with me. Outline the setting, method and main experiments. Propose a small test for any open choice. Confirm the setting before the main comparison. Agree on the next round with me."

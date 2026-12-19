@@ -41,6 +41,8 @@ Keep a study's question, hypothesis, inputs, code and configuration versions, ru
 
 A follow-up check can belong to the same study. A distinct question or an independently reproducible comparison deserves a separate record. Keep each run's inputs and results identifiable. Preserve earlier work when an assumption or metric changes.
 
+Include the experimental setting in the study record. Where a setting changes, keep the decision and its impact on previous baselines, scores and comparisons with the plan. See [setting checks](human-review.md#testing-an-experimental-setting).
+
 ## Sync levels
 
 | Change | Minimum useful update |

@@ -10,7 +10,7 @@
 The research question is still open.
 <!-- /overview -->
 
-Keep the overview block here. Use stable IDs for research questions (I), plans (P) and experiments (E). Link each attempt to its plan and each revision to the result that prompted it. Regenerate the page with the skill after a meaningful change.
+Keep the overview block here. Use stable IDs for research questions (I), plans (P) and experiments (E). For a new experiment, add its purpose and optional setting version to the metadata, for example `*2026-07-02 · P1 · Checked · Setting S1*`. Use `Method` for a method trial and `Main` for the agreed comparison. Link each attempt to its plan and each revision to the result that prompted it. Regenerate the page with the skill after a meaningful change.
 
 ## Discussions and review notes
 

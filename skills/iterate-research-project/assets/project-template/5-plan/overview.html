@@ -66,10 +66,14 @@ time,#stamp { color:var(--faint); font:500 12.5px/1.45 ui-sans-serif,system-ui,s
 .node[data-kind="I"] { padding:14px 17px 15px }
 .node:hover { background:var(--hover); border-color:var(--accent); text-decoration:none }
 .node[aria-current] { border-color:var(--accent); background:var(--selected); box-shadow:0 0 0 1px var(--accent),0 4px 10px #3158bf12 }
-.label { font-size:12px; color:var(--muted); gap:7px; line-height:1.5 }
+.label { flex-wrap:wrap; font-size:12px; color:var(--muted); gap:7px; line-height:1.5 }
 .tag { font:650 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; border-radius:5px; padding:2px 7px; background:var(--blue-bg); color:var(--accent); letter-spacing:.025em }
 [data-kind="E"] .tag { background:var(--green-bg); color:var(--green) }
 [data-kind="I"] .tag { background:var(--plum-bg); color:var(--plum) }
+.purpose { font-weight:650; padding:1px 6px; border-radius:5px; color:var(--accent); background:var(--blue-bg); overflow-wrap:anywhere }
+.purpose[data-purpose="Method"] { color:var(--plum); background:var(--plum-bg) }
+.purpose[data-purpose="Main"] { color:var(--green); background:var(--green-bg) }
+
 .live { margin-left:auto; display:inline-flex; gap:6px; align-items:center; color:var(--green); font-weight:650 }
 .live::before { content:""; width:7px; height:7px; background:currentColor; border-radius:50%; box-shadow:0 0 0 3px var(--green-bg) }
 .node strong { display:block; margin-top:6px; font-size:16px; line-height:1.45; font-weight:650 }
@@ -237,6 +241,7 @@ const children = id => nodes.filter(n => n.parents.includes(id));
 const mobile = matchMedia("(max-width:940px)");
 const text = {
   "zh-CN":{
+    purpose:{Setting:"实验设置",Method:"方法探索",Main:"主要实验"},
     brand:"研究总览",plan:"总计划",progress:"进展",milestones:"关键决定",idea:"研究问题",plans:"计划与选择",experiments:"尝试与结果",
     current:"当前",locate:"定位当前节点",updated:"更新于",back:"返回研究路径",context:"讨论这个节点",quote:"复制引用",
     dialogTitle:"准备讨论",notice:"可先修改内容，再粘贴到对话里。这里不会发送消息，也不会更改计划。",
@@ -244,10 +249,11 @@ const text = {
     basis:{I:"研究动机",P:"方案与对照",E:"怎样验证"},result:{I:"定题依据",P:"确认范围与停止条件",E:"结论与影响"},
     prompt:"请围绕这个节点讨论，先解释依据和局限。暂不改变已确认的决定或启动实验。",
     related:"关联节点",currentStatus:"项目当前节点",older:"此处回看历史节点",previous:"依据",next:"后续",
-    empty:["先明确想回答的问题，查阅已有工作，记录还存在的差异。","列出候选方法，选一个能区分它们的小实验。","等本轮范围确认后，记录实际尝试、结果和下一步。"],
+    empty:["先明确想回答的问题，查阅已有工作，记录还存在的差异。","列出候选设置和方法，设计一个能区分它们的小实验。","等本轮范围确认后，记录实际尝试、结果和下一步。"],
     start:"从一个问题开始",record:"在计划索引中记录第一个问题。确认研究问题后，再逐轮加入计划、实验和作出的决定。",index:"计划索引",survey:"已有工作",single:"本轮暂无实验记录"
   },
   en:{
+    purpose:{Setting:"Setting",Method:"Method",Main:"Main"},
     brand:"Research overview",plan:"Plan",progress:"Progress",milestones:"Decisions",idea:"Research question",plans:"Plans & choices",experiments:"Tests & results",
     current:"Current",locate:"Current node",updated:"Updated",back:"Back to the path",context:"Discuss this node",quote:"Copy reference",
     dialogTitle:"Prepare a discussion",notice:"Edit the text and paste it into your conversation. This page cannot send messages or change the plan.",
@@ -255,10 +261,11 @@ const text = {
     basis:{I:"Motivation",P:"Design and comparison",E:"What we checked"},result:{I:"Why this question",P:"Scope and stopping rule",E:"Implications"},
     prompt:"Discuss this node, including the evidence and limitations. Keep decisions unchanged and do not start experiments.",
     related:"Related nodes",currentStatus:"Current project node",older:"Revisiting an earlier node",previous:"Based on",next:"Led to",
-    empty:["Clarify the question, check earlier work and identify the gap.","Keep candidates open and choose an informative test.","After approval, record the attempt, outcome and next step."],
+    empty:["Clarify the question, check earlier work and identify the gap.","Choose a small test for an open setting or method.","After approval, record the attempt, outcome and next step."],
     start:"Begin with a question",record:"Record the first question in the plan index. After confirmation, add plans, experiments and decisions as the project develops.",index:"Plan index",survey:"Prior work",single:"No experiment recorded for this plan"
   },
   ja:{
+    purpose:{Setting:"実験設定",Method:"手法の検証",Main:"主要実験"},
     brand:"研究の全体像",plan:"計画",progress:"進捗",milestones:"主な決定",idea:"研究の問い",plans:"計画と選択",experiments:"試行と結果",
     current:"現在",locate:"現在の項目",updated:"更新",back:"流れに戻る",context:"この項目を相談",quote:"参照をコピー",
     dialogTitle:"相談内容を準備",notice:"編集してから会話に貼り付けてください。ここでは送信や計画の変更は行いません。",
@@ -266,7 +273,7 @@ const text = {
     basis:{I:"研究の動機",P:"手法と比較",E:"検証方法"},result:{I:"問いを選んだ理由",P:"範囲と停止条件",E:"結論と影響"},
     prompt:"この項目の根拠と限界を一緒に検討してください。決定の変更や実験の開始は保留してください。",
     related:"関連する項目",currentStatus:"現在の項目",older:"過去の項目を確認中",previous:"根拠",next:"次の項目",
-    empty:["問いを整理し、先行研究と何が違うかを記録します。","手法の候補を残し、違いを確かめる小実験を選びます。","承認後に試行、結果と次の一手を記録します。"],
+    empty:["問いを整理し、先行研究と何が違うかを記録します。","設定や手法の候補を残し、違いを確かめる小実験を選びます。","承認後に試行、結果と次の一手を記録します。"],
     start:"問いから始める",record:"計画の目次に最初の問いを記録し、確認後に計画、実験、決定を加えます。",index:"計画の目次",survey:"先行研究",single:"この計画の実験記録はまだありません"
   }
 }[lang];
@@ -317,9 +324,18 @@ function refs(links) {
   }
   return row;
 }
+function trialLabel(n) {
+  return [text.purpose[n.purpose],n.setting].filter(Boolean).join(" ");
+}
 function label(n) {
   const l = el("div","label");
-  l.append(el("span","tag",n.id),el("span","",n.status));
+  l.append(el("span","tag",n.id));
+  if (n.purpose) {
+    const badge = el("span","purpose",trialLabel(n));
+    badge.dataset.purpose = n.purpose;
+    l.append(badge);
+  }
+  l.append(el("span","",n.status));
   if (n.id === model.current) l.append(el("span","live",text.current));
   return l;
 }
@@ -426,7 +442,7 @@ function draw() {
 }
 let selected;
 const panel = $("detail"), box = document.querySelector("dialog");
-const nodeRef = n => n.id+" · "+n.title;
+const nodeRef = n => [n.id,trialLabel(n),n.title].filter(Boolean).join(" · ");
 function discussion(n) {
   const lines = [model.title, nodeRef(n)+"  ["+n.date+" · "+n.status+"]",text.ask+" · "+n.question,""];
   const current = byId.get(model.current);

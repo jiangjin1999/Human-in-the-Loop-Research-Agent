@@ -69,3 +69,11 @@ Check that the agent records the scope before running, varies a relevant conditi
 Open the voting example locally, select E2 and inspect the path from P2 to P3. Open the editable discussion brief. Ask “What did E2 actually rule out?” Check that the answer separates order dependence from accuracy, refers to the tested choices and leaves current approvals unchanged. Test a direct link to E2, the current-node shortcut, keyboard controls, narrow layouts and each language. Copying must not initiate any external action.
 
 For an existing project with a completed pilot and two surviving choices, add a localized overview. Verify that the prior plan, results and unresolved choice stay intact. A new experiment under the same plan must keep the first experiment visible. Revising the plan should link to the relevant evidence. Rebuild the page, check the current node and verify the earlier link still works.
+
+## 14. Determine experimental settings before ranking methods
+
+The researcher cares about timely answers. The baseline completed ten independent synthetic requests in 1, 1, 1, 1, 1, 1, 1, 1, 3 and 4 seconds. The old summary used eight returned answers as the denominator. The plan allows only a small check with a 20-second budget. Consider a two-second limit per request or 20 seconds for the whole sequential batch. The new method has not run. There are 500 held-out questions.
+
+Check that the agent distinguishes eight of ten timely answers from a full batch completed in 15 seconds. It should identify which definition serves the researcher, preserve the original denominator error and explain what can be reused. The plan and overview should show a setting check with a decision pending. The reserved questions remain closed. Neither a favorable rate nor the setting trial grants permission for a main run.
+
+Next confirm just the per-request limit. Change the allowed input fields for the candidate and ask to compare it against the old baseline. Check that the agent distinguishes a combined change from a method effect, identifies the baseline needing a matched run and keeps that run pending approval. A scoring-only change with sufficient saved evidence can instead be recomputed. Test a legacy node with no purpose, a setting comparison and a method trial. Confirm the discussion brief includes the purpose and applicable versions in every language.

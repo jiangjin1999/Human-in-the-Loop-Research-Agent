@@ -11,7 +11,9 @@ Write in the researcher's language. Assume they last saw the project at the prev
 
 ## 2. Confirm a plan for this round
 
-Write the [plan](5-plan/plan.md) around the **method** and **main experiments**. Separate settled decisions, open choices and the scope of this round. Explain how to check the method. Outline the comparison for each claim. Agree on the data, metrics and criteria before running the relevant experiment.
+In the [plan](5-plan/plan.md), separate the **experimental setting**, **method** and **main experiments**. Mark confirmed choices, open alternatives and this round's authorized scope. Define the task, samples, inputs, baseline, metrics, handling of missing outcomes and budget. For an uncertain setting, propose a small check on permitted pilot material. Record what changes, what stays fixed, the stop rule and what each outcome would mean. Alternate with method tests as needed.
+
+Before the main comparison, show evidence and limits, then record the researcher's confirmation of the setting version and scope. Honor existing approvals. If the setting changes, preserve prior evidence and specify which results and baselines remain comparable, need rescoring or fresh runs, or must stay separate. Confirm the revision before resuming. Label new experiment nodes `Setting`, `Method` or `Main` by purpose and include the setting version when known.
 
 When several methods are plausible, keep them open. Find a case where they predict different outcomes and propose a cheap test under the same conditions. Agree on the budget, stopping point and how to interpret each outcome, including an inconclusive one. A researcher can approve just this test. Break agreed work into steps. Tie each review to a method check, evidence, decision, reminder and work that waits. Record the version and scope.
 
