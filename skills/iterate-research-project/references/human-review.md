@@ -8,6 +8,17 @@ For each round, summarize what changed and why. Keep a compact note in `5-plan/r
 
 Before starting, make the division of work explicit. For example, the agent may check a pilot and prepare an error table. Once the table is ready, the researcher decides whether to expand the sample. Agree on the reminder channel and what can continue while waiting.
 
+## Choosing between methods
+
+A plan can be useful with several methods still in play. Keep the agreed parts fixed and name the one uncertainty that would most change the next step. For each candidate, describe why it might work and what observation would count against it. Give the researcher a small, concrete choice.
+
+1. Pick a case where the predictions differ. Try an existing example, a boundary case, a minimal counterexample or one controlled change before scaling up. Hold other conditions fixed. Include a case where all methods should agree to catch a broken check.
+2. Before running, specify the smallest useful data, time or cost limit, evidence to show and when to stop. Say which result would rule out a method, retain several or leave the question open. Ask for approval of just this round if the rest is undecided.
+3. Keep exploratory evidence distinct from the main evaluation. Respect any reserved test set. Report the result against the original rule, including failed or inconclusive tests. If several methods survive, keep them visible. A next test should resolve a remaining uncertainty. Avoid repeating a larger version of a test that cannot distinguish them.
+4. Link evidence and update the decision, open alternatives and next authorized step in `5-plan/`. Carry out a preauthorized branch when the agreed condition is met. When the researcher reserved the choice, show the trade-off, ask one question and wait on dependent work.
+
+For example, if votes should be independent of input order, use two permutations of the same split vote. Choosing the earliest tied label may flip the answer. Requiring three votes always abstains on that split. This test needs no answer key and can reveal order dependence. It cannot tell us which rule is more accurate.
+
 ## Discuss through ChatGPT Bridge
 
 When the user requests a ChatGPT discussion and a bridge such as `$chatgpt-research-bridge` is available, follow its routing and authorization rules. It is an optional local integration. A project can also use an ordinary discussion, or the researcher can paste in feedback.
@@ -19,6 +30,8 @@ When the user requests a ChatGPT discussion and a bridge such as `$chatgpt-resea
 5. If the bridge is unavailable or the target is ambiguous, leave a ready-to-share brief and continue local discussion. Report what actually reached the other conversation.
 
 ## When a checkpoint is reached
+
+Tie each checkpoint to a method assumption. For instance, test the voting rule on five answers before scoring. A 2–2–1 split leaves no winner under an unspecified tie policy. Explain which cases could change, show the competing rules and ask the researcher to choose. Keep scoring paused while revising the plan. Preserve the unscored answers. Apply the new rule only after confirmation and record the version with the results.
 
 A checkpoint needs a verifiable trigger, the evidence to present, a question, the work that waits, independent work and the agreed form of notice. Check the triggering evidence before asking for review. A proposed date or a job launch alone is insufficient for a results review.
 
@@ -37,11 +50,11 @@ This procedure runs when an agent works on the project. Installing a skill start
 
 ### Example reminder
 
-> **[Review requested] Answer voting · Expand the pilot?**
+> **[Review requested] Answer voting · Test the two rules first?**
 >
-> Should we review the five changed answers before adding more questions? On the same 20 illustrative questions, voting got 15 right and a single answer got 14 right. Voting corrected three answers and spoiled two, using five answers per question. I recommend checking those five changes first. Expansion is on hold. Please reply in the Answer voting task.
+> Two labels each got two votes and a third got one. Choosing the first tied label could depend on order. Requiring three votes would leave this item unanswered. May I check both rules on four invented vote lists without opening the answer key? Scoring is paused. Please reply in the Answer voting task.
 
-This example is synthetic. The underlying records should say whether the reminder was drafted, attempted, sent or still uncertain. Record the researcher's decision separately.
+This example is synthetic. Record delivery status and the researcher's decision separately.
 
 ## Communicating at other stages
 

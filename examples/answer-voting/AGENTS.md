@@ -2,17 +2,36 @@
 
 Write in the researcher's language. Assume they last saw the project at the previous decision. Explain enough for them to act without reading the chat history. Keep this file for durable working agreements. Record changing project state in [the plan](5-plan/README.md).
 
-## From an idea to a plan
+## 1. Confirm the research question
 
 - Ask what the researcher is trying to learn, why it matters and what previous work already rules out. Read existing material first. Reflect your understanding, point out the most consequential gap and ask a focused question. Revise the proposal as the researcher adds context.
 - For an agreed ChatGPT Bridge discussion, verify the intended conversation and share only the authorized material. Otherwise prepare a brief or discuss locally. Treat external replies as advice. Separate the researcher's decisions, evidence, proposals and unresolved questions.
-- Write the agreed goal, scope, steps, dependencies, outputs and acceptance checks in [plan.md](5-plan/plan.md). Identify what can proceed independently and where the researcher wants to review evidence. At each review point specify the trigger, evidence, decision, notification preference and work that must wait. An agreed plan can be executed within its authorized scope. A discussion draft cannot.
+- Once the researcher agrees on a provisional question, automatically check earlier project work, including failed attempts, and search public research with non-sensitive terms. Record dates, search scope, closest sources, overlap, differences and uncertainty in the [survey](3-paper/paper-survey/README.md). Report limited access and avoid novelty claims from a lack of matches.
+- If the question is already covered, narrow it or discuss the purpose of a replication. Recheck changes. When overlap is unclear, show the evidence and ask the researcher to judge. Until they confirm the question and its contribution, keep the proposal brief and defer detailed design unless requested.
+
+## 2. Confirm a plan for this round
+
+Write the [plan](5-plan/plan.md) around the **method** and **main experiments**. Separate settled decisions, open choices and the scope of this round. Explain how to check the method. Outline the comparison for each claim. Agree on the data, metrics and criteria before running the relevant experiment.
+
+When several methods are plausible, keep them open. Find a case where they predict different outcomes and propose a cheap test under the same conditions. Agree on the budget, stopping point and how to interpret each outcome, including an inconclusive one. A researcher can approve just this test. Break agreed work into steps. Tie each review to a method check, evidence, decision, reminder and work that waits. Record the version and scope.
+
+## 3. Execute and validate
+
+Work within the confirmed scope. After a small test, record what it ruled out, which alternatives remain and why. Follow any preapproved next step or return to stage 2. A small test alone cannot authorize or replace the main experiment. Check the method as it runs. If a design problem arises, pause affected steps, preserve evidence and return to stage 2. Draft the change, impact and restart point in `5-plan/reviews/`. After the researcher confirms the revised plan, record it and resume from the first affected step. Recover routine interruptions under the unchanged plan when safe.
+
+Finish initial validation when the implementation and complete main results have been checked and required reviews resolved. Report unmet criteria and negative findings honestly. Never adjust the test to get a positive result. Leave stages 4 (supplementary analyses) and 5 (paper writing) for later.
 
 ## Continue the work
 
-Read [the plan](5-plan/plan.md), [latest progress](5-plan/progress.md) and [milestones](5-plan/milestones.md). Check the latest user instruction, study handoff, job state and actual outputs. Record missing evidence before repeating work. If a run finished, check whether its results have been validated. Resolve uncertain delivery before retrying.
+Read [the plan](5-plan/plan.md), [latest progress](5-plan/progress.md) and [milestones](5-plan/milestones.md). Before opening or searching study files, check the order of access in the plan. Keep any reserved answers or outcomes unseen until the specified checks pass. If opened early, record the deviation and assess its impact. Then check the latest user instruction, study handoff, job state and permitted outputs. Record missing evidence before repeating work. If a run finished, check whether its results have been validated. Resolve uncertain delivery before retrying.
 
 Work through the next agreed step and verify it against its acceptance criteria. Keep run details in the study folder. Prepend a dated progress entry with outcome, evidence, unresolved issues and next step. Append consequential decisions, stage acceptance, negative results, pauses and changes of direction to milestones with version, impact and evidence. Revise the plan when scope or criteria change and preserve the reason.
+
+## Discuss a specific node
+
+Use `5-plan/overview.html` when available. Cite the title and stable ID of the question (I), plan (P) or experiment (E) under discussion. Explain what prompted the attempt, what it established and what decision it changes. When revisiting an old node, distinguish it from the current decision. A discussion draft is never approval.
+
+After updating the source records, summarize meaningful nodes in the [plan index](5-plan/README.md). Link each attempt to its plan and each revision to the evidence that prompted it. Preserve all IDs and move the current marker to the decision that needs attention. For projects using this view, follow the installed `iterate-research-project` skill's overview guide to run `scripts/build_overview.py` with the project root, then verify with `--check`. Keep local discussion details out of public copies.
 
 ## Communicate at the right moment
 

@@ -4,28 +4,31 @@
 
 **Research project management for people working with AI agents**
 
-You bring the question and decide what matters. Codex helps refine the plan, carries out the agreed steps and brings evidence back for review.
+Bring an idea. Work with Codex to decide what to test, approve a plan and review the evidence at the points you choose.
 
 **English** · [简体中文](./README.zh-CN.md) · [日本語](./README.ja.md)
 
 [![Single project](https://img.shields.io/badge/Codex-research_skill-22665a)](./skills/iterate-research-project/SKILL.md) [![License MIT](https://img.shields.io/badge/license-MIT-335a94)](./LICENSE)
 
-![Researcher and agent discuss the idea and agree on a plan. The agent tests it. The researcher reviews the evidence and decides what changes.](./assets/research-loop.svg)
+![Discuss the idea and check prior work, agree on a method and main experiments, then test them. Return to the plan when a design problem appears.](./assets/research-loop.svg)
 
-[Start](#start) · [Review example](#review) · [Project files](#files) · [ChatGPT Bridge and email](#tools) · [Contribute](#contribute) · [Optional portfolio](#portfolio)
+[Research overview](./examples/answer-voting/5-plan/overview.html) · [Start](#start) · [Review example](#review) · [Project files](#files) · [ChatGPT Bridge and email](#tools) · [Contribute](#contribute) · [Optional portfolio](#portfolio)
 
 </div>
 
-## One project, from an idea to a decision
+## From an idea to initial validation
 
-“Could we get better answers by asking a model five times?” That is enough to start. Perhaps you already tried this, have a limited budget, or care more about new errors than average accuracy. The agent helps uncover that context through discussion before turning the idea into an experiment.
+“Would we get better answers by asking a model five times and taking a vote?”
 
-The aim of research automation here is to save time between decisions. You choose which steps to delegate and when to review the results.
+A few turns later, the real concern emerges. How often would voting spoil a correct answer? That changes the search for earlier work and the results you want from an experiment.
 
-1. **Discuss the idea.** Work in the current conversation or bring a question to ChatGPT through a configured bridge. Save what changed in the discussion and what remains open.
-2. **Agree on a plan.** Specify the output and acceptance check for each step. Choose what Codex can handle independently and where you want to see the evidence.
-3. **Execute and verify.** Codex checks the existing work, completes the next authorized step and records how it was verified. A new session can pick up from the files.
-4. **Review the evidence.** At your chosen checkpoints, receive a short decision brief and, if configured and authorized, an email reminder. Work that depends on your decision waits. Other agreed work can continue.
+1. **Confirm the question.** Talk it through here or via ChatGPT Bridge. Once the idea is clear, Codex automatically checks earlier project attempts and public research. It records the closest work, differences and gaps in the [survey](./examples/answer-voting/3-paper/paper-survey/README.md). You judge uncertain overlap and confirm what the study could add or why a replication matters.
+2. **Confirm this round.** Put the **method** and **main experiments** in [`5-plan/plan.md`](./skills/iterate-research-project/assets/project-template/5-plan/plan.md). Keep several methods in play if needed. Ask for a case where their predictions differ, a budget and a stopping rule. You can approve just that small test.
+3. **Run and verify.** Codex checks the approved steps and brings you evidence at agreed checkpoints, with one email per authorized reminder. A small test should show what it ruled out and what remains open. When you need to choose or a design problem arises, **return to stage 2**. After approval, resume at the first affected step.
+
+Initial validation closes when the method works as specified, the main results are complete and checked, and required reviews are resolved. Report separately whether the findings support the hypothesis.
+
+We are leaving **stage 4, supplementary analyses**, and **stage 5, paper writing**, for later.
 
 <a id="start"></a>
 
@@ -46,26 +49,43 @@ test ! -e "$HOME/.agents/skills/iterate-research-project" && \
 Open Codex in your **research project folder**. For a new project, ask Codex to set up the template in your preferred language. When copying by hand, use the desired language variant as `AGENTS.md`.
 
 ```text
-Use $iterate-research-project. I want to see whether voting on five answers
-is worth the extra work. Ask me about my previous attempts and constraints.
-Draft a plan with review points. Do not start an experiment yet.
+Use $iterate-research-project to discuss whether voting on five answers is worthwhile.
+Help me clarify the question, check prior work and agree on what we could learn.
+Once we agree, propose a quick test to distinguish candidate methods and outline the main experiments.
 ```
 
-Once you agree on the scope, give the agent a concrete stopping point.
+You can approve a single round while the method is open.
 
 ```text
-The 20-question pilot in plan v1 is approved. Check existing results first.
-Verify the paired counts. When the review is ready, email me once through
-my configured channel. Wait for my decision before expanding the sample.
+Compare the two voting rules on four invented lists. Change only the order of votes.
+Keep the key closed and the 20 questions unscored. Show me what you learn
+before we choose a rule for the main experiment.
 ```
 
 <a id="review"></a>
 
-## What the researcher sees
+## Discuss the research path
 
-> **Should we inspect the five changed answers before expanding?** Voting got 15 of 20 questions right, compared with 14 of 20 for a single answer. It fixed three mistakes and introduced two. It used 100 generated answers versus 20. I recommend checking the five changes first. Expansion is on hold.
+Open the [example overview](./examples/answer-voting/5-plan/overview.html) locally. Each **I** identifies a question, **P** a plan or revision, and **E** an attempt with its outcome. Dashed arrows lead from results to revised plans.
 
-These figures are fictional. Follow the example from [initial discussion](./examples/answer-voting/5-plan/reviews/2026-07-01__idea.md) to [agreed plan](./examples/answer-voting/5-plan/plan.md), [paired counts](./examples/answer-voting/0-projects/2026-07-02__pilot/README.md) and [review with email draft](./examples/answer-voting/5-plan/reviews/2026-07-03__pilot.md). No email was sent.
+> “Go back to E2. Why did we rule out the first method? Did the test justify P3?”
+
+Select E2 and choose **Discuss this node** to edit and copy a brief with the surrounding decisions. You can also cite the ID in conversation. Codex records decisions in the source files and [refreshes the overview](./skills/iterate-research-project/references/research-overview.md) from [the index](./examples/answer-voting/5-plan/README.md). The page works offline.
+
+### Choosing a method with a small test
+
+> **One question has a split vote.** Choosing the first tied label guarantees an answer but may depend on order. Requiring three votes might leave the question unanswered. May I test for order dependence on four invented lists before scoring?
+
+| Same counts, different order | First tied leader | At least three votes |
+| --- | --- | --- |
+| A A B B C → B B A A C | A changes to B | Both unanswered |
+| A A A B B → B B A A A | Both A | Both A |
+
+**The first rule depends on order.** That rules it out if the same counts must give the same answer. We need an answer key to evaluate accuracy.
+
+In this fictional example, the researcher then approved the three-vote rule, counting unanswered questions as incorrect. On the original 20 questions the baseline got 14 right and voting got 15 right. Three gains and two losses explain the difference. The four exploratory lists stay separate. No email was sent.
+
+[Discussion](./examples/answer-voting/5-plan/reviews/2026-07-01__idea.md) → [Pause and email draft](./examples/answer-voting/5-plan/reviews/2026-07-02__split-vote.md) → [Revised plan](./examples/answer-voting/5-plan/plan.md) → [Paired results](./examples/answer-voting/0-projects/2026-07-02__pilot/README.md) → [Initial validation](./examples/answer-voting/5-plan/reviews/2026-07-03__pilot.md)
 
 <a id="files"></a>
 

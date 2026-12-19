@@ -1,33 +1,58 @@
 # Research plan
 
-[Discussion index](README.md) · [Progress](progress.md) · [Decisions](milestones.md)
+[Discussions](README.md) · [Prior work](../3-paper/paper-survey/README.md) · [Progress](progress.md) · [Decisions](milestones.md)
 
-**Status**  Draft · **Version**  1
+**Stage 1 · Question under discussion** · **Plan v1 · Draft**
 
-## Question, context and scope
+## 1. Research question
 
-What do we want to learn, why now, and what does the researcher already know? Which constraints and prior attempts matter? What would count as a useful answer?
+What would we learn, and why does it matter? Summarize the closest existing work, the remaining difference or purpose of a replication, and the researcher's decision. Link the survey and discussion. Keep open questions separate.
 
-## Decisions and open questions
+## 2. Plan for this round
 
-Separate what the researcher has confirmed from suggestions and unresolved assumptions. Link to the discussion that explains each material choice.
+**Already agreed** · What can we rely on?
 
-## Steps
+**Still open** · Which decisions would change the approach?
 
-| Step | Depends on | Action and deliverable | Acceptance check | May proceed independently? |
+**Ready to approve** · What can we learn in this round and where do we stop?
+
+### Method
+
+Explain the proposed mechanism, assumptions and constraints. Describe the inputs, operations, expected outputs and how to recognize a mistake before it affects the comparison. Specify when any withheld labels or outcomes may be opened.
+
+### Choosing between methods, if needed
+
+Focus on one uncertain part. Skip this section when the method is clear.
+
+| Candidate and assumption | Prediction on the same small test | What would rule it out or keep it in play? |
+| --- | --- | --- |
+
+What is the cheapest case where the predictions differ? What stays fixed? Set a budget, a stop condition and the evidence to show. If the result is inconclusive, what stays open? Who decides what follows?
+
+After the test, link the evidence and record what changed, which alternatives remain and the next authorized step. Keep these observations separate from the main results.
+
+### Main experiments
+
+Outline these while methods are open. Settle the relevant row before running it.
+
+| Claim to test | Data and scope | Comparison and controls | Metric and decision rule | Evidence required for a valid test |
 | --- | --- | --- | --- | --- |
 
-## Human review points
+Specify the denominator and how to handle missing or ambiguous outcomes. What result would support the claim? What would count against it?
 
-For each decision the researcher wants to reserve, give it a short name and answer these questions.
+### Execution and review
 
-- When will the review be ready, and what evidence will the researcher see?
-- What is the single question to decide? What changes depending on the answer?
-- Which steps wait for the decision? What can continue safely?
-- Should the agent ask in the task, send an authorized email, or do both?
+| Step and dependency | Deliverable | Check against the method | Action on failure | May proceed independently? |
+| --- | --- | --- | --- | --- |
 
-Keep recipient details and private thread bindings outside the project. Agreeing to an email reminder and approving the next experiment are separate decisions.
+For each human review point, name the trigger, the evidence to show, one decision, the work that waits and the agreed reminder. Keep private recipients outside this document.
+
+**Confirmation** · Record the date, version, authorized scope and link to the researcher's decision. Say whether this covers a small test, a conditional next step or the main comparison. A draft leaves execution pending.
+
+## 3. Main results and initial validation
+
+Link the verified implementation, main results and required reviews. Which checks passed? Which targets were missed? State the conclusion and limits separately from execution status.
 
 ## Next step and revisions
 
-Identify the next agreed action. For each revision, preserve the earlier choice, what changed, why and which steps it affects.
+Give the next authorized action or the decision that blocks it. If the design fails, return to stage 2. Link a proposed revision from the discussion index. Preserve the previous choice, its evidence, the reason for change and the first affected step. Record confirmation before resuming under the new version.

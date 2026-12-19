@@ -6,8 +6,8 @@ The [template](../assets/project-template/README.md) ships with this skill. A ne
 
 1. Check the intended project root and existing contents. For a new directory copy the contents of `assets/project-template/`, including `.gitignore`. For an existing directory follow the compatibility guidance below. Never copy over local rules.
 2. Use the template's English `AGENTS.md` or put the [Chinese](../assets/project-template/AGENTS.zh-CN.md) or [Japanese](../assets/project-template/AGENTS.ja.md) version at the new project root as `AGENTS.md`. In a new project, retain just the chosen variant as `AGENTS.md`. Adapt the project text, headings and working agreements to the researcher's language. Keep the filenames stable.
-3. Write the actual question in the README. Replace prompts in the plan with known context, previous work, unresolved choices and a useful first step. Start with a discussion if the idea is open. Never copy a demonstration's status, dependency, results or approval into a new project.
-4. Link the plan, progress and decisions from the README. Check that the links resolve from their own documents. If the project uses Git, check identity before making a requested commit and stage explicit safe paths. File organization itself needs no commit or publication.
+3. Write the actual question in the README. Replace prompts in the plan with known context, previous work, unresolved choices and a useful first step. For an open idea, start with discussion and [check prior work](data-and-literature.md#prior-work) before settling the question. Confirm what the current round can test and where to stop. The method or main comparison can remain open while a small test resolves a choice. Never copy a demonstration's status, dependency, results or approval into a new project.
+4. Link the plan, progress and decisions from the README. Set the language, project title and initial question in the plan index. Maintain the [research overview](research-overview.md) from this index. Check that the links resolve from their own documents. If the project uses Git, check identity before making a requested commit and stage explicit safe paths. File organization itself needs no commit or publication.
 
 ## Existing projects
 
@@ -47,7 +47,7 @@ A follow-up check can belong to the same study. A distinct question or an indepe
 | --- | --- |
 | 0 · Read-only question | Answer from evidence. |
 | 1 · A study changes | Record results and validation with the study. Summarize meaningful progress in the project log. |
-| 2 · Project state changes | Update the relevant plan, decision history or index and refresh the project board if used. |
+| 2 · Project state changes | Update the relevant plan, decision history or index and refresh the research overview. Keep any existing project board in sync. |
 | 3 · A shared field changes | Update the existing portfolio registry and dashboard when relevant. Treat external publication as a separate authorized action. |
 
 Before switching topics, make it possible to continue without the chat. Include the current question, completed step, decision, evidence, unresolved issues and next action in the narrowest useful file.

@@ -1,0 +1,5 @@
+case,votes,earliest,majority
+split,AABBC,A,
+split,BBAAC,B,
+clear,AAABB,A,A
+clear,BBAAA,A,A

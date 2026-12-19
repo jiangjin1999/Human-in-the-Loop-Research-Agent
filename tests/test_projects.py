@@ -6,6 +6,7 @@ import re
 import shutil
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -21,6 +22,9 @@ PLAN = ("README.md", "plan.md", "progress.md", "milestones.md")
 
 def links(path):
     source = path.read_text(encoding="utf-8")
+    if path.suffix == ".md":
+        # Fenced examples render as code. Exercise the sample index in test_overview.
+        source = re.sub(r"^```[^\n]*\n.*?^```[ \t]*$", "", source, flags=re.DOTALL | re.MULTILINE)
     targets = re.findall(r"\]\(([^)\s]+)\)", source)
     if path.suffix == ".html":
         # Card hrefs come from the dashboard data, which we check against the registry.
@@ -85,6 +89,7 @@ class ResearchProjects(unittest.TestCase):
                 self.assertEqual(instructions.read_bytes(), (TEMPLATE / "AGENTS.md").read_bytes())
                 plan = project / "5-plan"
                 destinations = {dest for dest, _ in links(instructions)}
+                self.assertIn(project / "3-paper/paper-survey/README.md", destinations)
                 for name in PLAN:
                     self.assertIn(plan / name, destinations)
                     self.assertTrue((plan / name).is_file())
@@ -100,10 +105,61 @@ class ResearchProjects(unittest.TestCase):
             self.assertLessEqual(editions - {page}, destinations)
             self.assertIn(SKILL / "SKILL.md", destinations)
             self.assertIn(EXAMPLE / "README.md", destinations)
+            self.assertIn(EXAMPLE / "5-plan/overview.html", destinations)
+            self.assertIn(EXAMPLE / "3-paper/paper-survey/README.md", destinations)
+            self.assertIn(EXAMPLE / "5-plan/reviews/2026-07-02__split-vote.md", destinations)
             self.assertIn(TEMPLATE / "5-plan/plan.md", destinations)
             self.assertIn(OVERVIEW / "README.md", destinations)
             menu = [fragment for dest, fragment in links(page) if dest == page]
             self.assertEqual(menu, ["start", "review", "files", "tools", "contribute", "portfolio"])
+
+    def test_small_test_changes_only_vote_order(self):
+        pilot = EXAMPLE / "0-projects/2026-07-02__pilot"
+        with (pilot / "order-check.csv").open() as source:
+            rows = list(csv.DictReader(source))
+        self.assertCountEqual([r["case"] for r in rows], ["split", "split", "clear", "clear"])
+        for row in rows:
+            votes = row["votes"]
+            self.assertEqual(len(votes), 5)
+            counts = Counter(votes)
+            high = max(counts.values())
+            first = next(label for label in votes if counts[label] == high)
+            self.assertEqual(first, row["earliest"])
+            self.assertEqual(first if high >= 3 else "", row["majority"])
+        for case in ("clear", "split"):
+            a, b = [r for r in rows if r["case"] == case]
+            self.assertCountEqual(a["votes"], b["votes"])
+            self.assertNotEqual(a["votes"], b["votes"])
+            self.assertEqual(a["majority"], b["majority"])
+            self.assertEqual(a["earliest"] == b["earliest"], case == "clear")
+
+    def test_pilot_replays_the_approved_revision(self):
+        pilot = EXAMPLE / "0-projects/2026-07-02__pilot"
+        with (pilot / "answers.csv").open() as source:
+            reader = csv.DictReader(source)
+            self.assertNotIn("key", reader.fieldnames)
+            choices = {}
+            for row in reader:
+                item = row["id"]
+                self.assertNotIn(item, choices)
+                votes = [row[f"vote{i}"] for i in range(1, 6)]
+                self.assertLessEqual({row["single"], *votes}, {"A", "B", "C"})
+                winner, count = Counter(votes).most_common(1)[0]
+                choices[item] = row["single"], winner if count >= 3 else None
+
+        self.assertEqual([i for i, (_, vote) in choices.items() if vote is None], ["Q13"])
+        with (pilot / "key.csv").open() as source:
+            keys = [(r["id"], r["key"]) for r in csv.DictReader(source)]
+        self.assertCountEqual(choices.keys(), [i for i, _ in keys])
+        cells = Counter()
+        for item, key in keys:
+            self.assertIn(key, {"A", "B", "C"})
+            single, vote = choices[item]
+            cells[int(single == key), int(vote == key)] += 1
+
+        with (pilot / "counts.csv").open() as source:
+            stored = {(int(a), int(b)): int(n) for a, b, n in list(csv.reader(source))[1:]}
+        self.assertEqual(cells, stored)
 
     def test_pilot_numbers_from_disjoint_cells(self):
         with (EXAMPLE / "0-projects/2026-07-02__pilot/counts.csv").open() as stream:

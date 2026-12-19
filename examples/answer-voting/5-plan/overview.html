@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Research overview</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --paper:#fff; --canvas:#f5f7fb; --ink:#192539; --muted:#58687e; --faint:#69778b;
+  --edge:#dfe5ee; --path:#a2afc3; --dots:#e4eaf2; --accent:#3758c2; --blue-bg:#edf2ff;
+  --green:#087764; --green-bg:#e4f6f0; --plum:#7752ab; --plum-bg:#f2edfc;
+  --shadow:0 2px 4px #19396606; --hover:#f8faff; --selected:#f4f7ff;
+}
+@media(prefers-color-scheme:dark) {
+  :root {
+    --canvas:#101620; --paper:#18212e; --ink:#e5edf8; --muted:#b3c0d4; --faint:#a1afc5;
+    --edge:#344156; --path:#60748e; --dots:#28384b; --accent:#a5baff; --blue-bg:#283960;
+    --green:#7cddc6; --green-bg:#173f39; --plum:#cfafff; --plum-bg:#382e54;
+    --hover:#202e43; --selected:#202f50;
+  }
+}
+* { box-sizing:border-box }
+body { margin:0; color:var(--ink); background:var(--canvas); font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif }
+h1,h2,h3,p { margin:0 }
+a { color:var(--accent); text-decoration:none }
+a:hover { text-decoration:underline }
+button,textarea,select { font:inherit; color:inherit }
+button,select { cursor:pointer }
+button { border:1px solid var(--edge); border-radius:8px; background:var(--paper); padding:8px 13px; font-weight:550 }
+button:hover,select:hover { background:var(--hover); border-color:var(--path) }
+button:focus-visible,a:focus-visible,select:focus-visible,textarea:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+[hidden] { display:none !important }
+.icon { flex:none; width:17px; height:17px; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; fill:none }
+header { background:var(--paper); border-bottom:1px solid var(--edge) }
+.wrap { width:min(1300px,94%); margin:auto }
+.bar,.brand,nav,nav a,.lang,.hero,.jump,.heading,.legend,.label,.meta,.refs,.refs a,.relations,.buttons,.action,.close,.dialog-head,.back { display:flex; align-items:center; gap:9px }
+.bar { min-height:64px; justify-content:space-between }
+.brand { font-size:17px; font-weight:700; gap:11px; color:var(--ink) }
+.brand:hover { text-decoration:none }
+.logo { width:32px; height:32px; color:#fff; border-radius:9px; padding:5px; background:#3758c2; stroke-width:1.8 }
+nav { gap:26px; font-size:14px; font-weight:500 }
+nav a { color:var(--muted); gap:7px }
+nav a:hover { color:var(--accent) }
+.lang { padding-left:20px; border-left:1px solid var(--edge); gap:3px; color:var(--muted) }
+select { border:1px solid transparent; padding:5px 2px; background:var(--paper); border-radius:5px; font-size:14px }
+.hero { justify-content:space-between; gap:20px; padding:30px 0 24px }
+h1 { font-size:clamp(25px,2.4vw,33px); line-height:1.32; letter-spacing:-.025em }
+#takeaway { color:var(--muted); font-size:15px; margin-top:8px; max-width:86ch }
+#where { flex:none; display:grid; justify-items:end; gap:5px }
+.jump { color:var(--accent); font-size:14px; padding:6px 11px; gap:7px }
+time,#stamp { color:var(--faint); font:500 12.5px/1.45 ui-sans-serif,system-ui,sans-serif; font-variant-numeric:tabular-nums }
+.layout { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(365px,1fr); align-items:start; gap:22px; padding-bottom:42px }
+.map,.detail,dialog { border:1px solid var(--edge); border-radius:16px; background:var(--paper); box-shadow:var(--shadow); overflow-wrap:anywhere }
+.map { position:relative; padding:21px 24px 24px; background-image:radial-gradient(var(--dots) .8px,transparent .95px); background-size:18px 18px; background-position:4px 5px }
+#lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; color:var(--path) }
+.heading { margin-bottom:12px; font-size:16px; line-height:1.4; font-weight:680; letter-spacing:-.01em; gap:9px }
+.step { display:grid; place-items:center; width:24px; height:24px; border-radius:8px; color:var(--paper); background:var(--ink); font:650 14px/1 system-ui }
+.heading::after { content:""; height:1px; background:var(--edge); flex:1; margin-left:3px }
+.columns,.round { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:50px }
+.columns { margin-top:25px }
+.round + .round { margin-top:31px }
+.group { display:grid; gap:14px; align-self:center }
+.node { position:relative; flex:1; display:block; width:100%; text-align:left; padding:13px 16px 14px; color:var(--ink); background:var(--paper); border:1px solid var(--edge); border-radius:12px; box-shadow:0 2px 4px #18295208; transition:background .14s,border-color .14s; scroll-margin:24px }
+.node[data-kind="I"] { padding:14px 17px 15px }
+.node:hover { background:var(--hover); border-color:var(--accent); text-decoration:none }
+.node[aria-current] { border-color:var(--accent); background:var(--selected); box-shadow:0 0 0 1px var(--accent),0 4px 10px #3158bf12 }
+.label { font-size:12px; color:var(--muted); gap:7px; line-height:1.5 }
+.tag { font:650 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace; border-radius:5px; padding:2px 7px; background:var(--blue-bg); color:var(--accent); letter-spacing:.025em }
+[data-kind="E"] .tag { background:var(--green-bg); color:var(--green) }
+[data-kind="I"] .tag { background:var(--plum-bg); color:var(--plum) }
+.live { margin-left:auto; display:inline-flex; gap:6px; align-items:center; color:var(--green); font-weight:650 }
+.live::before { content:""; width:7px; height:7px; background:currentColor; border-radius:50%; box-shadow:0 0 0 3px var(--green-bg) }
+.node strong { display:block; margin-top:6px; font-size:16px; line-height:1.45; font-weight:650 }
+.node p { color:var(--muted); font-size:13.5px; line-height:1.5; margin-top:4px }
+.node[data-kind="I"] strong { font-size:17px }
+.node strong,.node p,.detail h2,.hero h1 { text-wrap:pretty }
+.placeholder { display:grid; align-content:center; justify-items:start; gap:5px; padding:16px; background:var(--canvas); border:1px dashed var(--path); border-radius:11px; color:var(--muted); font-size:14px }
+.detail { position:sticky; top:18px; padding:23px 25px 24px; min-width:0; scroll-margin:14px }
+.detail:focus { outline:none }
+.meta { justify-content:space-between; flex-wrap:wrap; gap:6px }
+.meta .label { font-size:13px }
+.detail h2 { margin:14px 0 8px; font-size:23px; line-height:1.35; font-weight:680; letter-spacing:-.02em }
+.detail p,dialog p { color:var(--muted); line-height:1.75; font-size:14px }
+.detail h3 { font-size:14px; font-weight:650; margin:16px 0 4px }
+.detail .lead { font-size:15px; color:var(--ink) }
+table { border-spacing:0; width:100%; border:1px solid var(--edge); border-radius:9px; overflow:hidden; margin:16px 0; font-size:13.5px; font-variant-numeric:tabular-nums }
+th,td { padding:8px 11px; text-align:right; border-bottom:1px solid var(--edge) }
+th:first-child,td:first-child { text-align:left }
+tr:last-child td { border-bottom:0 }
+th { font-weight:550; font-size:12.5px; color:var(--muted); background:var(--canvas) }
+.refs { margin:15px 0; gap:9px 16px; flex-wrap:wrap; font-size:13.5px; font-weight:550 }
+.refs a { gap:5px }
+.refs .icon { width:15px; height:15px }
+.relations { border-top:1px solid var(--edge); padding-top:15px; margin-top:18px; gap:8px; flex-wrap:wrap; font-size:13px; color:var(--muted) }
+.relations a { font-size:13px; font-weight:600; border-bottom:1px dotted var(--path) }
+.relations .icon { width:14px }
+.ask { margin-top:18px; padding:15px 17px 16px; background:var(--selected); border-radius:11px }
+.ask h3 { margin:0; color:var(--accent); font-size:13px; display:flex; gap:7px; align-items:center }
+.ask p { margin:7px 0 13px; color:var(--ink); font-size:15px; font-weight:550; line-height:1.6 }
+.buttons { flex-wrap:wrap; font-size:13px }
+.action { justify-content:center; gap:7px; padding:8px 12px }
+.primary { background:#3456bc; border-color:#3456bc; color:#fff }
+.primary:hover { background:#29479f; border-color:#29479f }
+.back { display:none }
+dialog { width:min(560px,94vw); padding:24px; color:var(--ink); max-height:90dvh; box-shadow:0 18px 70px #07133130 }
+dialog::backdrop { background:#0f20375e }
+.dialog-head { justify-content:space-between; margin-bottom:12px }
+.dialog-head h2 { font-size:20px }
+.close { border:none; padding:7px }
+textarea { width:100%; resize:vertical; min-height:165px; height:min(34vh,320px); border:1px solid var(--path); border-radius:8px; padding:13px; margin:15px 0; background:var(--canvas); font-size:14px; line-height:1.75 }
+#feedback { color:var(--green); flex:1; min-width:90px }
+@media(min-width:941px) and (max-height:880px) {
+  .bar { min-height:55px }
+  .hero { padding:19px 0 }
+  .map { padding:18px 20px 19px }
+  .columns { margin-top:18px }
+  .round + .round { margin-top:26px }
+  .heading { margin-bottom:9px }
+  .node,.node[data-kind="I"] { padding:11px 14px }
+  .node strong { margin-top:4px }
+  .node p { margin-top:3px }
+  .detail { padding:18px 21px 20px }
+  .detail h2 { margin:10px 0 4px; font-size:21px }
+  .detail p { line-height:1.6 }
+  .detail h3 { margin:10px 0 3px }
+  table { margin:11px 0 }
+  th,td { padding:6px 9px }
+  .refs { margin:12px 0 }
+  .relations { padding-top:11px; margin-top:10px }
+  .ask { margin-top:12px; padding:11px 13px 13px }
+  .ask h3 { margin:0 }
+  .ask p { margin:4px 0 9px }
+}
+@media(max-width:1140px) {
+  .map { padding:17px 18px 19px }
+  .detail { padding:20px }
+  .columns,.round { column-gap:36px }
+  .node { padding:12px }
+  .layout { gap:16px }
+}
+@media(max-width:940px) {
+  .wrap { width:min(94%,750px) }
+  .layout { grid-template-columns:minmax(0,1fr) }
+  .detail { position:static }
+  .back { display:flex; margin:0 0 16px; padding:0; border:0; font-size:13px; color:var(--accent) }
+  nav { gap:15px }
+}
+@media(max-width:640px) {
+  .bar { flex-wrap:wrap; padding:12px 0; gap:10px }
+  nav { width:100%; flex-wrap:wrap; gap:10px 16px; font-size:13px }
+  .lang { margin-left:auto; border:0; padding:0 }
+  .hero { flex-direction:column; align-items:stretch; gap:10px; padding:19px 0 }
+  #takeaway { font-size:14px }
+  #where { display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between; align-items:center }
+  #stamp { font-size:12px }
+  .map { padding:14px 12px }
+  .columns,.round { gap:24px }
+  .node,.node[data-kind="I"] { padding:11px 10px }
+  .node strong { font-size:14px }
+  .node p { font-size:13px }
+  .heading { font-size:14px; gap:6px }
+  .node .label { flex-wrap:wrap; font-size:11.5px; gap:4px }
+  .node .tag { padding:1px 4px }
+  .node .live { font-size:11px; gap:4px; padding-right:2px }
+  .node .live::before { height:6px; width:6px }
+  .step { width:21px; height:21px; border-radius:6px }
+  .detail { padding:17px }
+  .detail h2 { font-size:21px }
+  th,td { padding:7px 6px }
+  .round + .round { margin-top:26px }
+  .buttons { gap:7px }
+  .action { padding:9px 10px }
+}
+@media print {
+  header,.buttons,.back,.jump { display:none }
+  .map,.detail { break-inside:avoid }
+  .layout { display:block }
+  .detail { margin-top:20px; position:static }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="README.md"><svg class="icon logo" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 8v8m3-1 8-8m3 1v8M8 19h8"/><circle cx="5" cy="5" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/>
+    </svg><span id="brand">Research overview</span></a>
+    <nav>
+      <a href="plan.md"><span id="plan">Plan</span></a>
+      <a href="progress.md"><span id="progress">Progress</span></a>
+      <a href="milestones.md"><span id="milestones">Decisions</span></a>
+      <label class="lang" hidden><select id="language" aria-label="Language · 语言 · 言語"></select></label>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div><h1 id="title"></h1><p id="takeaway"></p></div>
+    <div id="where"><button class="jump" id="jump"></button><time id="stamp"></time></div>
+  </div>
+  <div class="layout">
+    <section class="map" id="map">
+      <svg id="lines" aria-hidden="true"></svg>
+      <h2 class="heading"><span class="step">1</span><span id="idea"></span></h2>
+      <div class="group" id="ideas"></div>
+      <div class="columns">
+        <h2 class="heading"><span class="step">2</span><span id="plans"></span></h2>
+        <h2 class="heading"><span class="step">3</span><span id="experiments"></span></h2>
+      </div>
+      <div id="rounds"></div>
+    </section>
+    <section id="detail" class="detail" tabindex="-1" aria-live="polite"></section>
+  </div>
+  <noscript><a href="README.md">Read the research path in the plan index</a></noscript>
+</main>
+<dialog aria-labelledby="dialogTitle">
+  <div class="dialog-head"><h2 id="dialogTitle"></h2><button class="close" id="close"></button></div>
+  <p id="notice"></p>
+  <textarea id="draft" aria-labelledby="dialogTitle"></textarea>
+  <div class="buttons"><span id="feedback" role="status"></span><button class="action primary" id="copy"></button></div>
+</dialog>
+<script id="research-path" type="application/json">{"en":{"title":"Is voting on five answers worth it?","summary":"On 20 illustrative questions, voting fixed three mistakes and introduced two. One extra correct answer took five times as many responses.","current":"E3","nodes":[{"id":"I1","title":"Count gains and losses separately","date":"2026-07-01","parents":[],"status":"Agreed","summary":"Earlier work covers voting. We want to see what changes on our own questions.","basis":"Five responses per question is the limit. An average can hide newly introduced mistakes.","result":"The researcher chose a local comparison of a known method.","table":[],"question":"Which changes would affect the decision to use voting?","links":[["Discussion","reviews/2026-07-01__idea.md"],["Prior work","../3-paper/paper-survey/README.md"]]},{"id":"P1","title":"Compare the same 20 questions","date":"2026-07-01","parents":["I1"],"status":"v1 agreed","summary":"One answer against a vote of five.","basis":"Record paired outcomes and count both gains and regressions.","result":"Check for a unique winner first. Keep the key closed if the rule is unclear.","table":[],"question":"Do five votes always give a unique winner?","links":[["Original plan","reviews/2026-07-01__idea.md#plan-v1"]]},{"id":"E1","title":"A split vote on Q13","date":"2026-07-02","parents":["P1"],"status":"Paused","summary":"Two votes for A, two for B and one for C.","basis":"The plan assumed a single winner. One of the 20 vote lists has two leaders.","result":"Keep all answers. Leave the key closed and pause scoring until a rule is agreed.","table":[["Choice","A","B","C"],["Votes","2","2","1"]],"question":"Should voting always return a label or allow abstentions?","links":[["Review note","reviews/2026-07-02__split-vote.md"],["Votes","../0-projects/2026-07-02__pilot/answers.csv"]]},{"id":"P2","title":"Vary only the order","date":"2026-07-02","parents":["E1"],"status":"Pilot only","summary":"Try two rules on four invented lists.","basis":"Take the earliest tied leader or require three votes and otherwise abstain.","result":"Test a split and a majority in two orders each. Reject order dependence. Keep both if the test cannot distinguish them. Main scoring waits.","table":[],"question":"Can these four lists reveal an order effect?","links":[["Small test","reviews/2026-07-02__split-vote.md#confirm-one-small-test"]]},{"id":"E2","title":"Order changed the winner","date":"2026-07-02","parents":["P2"],"status":"Checked","summary":"Same split, different winner under the first rule.","basis":"Hold counts fixed and swap the order. A clear majority checks that both methods pick the winner.","result":"The first rule depends on order. The three-vote rule passed this check. Accuracy is still unknown.","table":[["Split","First tied","Three votes"],["2 / 2 / 1","A → B","Abstain twice"],["3 / 2","Both A","Both A"]],"question":"Is order independence worth occasionally abstaining?","links":[["Comparison","reviews/2026-07-02__split-vote.md#compare-the-candidates"],["Four lists","../0-projects/2026-07-02__pilot/order-check.csv"]]},{"id":"P3","title":"Require three votes","date":"2026-07-02","parents":["E2"],"status":"v2 agreed","summary":"Keep all 20 and score abstentions as incorrect.","basis":"The researcher chose a strict majority. Count abstentions separately and keep the denominator fixed.","result":"Recheck the original votes before opening the key. Leave the four pilot lists out of the main results.","table":[],"question":"Why keep unanswered questions in the denominator?","links":[["Decision","reviews/2026-07-02__split-vote.md#confirm-the-main-experiment"],["Revised plan","plan.md"]]},{"id":"E3","title":"Check all 20 pairs","date":"2026-07-03","parents":["P3"],"status":"Reviewed","summary":"Voting got one more right and introduced two errors.","basis":"Three answers improved and two got worse. One loss was a split vote and the other a wrong majority.","result":"The researcher accepted the local comparison. It cannot establish a general benefit. No expansion was authorized.","table":[["Method","Correct","Responses"],["Single","14 / 20","20"],["Vote","15 / 20","100"]],"question":"Is one more correct answer worth 80 extra responses?","links":[["Paired results","../0-projects/2026-07-02__pilot/README.md"],["Review","reviews/2026-07-03__pilot.md"]]}]},"zh-CN":{"title":"让模型答五次再投票，值得吗？","summary":"在 20 道示例题上，投票改对了 3 道，也把 2 道改错。多答对 1 道，使用的答案数是原来的 5 倍。","current":"E3","nodes":[{"id":"I1","title":"投票能纠正多少错误，又会引入多少新错误？","date":"2026-07-01","parents":[],"status":"已定题","summary":"已有研究探索过多次采样。我们关心固定预算下逐题的得失。","basis":"每题最多生成五个答案。只比较平均正确率，可能漏掉本来答对却被改错的题。","result":"已有工作覆盖了投票思路。研究者决定只做这组题的对照，不主张提出了新方法。","table":[],"question":"哪些变化会影响我们是否采用投票？","links":[["定题讨论","reviews/2026-07-01__idea.md"],["已有工作","../3-paper/paper-survey/README.md"]]},{"id":"P1","title":"20 道题，两种答法","date":"2026-07-01","parents":["I1"],"status":"v1 已确认","summary":"每题单答一次，另取五个答案投票。","basis":"在同一批 20 道题上比较。逐题记录两种方法的正误，分别统计改对和改错的题数。","result":"先检查是否都能选出唯一答案。出现歧义就暂停，未解决前不打开标准答案。","table":[],"question":"五张选票一定能选出唯一答案吗？","links":[["原计划 v1","reviews/2026-07-01__idea.md#plan-v1"]]},{"id":"E1","title":"第 13 题遇到平票","date":"2026-07-02","parents":["P1"],"status":"暂停计分","summary":"A、B 各得两票，C 得一票。","basis":"核对 20 组投票时发现，原方案假设最高票只有一个选项。","result":"保留全部选票，先讨论处理规则。此时没有打开答案，也没有给两种方法打分。","table":[["选项","A","B","C"],["得票","2","2","1"]],"question":"平票时必须给出答案，还是允许未答？","links":[["暂停记录","reviews/2026-07-02__split-vote.md"],["原始选票","../0-projects/2026-07-02__pilot/answers.csv"]]},{"id":"P2","title":"只改变选票顺序","date":"2026-07-02","parents":["E1"],"status":"小试获批","summary":"先用四组虚构选票比较两种规则。","basis":"规则一在并列时取最早出现的选项。规则二要求至少三票，否则未答。","result":"一组平票、一组多数票，各试两种顺序。只要顺序改变答案，就排除该规则。若无法区分则保留两者，主实验仍暂停。","table":[],"question":"这四组输入够判断顺序有没有影响吗？","links":[["小试计划","reviews/2026-07-02__split-vote.md#confirm-one-small-test"]]},{"id":"E2","title":"调换顺序，答案变了","date":"2026-07-02","parents":["P2"],"status":"已核验","summary":"票数不变，答案却从 A 变成 B。","basis":"只调换 A 和 B 的顺序。有三票支持同一个答案时，两种规则都能选出它。","result":"并列时取最先出现的答案，会受顺序影响，因此排除这条规则。三票规则通过了顺序检查，准确率还没有比较。","table":[["票型","平票取先出现的选项","至少三票"],["2 / 2 / 1","A → B","均未答"],["3 / 2","均选 A","均选 A"]],"question":"如果要求结果不受顺序影响，能接受有些题不作答吗？","links":[["小试结果","reviews/2026-07-02__split-vote.md#compare-the-candidates"],["四组选票","../0-projects/2026-07-02__pilot/order-check.csv"]]},{"id":"P3","title":"三票才作答，未答计错","date":"2026-07-02","parents":["E2"],"status":"v2 已确认","summary":"保留全部 20 道题，另记未答数量。","basis":"研究者采纳三票规则。未答不删题，避免两个方法的分母不同。","result":"复用已收齐的选票，从投票规则检查继续。通过后才看答案，四组小试不进入正式结果。","table":[],"question":"为什么未答也要保留在分母里？","links":[["确认记录","reviews/2026-07-02__split-vote.md#confirm-the-main-experiment"],["新版计划","plan.md"]]},{"id":"E3","title":"核对 20 道题的得失","date":"2026-07-03","parents":["P3"],"status":"初步验证完成","summary":"投票多答对 1 道，但引入了 2 个新错误。","basis":"两种方法各核对 20 道题。3 道由错转对，2 道由对转错，其中 1 道未答，1 道多数票选错。","result":"研究者接受本次对照。样本很小，不能据此断言投票普遍更好。未批准扩样。","table":[["方法","正确","使用答案"],["单次回答","14 / 20","20 份"],["五次投票","15 / 20","100 份"]],"question":"多用 80 个答案换来多答对 1 道，值不值得？","links":[["逐题结果","../0-projects/2026-07-02__pilot/README.md"],["验收记录","reviews/2026-07-03__pilot.md"]]}]},"ja":{"title":"5 回の回答で多数決を取る価値はあるか","summary":"架空の 20 問で、3 問が改善し 2 問が悪化しました。正解は 1 問増え、回答数は 5 倍になりました。","current":"E3","nodes":[{"id":"I1","title":"改善と悪化を別々に数える","date":"2026-07-01","parents":[],"status":"確定","summary":"既存の投票手法を手元の問題で確かめます。","basis":"上限は 1 問につき 5 回です。平均では新たな誤りを見落とす可能性があります。","result":"先行研究を確認し、手法の新規性は主張せず、手元で比較する方針に合意しました。","table":[],"question":"どの変化が投票を採用する判断に影響しますか。","links":[["相談","reviews/2026-07-01__idea.md"],["先行研究","../3-paper/paper-survey/README.md"]]},{"id":"P1","title":"同じ 20 問で比べる","date":"2026-07-01","parents":["I1"],"status":"v1 承認","summary":"1 回の回答と 5 票の結果を比較します。","basis":"各問で正誤を記録し、改善と悪化を数えます。","result":"まず答えが一つに決まるか確認し、曖昧な場合は正解を伏せたまま止めます。","table":[],"question":"5 票で必ず答えが一つに決まりますか。","links":[["当初の計画","reviews/2026-07-01__idea.md#plan-v1"]]},{"id":"E1","title":"13 問目で最多票が同数","date":"2026-07-02","parents":["P1"],"status":"採点保留","summary":"A と B が各 2 票、C が 1 票でした。","basis":"当初の計画では最多票の選択肢が一つに決まると想定していました。","result":"全回答を保存し、正解の確認と採点を保留しました。","table":[["選択肢","A","B","C"],["票数","2","2","1"]],"question":"必ず答えを出すべきですか。無回答も認めますか。","links":[["記録","reviews/2026-07-02__split-vote.md"],["投票列","../0-projects/2026-07-02__pilot/answers.csv"]]},{"id":"P2","title":"順番だけを変える","date":"2026-07-02","parents":["E1"],"status":"小実験のみ","summary":"架空の 4 列で規則を比べます。","basis":"同数なら先に出た方を選ぶ規則と、3 票未満なら無回答とする規則を試します。","result":"同数と過半数の各例で順番を変え、答えが変わる規則を除きます。区別できなければ両方残し、採点は保留します。","table":[],"question":"この 4 列で順番の影響が分かりますか。","links":[["小実験の計画","reviews/2026-07-02__split-vote.md#confirm-one-small-test"]]},{"id":"E2","title":"順番で答えが変わった","date":"2026-07-02","parents":["P2"],"status":"確認済み","summary":"票数は同じでも選択が A から B に変わりました。","basis":"票数を固定し順番を交換します。過半数が明らかな例でも確かめました。","result":"先に出た方を採る規則を除きます。3 票以上の規則はこの確認を通りました。正答率はまだ不明です。","table":[["票数","先に出た方","3 票以上"],["2 / 2 / 1","A → B","共に無回答"],["3 / 2","共に A","共に A"]],"question":"無回答が生じても順番に依存しない方がよいですか。","links":[["比較結果","reviews/2026-07-02__split-vote.md#compare-the-candidates"],["4 つの投票列","../0-projects/2026-07-02__pilot/order-check.csv"]]},{"id":"P3","title":"3 票以上で確定","date":"2026-07-02","parents":["E2"],"status":"v2 承認","summary":"全 20 問を残し無回答は不正解とします。","basis":"研究者は過半数の規則を選びました。無回答は別に数え、分母を揃えます。","result":"元の投票を再確認してから正解を照合します。小実験の 4 列は集計から外します。","table":[],"question":"無回答も分母に含める理由は何ですか。","links":[["決定","reviews/2026-07-02__split-vote.md#confirm-the-main-experiment"],["改訂計画","plan.md"]]},{"id":"E3","title":"20 問の変化を確認","date":"2026-07-03","parents":["P3"],"status":"初期検証完了","summary":"正解が 1 問増え、新たな誤りは 2 問でした。","basis":"3 問が改善しました。悪化した 2 問は無回答と多数決による誤答が 1 問ずつでした。","result":"研究者は今回の比較を承認しました。一般的な効果は不明で、拡大の承認はありません。","table":[["手法","正解","回答数"],["1 回","14 / 20","20"],["多数決","15 / 20","100"]],"question":"正解 1 問を増やすために回答を 80 回増やす価値はありますか。","links":[["問ごとの結果","../0-projects/2026-07-02__pilot/README.md"],["確認記録","reviews/2026-07-03__pilot.md"]]}]}}</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const versions = JSON.parse($("research-path").textContent);
+const url = new URL(location.href);
+const preferred = navigator.language.split("-")[0];
+const requested = url.searchParams.get("lang") || (preferred === "zh" ? "zh-CN" : preferred);
+const lang = Object.hasOwn(versions,requested) ? requested : Object.keys(versions)[0];
+const model = versions[lang];
+const nodes = model.nodes;
+const byId = new Map(nodes.map(n => [n.id, n]));
+const children = id => nodes.filter(n => n.parents.includes(id));
+const mobile = matchMedia("(max-width:940px)");
+const text = {
+  "zh-CN":{
+    brand:"研究总览",plan:"总计划",progress:"进展",milestones:"关键决定",idea:"研究问题",plans:"计划与选择",experiments:"尝试与结果",
+    current:"当前",locate:"定位当前节点",updated:"更新于",back:"返回研究路径",context:"讨论这个节点",quote:"复制引用",
+    dialogTitle:"准备讨论",notice:"可先修改内容，再粘贴到对话里。这里不会发送消息，也不会更改计划。",
+    copy:"复制讨论稿",copied:"已复制",manual:"请选中内容并手动复制",close:"关闭",reference:"节点引用",ask:"讨论问题",past:"当时的讨论问题",
+    basis:{I:"研究动机",P:"方案与对照",E:"怎样验证"},result:{I:"定题依据",P:"确认范围与停止条件",E:"结论与影响"},
+    prompt:"请围绕这个节点讨论，先解释依据和局限。暂不改变已确认的决定或启动实验。",
+    related:"关联节点",currentStatus:"项目当前节点",older:"此处回看历史节点",previous:"依据",next:"后续",
+    empty:["先明确想回答的问题，查阅已有工作，记录还存在的差异。","列出候选方法，选一个能区分它们的小实验。","等本轮范围确认后，记录实际尝试、结果和下一步。"],
+    start:"从一个问题开始",record:"在计划索引中记录第一个问题。确认研究问题后，再逐轮加入计划、实验和作出的决定。",index:"计划索引",survey:"已有工作",single:"本轮暂无实验记录"
+  },
+  en:{
+    brand:"Research overview",plan:"Plan",progress:"Progress",milestones:"Decisions",idea:"Research question",plans:"Plans & choices",experiments:"Tests & results",
+    current:"Current",locate:"Current node",updated:"Updated",back:"Back to the path",context:"Discuss this node",quote:"Copy reference",
+    dialogTitle:"Prepare a discussion",notice:"Edit the text and paste it into your conversation. This page cannot send messages or change the plan.",
+    copy:"Copy brief",copied:"Copied",manual:"Select and copy the text manually",close:"Close",reference:"Node reference",ask:"Question",past:"Question at the time",
+    basis:{I:"Motivation",P:"Design and comparison",E:"What we checked"},result:{I:"Why this question",P:"Scope and stopping rule",E:"Implications"},
+    prompt:"Discuss this node, including the evidence and limitations. Keep decisions unchanged and do not start experiments.",
+    related:"Related nodes",currentStatus:"Current project node",older:"Revisiting an earlier node",previous:"Based on",next:"Led to",
+    empty:["Clarify the question, check earlier work and identify the gap.","Keep candidates open and choose an informative test.","After approval, record the attempt, outcome and next step."],
+    start:"Begin with a question",record:"Record the first question in the plan index. After confirmation, add plans, experiments and decisions as the project develops.",index:"Plan index",survey:"Prior work",single:"No experiment recorded for this plan"
+  },
+  ja:{
+    brand:"研究の全体像",plan:"計画",progress:"進捗",milestones:"主な決定",idea:"研究の問い",plans:"計画と選択",experiments:"試行と結果",
+    current:"現在",locate:"現在の項目",updated:"更新",back:"流れに戻る",context:"この項目を相談",quote:"参照をコピー",
+    dialogTitle:"相談内容を準備",notice:"編集してから会話に貼り付けてください。ここでは送信や計画の変更は行いません。",
+    copy:"相談文をコピー",copied:"コピーしました",manual:"選択した内容を手動でコピーしてください",close:"閉じる",reference:"項目",ask:"相談したいこと",past:"当時の問い",
+    basis:{I:"研究の動機",P:"手法と比較",E:"検証方法"},result:{I:"問いを選んだ理由",P:"範囲と停止条件",E:"結論と影響"},
+    prompt:"この項目の根拠と限界を一緒に検討してください。決定の変更や実験の開始は保留してください。",
+    related:"関連する項目",currentStatus:"現在の項目",older:"過去の項目を確認中",previous:"根拠",next:"次の項目",
+    empty:["問いを整理し、先行研究と何が違うかを記録します。","手法の候補を残し、違いを確かめる小実験を選びます。","承認後に試行、結果と次の一手を記録します。"],
+    start:"問いから始める",record:"計画の目次に最初の問いを記録し、確認後に計画、実験、決定を加えます。",index:"計画の目次",survey:"先行研究",single:"この計画の実験記録はまだありません"
+  }
+}[lang];
+const paths = {
+  plan:"M5 4h14v17H5zM9 2h6v4H9zM9 11h6m-6 5h4",
+  progress:"M2 12h4l3-8 5 16 3-8h5",
+  milestones:"M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0",
+  globe:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20",
+  locate:"M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M12 1v4m0 14v4M1 12h4m14 0h4M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+  copy:"M9 9h12v12H9zM5 15H3V3h12v2",
+  chat:"M5 4h14q2 0 2 2v10q0 2-2 2H9l-6 4V6q0-2 2-2zM8 9h8m-8 4h5",
+  file:"M6 3h8l5 5v13H6ZM14 3v6h5M10 13h5m-5 4h5",
+  next:"M3 12h17m-6-6 6 6-6 6", back:"M12 21V3m-6 6 6-6 6 6",close:"M6 6l12 12M18 6 6 18"
+};
+function el(tag, name, content) {
+  const node = document.createElement(tag);
+  if (name) node.className = name;
+  if (content) node.textContent = content;
+  return node;
+}
+function svg(tag, attrs) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for (const [name, value] of Object.entries(attrs)) node.setAttribute(name,value);
+  return node;
+}
+function icon(name) {
+  const node = svg("svg",{viewBox:"0 0 24 24",class:"icon","aria-hidden":"true"});
+  node.append(svg("path",{d:paths[name]}));
+  return node;
+}
+function action(name, glyph, handler, style="action") {
+  const b = el("button",style);
+  b.append(icon(glyph),name);
+  b.onclick = handler;
+  return b;
+}
+function link(label, href) {
+  const a = el("a","",label);
+  a.href = href;
+  return a;
+}
+function refs(links) {
+  const row = el("div","refs");
+  for (const [name,url] of links) {
+    const a = link(name,url);
+    a.prepend(icon("file"));
+    row.append(a);
+  }
+  return row;
+}
+function label(n) {
+  const l = el("div","label");
+  l.append(el("span","tag",n.id),el("span","",n.status));
+  if (n.id === model.current) l.append(el("span","live",text.current));
+  return l;
+}
+function card(n) {
+  const a = link("","#"+n.id);
+  a.className = "node";
+  a.id = "node-"+n.id;
+  a.dataset.kind = n.id[0];
+  a.append(label(n),el("strong","",n.title),el("p","",n.summary));
+  return a;
+}
+
+document.documentElement.lang = lang;
+document.title = model.title+" · "+text.brand;
+for (const id of ["brand","plan","progress","milestones","idea","plans","experiments","dialogTitle","notice","copy"]) {
+  $(id).textContent = text[id];
+}
+for (const key of ["plan","progress","milestones"]) $(key).parentNode.prepend(icon(key));
+$("title").textContent = model.title;
+$("takeaway").textContent = model.summary;
+$("copy").prepend(icon("copy"));
+$("close").append(icon("close"));
+$("close").setAttribute("aria-label",text.close);
+const picker = $("language");
+if (Object.keys(versions).length > 1) {
+  picker.parentNode.hidden = false;
+  picker.parentNode.prepend(icon("globe"));
+  for (const code of Object.keys(versions)) {
+    picker.add(new Option({en:"English","zh-CN":"简体中文",ja:"日本語"}[code],code));
+  }
+  picker.value = lang;
+  picker.onchange = () => {
+    const target = new URL(location.href);
+    target.searchParams.set("lang",picker.value);
+    location.assign(target);
+  };
+}
+
+const plans = nodes.filter(n => n.id.startsWith("P"));
+const ideas = nodes.filter(n => n.id.startsWith("I"));
+const empty = t => el("div","placeholder",t);
+for (const idea of ideas) $("ideas").append(card(idea));
+if (!ideas.length) $("ideas").append(empty(text.empty[0]));
+for (const plan of plans) {
+  const row = el("div","round");
+  const left = el("div","group");
+  const right = el("div","group");
+  left.append(card(plan));
+  const tests = children(plan.id).filter(n => n.id.startsWith("E"));
+  for (const n of tests) right.append(card(n));
+  if (!tests.length) right.append(empty(text.single));
+  row.append(left,right);
+  $("rounds").append(row);
+}
+if (!plans.length) {
+  const row = el("div","round");
+  row.append(empty(text.empty[1]),empty(text.empty[2]));
+  $("rounds").append(row);
+}
+$("where").hidden = !nodes.length;
+if (nodes.length) {
+  $("jump").append(icon("locate"),text.locate+" "+model.current);
+  const last = nodes.map(n => n.date).sort().at(-1);
+  $("stamp").dateTime = last;
+  $("stamp").textContent = text.updated+" "+last;
+}
+
+// Route the paired tests and the return to the next plan in the gutters.
+// Nonadjacent links are listed in the detail, never drawn across other cards.
+function draw() {
+  const canvas = $("lines"), box = canvas.getBoundingClientRect();
+  canvas.replaceChildren();
+  function rect(id) {
+    const r = $("node-"+id).getBoundingClientRect();
+    return {x:r.left-box.left,y:r.top-box.top,right:r.right-box.left,bottom:r.bottom-box.top,
+            cx:r.left-box.left+r.width/2,cy:r.top-box.top+r.height/2};
+  }
+  function arrow(d, x, y, direction, active, loop=false) {
+    const group = svg("g",{stroke:active ? "var(--accent)" : "currentColor","stroke-width":1.6,
+                           "stroke-linejoin":"round","stroke-linecap":"round",fill:"none"});
+    const path = svg("path",{d});
+    if (loop) path.setAttribute("stroke-dasharray","4 4");
+    group.append(path,svg("path",{d:"M-5 -4 0 0 -5 4",transform:"translate("+x+" "+y+") rotate("+direction+")"}));
+    canvas.append(group);
+  }
+  plans.forEach((plan,i) => {
+    const p = rect(plan.id);
+    const active = selected === plan.id;
+    for (const n of children(plan.id).filter(n => n.id.startsWith("E"))) {
+      const e = rect(n.id), mid = (p.right+e.x)/2, end = e.x-5;
+      arrow("M"+p.right+" "+p.cy+" H"+mid+" V"+e.cy+" H"+end,end,e.cy,0,active||selected===n.id);
+    }
+    if (!i) return;
+    for (const key of plan.parents) {
+      if (!key.startsWith("E") || !byId.get(key).parents.includes(plans[i-1].id)) continue;
+      const src = $("node-"+key);
+      if (src.nextElementSibling) continue;
+      const prev = rect(key), end = p.y-5, mid = (prev.bottom+end)/2;
+      const r = Math.max(0,Math.min(9,(end-prev.bottom)/2));
+      arrow("M"+prev.cx+" "+prev.bottom+" V"+(mid-r)+" q0 "+r+" "+(-r)+" "+r+
+            " H"+(p.cx+r)+" q"+(-r)+" 0 "+(-r)+" "+r+" V"+end,p.cx,end,90,active||selected===key,true);
+    }
+  });
+}
+let selected;
+const panel = $("detail"), box = document.querySelector("dialog");
+const nodeRef = n => n.id+" · "+n.title;
+function discussion(n) {
+  const lines = [model.title, nodeRef(n)+"  ["+n.date+" · "+n.status+"]",text.ask+" · "+n.question,""];
+  const current = byId.get(model.current);
+  if (current !== n) lines.push(text.older+" · "+text.currentStatus+" "+nodeRef(current));
+  for (const key of n.parents) {
+    const p = byId.get(key);
+    lines.push(text.previous+" "+nodeRef(p)+" — "+p.summary);
+  }
+  lines.push("",n.summary,n.basis,n.result);
+  if (n.table.length) lines.push(...n.table.map(row => row.join(" | ")));
+  for (const child of children(n.id)) lines.push(text.next+" "+nodeRef(child)+" — "+child.summary);
+  lines.push("","5-plan/overview.html#"+n.id,text.prompt);
+  return lines.join("\n");
+}
+function openDraft(value, reference=false) {
+  $("dialogTitle").textContent = reference ? text.reference : text.dialogTitle;
+  $("feedback").textContent = "";
+  $("draft").value = value;
+  box.showModal();
+  $("draft").focus();
+  if (reference) $("draft").select();
+  else $("draft").setSelectionRange(0,0);
+  $("draft").scrollTop = 0;
+}
+async function copyString(value) {
+  try {
+    await navigator.clipboard.writeText(value);
+    return true;
+  } catch {
+    // Some local viewers only support copying a selection from the open document.
+    const field = el("textarea");
+    const focused = document.activeElement;
+    field.value = value;
+    field.style.cssText = "position:fixed;inset:0;opacity:0;pointer-events:none";
+    (box.open ? box : document.body).append(field);
+    field.select();
+    try {
+      return Boolean(document.execCommand?.("copy"));
+    } catch {
+      return false;
+    } finally {
+      field.remove();
+      focused?.focus({preventScroll:true});
+    }
+  }
+}
+$("copy").onclick = async () => {
+  if (await copyString($("draft").value)) {
+    $("feedback").textContent = text.copied;
+  } else {
+    $("draft").focus();
+    $("draft").select();
+    $("feedback").textContent = text.manual;
+  }
+};
+$("draft").oninput = () => { $("feedback").textContent = ""; };
+$("close").onclick = () => box.close();
+function fill(n) {
+  panel.replaceChildren();
+  if (!n) {
+    panel.append(el("h2","",text.start),el("p","",text.record),
+      refs([[text.index,"README.md"],[text.survey,"../3-paper/paper-survey/README.md"]]));
+    return;
+  }
+  const kind = n.id[0];
+  panel.dataset.kind = kind;
+  const back = action(text.back,"back",() => {
+    const item = $("node-"+n.id);
+    item.scrollIntoView({block:"center"});
+    item.focus({preventScroll:true});
+  },"back");
+  const meta = el("div","meta");
+  meta.append(label(n),el("time","",n.date));
+  panel.append(back,meta,el("h2","",n.title),el("p","lead",n.summary));
+  if (n.table.length) {
+    const table = el("table");
+    table.setAttribute("aria-label",n.title);
+    n.table.forEach((row,i) => {
+      const tr = table.insertRow();
+      for (const value of row) tr.append(el(i ? "td" : "th","",value));
+    });
+    panel.append(table);
+  }
+  panel.append(el("h3","",text.basis[kind]),el("p","",n.basis),
+               el("h3","",text.result[kind]),el("p","",n.result),refs(n.links));
+  const next = children(n.id);
+  if (n.parents.length || next.length) {
+    const row = el("div","relations");
+    row.append(el("span","",text.related));
+    function relation(other) {
+      const a = link(other.id,"#"+other.id);
+      a.title = nodeRef(other);
+      a.setAttribute("aria-label",a.title);
+      row.append(a);
+    }
+    n.parents.forEach(id => relation(byId.get(id)));
+    if (n.parents.length) row.append(icon("next"));
+    row.append(el("b","",n.id));
+    if (next.length) row.append(icon("next"));
+    next.forEach(relation);
+    panel.append(row);
+  }
+  const ask = el("div","ask"), buttons = el("div","buttons");
+  const header = el("h3","",n.id === model.current ? text.ask : text.past);
+  header.prepend(icon("chat"));
+  const reference = action(text.quote,"copy",async () => {
+    const value = nodeRef(n)+" · 5-plan/overview.html#"+n.id;
+    if (!(await copyString(value))) return openDraft(value,true);
+    reference.lastChild.textContent = text.copied;
+    setTimeout(() => { reference.lastChild.textContent = text.quote; },1800);
+  });
+  buttons.append(action(text.context,"chat",() => openDraft(discussion(n)),"action primary"),reference);
+  ask.append(header,el("p","",n.question),buttons);
+  panel.append(ask);
+}
+
+function select(reveal) {
+  const n = byId.get(location.hash.slice(1)) || byId.get(model.current);
+  if (selected) $("node-"+selected).removeAttribute("aria-current");
+  selected = n?.id;
+  const item = n && $("node-"+selected);
+  if (item) item.setAttribute("aria-current","true");
+  fill(n);
+  draw();
+  if (!item || !reveal) return;
+  if (mobile.matches) {
+    panel.scrollIntoView({block:"start"});
+    panel.focus({preventScroll:true});
+  } else {
+    item.scrollIntoView({block:"nearest"});
+    if (panel.getBoundingClientRect().top < 0) panel.scrollIntoView({block:"nearest"});
+  }
+}
+function go(key) {
+  if (location.hash === "#"+key) select(true);
+  else location.hash = key;
+}
+$("jump").onclick = () => go(model.current);
+document.addEventListener("click", event => {
+  const link = event.target.closest("a");
+  if (link && link.getAttribute("href").startsWith("#") && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault();
+    go(link.hash.slice(1));
+  }
+});
+window.addEventListener("hashchange",() => select(true));
+new ResizeObserver(draw).observe($("map"));
+select(byId.has(location.hash.slice(1)));
+</script>
+</body>
+</html>

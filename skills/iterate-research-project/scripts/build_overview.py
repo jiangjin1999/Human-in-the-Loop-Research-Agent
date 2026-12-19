@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""Render the explicit research path in 5-plan/README.md without scanning studies."""
+
+import argparse
+import json
+import re
+from datetime import date
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+TEMPLATE = Path(__file__).resolve().parents[1] / "assets/project-template/5-plan/overview.html"
+SLOT = '<script id="research-path" type="application/json">'
+BLOCK = re.compile(r"^<!-- overview (en|zh-CN|ja) (\S+) -->\n(.*?)^<!-- /overview -->$", re.M | re.S)
+NODE = re.compile(r"^### ([IPE][1-9]\d*) · (.+)$")
+LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
+
+
+def evidence(line, directory):
+    """Validate paths without opening any linked document or reserved outcome."""
+    links = LINK.findall(line)
+    if not links or LINK.sub("", line).strip():
+        raise ValueError(f"Expected local Markdown evidence links, got {line!r}")
+    for _, url in links:
+        target = urlsplit(url)
+        path = unquote(target.path)
+        if (target.scheme or target.netloc or not path or target.query or "\\" in url
+                or Path(path).is_absolute() or any(ord(c) < 32 for c in url)):
+            raise ValueError(f"Expected a project-relative evidence link, got {url!r}")
+        file = (directory / path).resolve()
+        if not file.is_relative_to(directory.parent) or not file.is_file():
+            raise ValueError(f"Missing evidence or link outside project: {url}")
+    return links
+
+
+def comparison(rows):
+    if not rows:
+        return []
+    cells = [[value.strip() for value in row.strip("|").split("|")] for row in rows]
+    if (len(cells) < 3 or not 2 <= len(cells[0]) <= 4
+            or any(not r.startswith("|") or not r.endswith("|") for r in rows)
+            or any(len(row) != len(cells[0]) for row in cells)
+            or not all(re.fullmatch(r":?-{3,}:?", c) for c in cells[1])):
+        raise ValueError("Expected a short Markdown table with 2 to 4 columns")
+    return [cells[0], *cells[2:]]
+
+
+def parse_node(lines, known, directory):
+    heading = NODE.fullmatch(lines[0])
+    if not heading or len(lines) < 7:
+        raise ValueError(f"Incomplete node: {lines[0]}")
+    key, title = heading.groups()
+    when, parents, status = lines[1].strip("*").split(" · ")
+    date.fromisoformat(when)
+    refs = [] if parents == "-" else [s.strip() for s in parents.split(",")]
+    if key in known or not status or len(set(refs)) != len(refs) or any(p not in known for p in refs):
+        raise ValueError(f"{key}: check ID, status and preceding nodes")
+    if key.startswith("I") and any(not p.startswith("I") for p in refs):
+        raise ValueError(f"{key}: a question may refine an earlier question")
+    if key.startswith("P") and not refs:
+        raise ValueError(f"{key}: identify the question, plan or experiment behind this plan")
+    if key.startswith("E") and (len(refs) != 1 or not refs[0].startswith("P")):
+        raise ValueError(f"{key}: identify one plan for this experiment")
+    if not (lines[3].startswith("- ") and lines[4].startswith("- ") and lines[-2].startswith("> ")):
+        raise ValueError(f"{key}: supply two bullets and a discussion question")
+    return dict(id=key, title=title, date=when, parents=refs, status=status,
+                summary=lines[2], basis=lines[3][2:], result=lines[4][2:],
+                table=comparison(lines[5:-2]), question=lines[-2][2:],
+                links=evidence(lines[-1], directory))
+
+
+def read_index(index):
+    raw = index.read_text(encoding="utf-8")
+    versions = {}
+    for lang, current, body in BLOCK.findall(raw):
+        if lang in versions:
+            raise ValueError(f"Duplicate overview language: {lang}")
+        lines = [line.strip() for line in body.splitlines() if line.strip()]
+        if len(lines) < 2 or not lines[0].startswith("## "):
+            raise ValueError("Give the overview a heading and one-line takeaway")
+        starts = [i for i, line in enumerate(lines) if line.startswith("### ")] + [len(lines)]
+        if starts[0] != 2:
+            raise ValueError("Use one line for the takeaway, then ### for each node")
+        nodes = {}
+        for start, stop in zip(starts, starts[1:]):
+            node = parse_node(lines[start:stop], nodes, index.parent)
+            nodes[node["id"]] = node
+        if current not in nodes and (nodes or current != "-"):
+            raise ValueError(f"Unknown current node: {current}")
+        versions[lang] = dict(title=lines[0][3:], summary=lines[1], current=current,
+                              nodes=list(nodes.values()))
+    if not versions or len(versions) != raw.count("<!-- overview ") or len(versions) != raw.count("<!-- /overview -->"):
+        raise ValueError("Check the overview markers in the plan index")
+    # Optional translations must describe the same research path.
+    shapes = {(v["current"], tuple((n["id"], n["date"], tuple(n["parents"]), tuple(
+        url for _, url in n["links"])) for n in v["nodes"])) for v in versions.values()}
+    if len(shapes) != 1:
+        raise ValueError("Translations disagree on current node, IDs, parents, dates or evidence")
+    return versions
+
+
+def build(root, check=False):
+    directory = root.resolve() / "5-plan"
+    output = directory / "overview.html"
+    versions = read_index(directory / "README.md")
+    payload = json.dumps(versions, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    template = TEMPLATE.read_text(encoding="utf-8")
+    prefix, slot, rest = template.partition(SLOT)
+    if not slot or "</script>" not in rest:
+        raise ValueError("Missing overview template slot")
+    html = prefix + slot + payload + rest[rest.index("</script>"):]
+    if output.is_symlink():
+        raise ValueError("Refusing to replace a linked overview")
+    if output.exists():
+        previous = output.read_text(encoding="utf-8")
+        if previous == html:
+            return
+        if SLOT not in previous:
+            raise ValueError(f"Existing page is not a generated overview: {output}")
+    if check:
+        raise ValueError(f"Missing or stale overview: {output}")
+    output.write_text(html, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("project", type=Path, nargs="?", default=Path.cwd())
+    cli.add_argument("--check", action="store_true", help="Report a missing or stale view without writing")
+    args = cli.parse_args()
+    try:
+        build(args.project, args.check)
+    except (OSError, ValueError) as exc:
+        cli.error(str(exc))

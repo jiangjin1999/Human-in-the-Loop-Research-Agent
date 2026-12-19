@@ -2,6 +2,16 @@
 
 [Project](../README.md) · [Plan](plan.md) · [Latest progress](progress.md) · [Decisions](milestones.md) · [Studies](../0-projects/README.md)
 
+[Research overview](overview.html)
+
+<!-- overview en - -->
+## Research project
+
+The research question is still open.
+<!-- /overview -->
+
+Keep the overview block here. Use stable IDs for research questions (I), plans (P) and experiments (E). Link each attempt to its plan and each revision to the result that prompted it. Regenerate the page with the skill after a meaningful change.
+
 ## Discussions and review notes
 
 Use `reviews/YYYY-MM-DD__topic.md` when a discussion or a decision needs its own record. Summarize the researcher's context, evidence, alternatives, recommendation, one open question and what waits. Distinguish a draft, a sent reminder and a decision. Link each useful note below.

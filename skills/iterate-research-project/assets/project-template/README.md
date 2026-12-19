@@ -2,7 +2,7 @@
 
 Replace this paragraph with the research question, why it matters and how you will recognize a useful answer.
 
-[Plan](5-plan/plan.md) · [Progress](5-plan/progress.md) · [Decisions](5-plan/milestones.md) · [Reviews and handoffs](5-plan/README.md) · [Working agreements](AGENTS.md)
+[Research overview](5-plan/overview.html) · [Plan](5-plan/plan.md) · [Progress](5-plan/progress.md) · [Decisions](5-plan/milestones.md) · [Reviews and handoffs](5-plan/README.md) · [Working agreements](AGENTS.md)
 
 | Area | What belongs here |
 | --- | --- |

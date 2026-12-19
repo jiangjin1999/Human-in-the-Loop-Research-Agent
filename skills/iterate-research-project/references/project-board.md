@@ -1,6 +1,6 @@
 # Project Board (PROJECT_BOARD.html)
 
-Use this reference only for a requested or existing board. Follow the project's equivalent paths. Show current state and links to evidence. Keep private review notes and mail status off public boards.
+For the single-project path from question to plan to experiment, use the [research overview](research-overview.md). Use this reference only for a requested or existing project board. Follow the project's equivalent paths. Show current state and links to evidence. Keep private review notes and mail status off public boards.
 
 ## 1. Purpose
 
