@@ -1,6 +1,6 @@
 {
-  "version": "2026-07-04-v1",
-  "updated": "2026-07-04",
+  "version": "2026-12-19-v1",
+  "updated": "2026-12-19",
   "projects": {
     "reasoning-baselines": { "priority": "high", "owner": "TBD" },
     "search-based-reasoning": { "priority": "medium", "owner": "TBD" },

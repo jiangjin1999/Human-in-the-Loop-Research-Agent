@@ -4,16 +4,16 @@ This project's local rules. Portfolio-wide rules live in the portfolio `PROJECT_
 
 ## Where things go
 
-- Goal / scope / owner / status / next / milestones → `_ai/project_overview.md`.
+- Follow [AGENTS.md](AGENTS.md) for discussion, human review and resumption. Keep the plan, progress, decisions and review notes in [5-plan](5-plan/README.md). The portfolio card in `_ai/project_overview.md` summarizes shared facts.
 - Board generation rules → `_ai/project_board_spec.md`.
 - Concrete attempts / experiment routes → `0-Project/<date>_<name>/` (never overview or long-term rules).
 - Notes that only make sense inside one attempt → `0-Project/<attempt>/docs/<date>_<topic>.md`.
-- Future attempt ideas → `0-Project/_parking-lot.md` or `_ai/task_plan.md`; do not create a full attempt until the idea has criteria or a concrete next action.
+- Future attempt ideas → `0-Project/_parking-lot.md` or `5-plan/plan.md`; do not create a full attempt until the idea has criteria or a concrete next action.
 - Abandoned or superseded attempts → keep evidence and stop reason; use `0-Project/_archive/` if moving them out of the active lane.
 - Design / methods / comparisons / discussions that are not experiments → `1-Docs/` with `1-Docs/README.md` as index.
-- Challenge review / drift / messy state → `1-Docs/<date>_challenge-review.md` plus `_ai/findings.md` and `_ai/task_plan.md`; create `0-Project/<date>_repair-<slug>/` only for a concrete repair.
+- Challenge review / drift / messy state → `1-Docs/<date>_challenge-review.md` plus `_ai/findings.md` and `5-plan/plan.md`; create `0-Project/<date>_repair-<slug>/` only for a concrete repair.
 - Data notes (source/version/method/QC/boundary) → `2-Data/DATA.md`. Derived data stays here, never written back to global `reasoning-data`.
-- Literature/evidence → `3-Paper_Survey/`.
+- Paper drafts and figures → `3-paper/`. Literature and evidence → `3-paper/paper-survey/`.
 - Project-local prompts/skills → `4-Skills/PROJECT_SKILLS.md`.
 
 ## Board classification (sync scale)
@@ -33,4 +33,4 @@ Before context gets long, after a small step completes, or before switching topi
 
 ## Safety
 
-Never put raw records, identifiers, secrets, or private excerpts into docs, board, skills, or `_ai`. Confirm Git identity before editing (see `GIT_WORKFLOW.md`).
+Never put raw records, identifiers, secrets, or private excerpts into docs, board, skills, or `_ai`. Confirm Git identity before committing (see `GIT_WORKFLOW.md`).

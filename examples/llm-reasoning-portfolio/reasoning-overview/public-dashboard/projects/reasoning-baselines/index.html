@@ -19,13 +19,15 @@
  th{color:#93a4c0;font-size:10.5px;text-transform:uppercase;letter-spacing:.4px;}
  .ov{background:#16223c;border:1px solid #26344f;border-radius:13px;padding:16px;margin-bottom:18px;}
  .ov b{color:#93a4c0;font-size:10.5px;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:2px;}
+ .wrap{overflow-wrap:anywhere;}
+ @media(max-width:540px){.cards{grid-template-columns:1fr;}.wrap{padding:20px 15px 60px;}}
 </style></head><body><div class="wrap">
 
 <a class="back" href="../../index.html">← Back to public dashboard</a>
 <h1>reasoning-baselines</h1>
 <div class="sub">priority: high · status: active (Phase 0) · public copy</div>
 <div class="ov"><b>Question</b><span>How much does Self-Consistency improve over greedy Chain-of-Thought on public reasoning tasks, and at what sampling cost?</span></div>
-<div class="ov"><b>Next action</b><span>Freeze GSM8K split + exact-match metric, then run the first CoT vs Self-Consistency attempt.</span></div>
+<div class="ov"><b>Next action</b><span>Confirm the exact GSM8K question list and final-answer scoring rule.</span></div>
 <h3 style="font-size:13px;color:#93a4c0;text-transform:uppercase;letter-spacing:.5px;">Key references (public)</h3>
 <table><thead><tr><th>Claim</th><th>Source</th></tr></thead><tbody><tr><td>Chain-of-Thought elicits reasoning</td><td>Wei et al. 2022</td></tr><tr><td>Self-Consistency beats greedy CoT</td><td>Wang et al. 2022</td></tr></tbody></table>
 </div></body></html>

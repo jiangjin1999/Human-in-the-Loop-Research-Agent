@@ -7,5 +7,5 @@
 - **Status:** planning.
 - **Next action:** Draft the with/without-reflection comparison note.
 - **Touches private data?** No.
-- **Milestones:** (1) reflection evidence note; (2) shared benchmark freeze (depends on reasoning-baselines); (3) single-pass vs reflection comparison.
+- **Proposed stages:** (1) reflection evidence note; (2) shared benchmark freeze (depends on reasoning-baselines); (3) single-pass vs reflection comparison.
 - **Blocker:** shared benchmark freeze (owned by reasoning-baselines) — needed for a fair comparison.

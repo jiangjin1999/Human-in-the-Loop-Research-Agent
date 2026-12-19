@@ -5,6 +5,6 @@
 - **Owner:** TBD.
 - **Priority:** high.
 - **Status:** active (Phase 0 — freezing benchmark + metric).
-- **Next action:** Freeze the GSM8K split + exact-match metric, then run the first CoT vs Self-Consistency attempt.
+- **Next action:** Confirm the exact GSM8K question list and final-answer scoring rule.
 - **Touches private data?** No — public benchmarks only.
-- **Milestones:** (1) benchmark+metric frozen; (2) CoT baseline; (3) Self-Consistency sweep over sample count; (4) accuracy/cost trade-off note.
+- **Proposed stages:** (1) benchmark+metric frozen; (2) CoT baseline; (3) Self-Consistency sweep over sample count; (4) accuracy/cost trade-off note.

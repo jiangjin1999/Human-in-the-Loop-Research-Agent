@@ -73,6 +73,19 @@
   .fbpanel input,.fbpanel textarea,.fbpanel select{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12px;}
   .fbpanel .submit{all:unset;cursor:pointer;display:block;text-align:center;margin-top:12px;background:var(--accent);color:#fff;border-radius:8px;padding:9px;font-size:12.5px;font-weight:600;}
   .fbpanel .note{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.5;}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .panel{overflow-wrap:anywhere;}
+  .panel table{overflow-wrap:normal;}
+  #v-materials,#v-references,details.attempt{overflow-x:auto;}
+  .fbpanel{max-width:calc(100vw - 36px);right:18px;}
+  @media(max-width:620px){
+    .topbrand{flex-wrap:wrap;gap:8px;padding:10px 14px;}
+    .wrap{padding:14px 14px 78px;overflow-wrap:anywhere;}
+    .panel,.overview{padding:14px;}
+    .nav{gap:6px;}
+    .nav button{font-size:12px;padding:8px 10px;}
+    table.t{min-width:510px;}
+  }
 </style>
 </head>
 <body>
@@ -87,7 +100,7 @@
 
   <div class="wrap">
     <h1 class="title" id="title"></h1>
-    <div class="sub">Project map · generated from Markdown &amp; <code>_ai/</code> · never edited by hand</div>
+    <div class="sub">Project map · study evidence and <code>5-plan/</code></div>
 
     <!-- persistent overview -->
     <section class="overview" id="overview"></section>
@@ -118,7 +131,7 @@
     <div class="note">Example only — front-end demo; nothing is stored. In the real system this posts to a private store.</div>
   </div>
 
-<script id="BOARD" type="application/json">{"project": "_PROJECT_TEMPLATE", "version": "2026-07-04-v1", "overview": {"question": "<replace: what does this project answer?>", "scope": "<in / out of scope>", "owner": "—", "priority": "TBD", "status": "template", "next": "Copy to reasoning-project/<name>/ and fill _ai/project_overview.md", "blocker": "", "milestones": ["<checkpoint 1>", "<checkpoint 2>"]}, "progress": [{"date": "2026-07-04", "text": "Template skeleton created."}], "plan": ["Replace every overview field.", "Add your first dated attempt under 0-Project/.", "Sync this board (Level 2) and the dashboard (Level 3)."], "docs": {"note": "Docs index lives in 1-Docs/README.md. This tree mirrors the folder structure.", "tree": [{"name": "1-Docs/", "children": [{"name": "README.md", "note": "fixed index"}]}]}, "tasks": [], "materials": [{"dataset": "<add here>", "source": "e.g. GSM8K (public)", "access": "Public", "version": "TBD", "method": "split/prompt notes", "qc": "needs check", "boundary": "name + aggregate metrics only"}], "references": [{"claim": "<example>", "source": "Author Year, public paper", "evidence": "key result", "effect": "what we will do differently"}]}</script>
+<script id="BOARD" type="application/json">{"project": "_PROJECT_TEMPLATE", "version": "2026-12-19-v1", "overview": {"question": "What question will this project answer?", "scope": "To be discussed", "owner": "—", "priority": "TBD", "status": "template", "next": "Start with the question and review points in 5-plan/plan.md.", "blocker": "", "milestones": []}, "progress": [], "plan": ["Discuss the question and scope.", "Agree on steps, evidence and review points."], "docs": {"note": "Use the project README to navigate the plan and studies.", "tree": [{"name": "1-Docs/", "children": [{"name": "README.md", "note": "fixed index"}]}, {"name": "3-paper/", "children": [{"name": "paper-survey/", "note": "Reading notes and evidence"}]}, {"name": "5-plan/", "children": [{"name": "README.md"}, {"name": "plan.md"}, {"name": "progress.md"}, {"name": "milestones.md"}]}]}, "tasks": [], "materials": [], "references": []}</script>
 <script>
   const B = JSON.parse(document.getElementById('BOARD').textContent);
   const esc = s => (s==null?'':String(s)).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -187,7 +200,7 @@
   function forceFreshReload(){ const u=new URL(location.href); u.searchParams.set('v',Date.now()); location.replace(u.toString()); }
   // feedback
   function toggleFb(){ document.getElementById('fbpanel').classList.toggle('open'); }
-  function fakeSubmit(){ toggleFb(); alert('Thanks — recorded locally only in this example.'); }
+  function fakeSubmit(){ toggleFb(); alert('Demo only. No feedback was sent or stored.'); }
 </script>
 </body>
 </html>

@@ -5,7 +5,7 @@ Read this before creating or significantly changing the portfolio dashboard. The
 ## Positioning
 
 - The dashboard should feel like a portfolio-management / control console, visually distinct from any single-project research roadmap.
-- It is a map and navigation surface. Detailed work stays in each project's documents and `_ai` memory.
+- It is a map and navigation surface. Detailed work stays in each project's documents and project plan.
 - Keep it public-safe: no real local paths, private data, secrets, or clickable internal files.
 
 ## Layout
@@ -42,7 +42,7 @@ Read this before creating or significantly changing the portfolio dashboard. The
 Three parts, in this order:
 
 1. **Big-project idea:** small structure cards that match the top-level core folders one-to-one, showing the real folder names `<slug>-overview`, `<slug>-data`, `<slug>-project`, `<slug>-ai` and each function. The root `PROJECT_GUIDELINES.md` is described as the global-rule file, not a folder card.
-2. **Single-project iteration:** the same card format for the `_PROJECT_TEMPLATE` core folders `0-Project`, `1-Docs`, `2-Data`, `3-Paper_Survey`, `4-Skills`, `_ai`, each with the real folder name and function. Write `0-Project` as the real folder name, not an abstract step. Keep only explanatory text and folder cards here — no separate rule strip.
+2. **Single-project iteration.** Show the actual template names for studies, documents, data, papers, skills and plans. Explain that the survey lives under the paper folder and that the plan includes human review points.
 3. **Behavior norms:** split into `Everyday use` (creating, updating, syncing, cross-project judgment during iteration) and `Initialization` (Git identity/setup, preparation before creating or taking over a project). Long explanations collapse into a corner help layer. Behavior-norm card edits, highlight flags, added cards, and card order are team facts and must persist through the protected state store.
 
 This view also states the single-project collaboration frame: the single-project HTML is a project map, Docs keeps only one fixed `README.md` entry, and AI indexes/synchronizes and asks a human on conflicts or high-impact gaps. It reminds users of the working-directory rule, the project data-management rule, Git identity, modular collaboration language, and high-impact rule confirmation.

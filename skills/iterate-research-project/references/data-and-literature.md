@@ -1,65 +1,15 @@
-# Data And Literature
+# Data, paper and literature
 
-Use this reference when handling datasets, benchmarks, paper surveys, evidence summaries, and method implications.
+## Data notes
 
-## Data Notes
+Use `2-data/DATA.md` or the existing registry. For each source, record the version, provenance, intended use, permitted locations, checks performed, known gaps and redistribution limits. Track derivation from input version to method, output and study. Record unknown permissions as unresolved.
 
-Record data and benchmark context in `2-Data/DATA.md` (one block per source, plus optional per-source cards):
+Keep raw and derived records in approved storage. The project may own a description or link to an existing store. Avoid copying inputs just to make a template look complete. Never expose private records, secrets or machine paths in a board, public example, external review or reminder.
 
-| Field | Meaning |
-| --- | --- |
-| Source | Dataset, benchmark, API, simulation, or human-created artifact |
-| Version | Release, commit, date, or snapshot |
-| Access class | open, restricted, synthetic, internal, or TBD |
-| Role | raw source, derived artifact, evaluation set, annotation, intermediate, or TBD |
-| Allowed locations | Where files and outputs may live |
-| QC state | Known checks, gaps, failures, and next checks |
-| Public boundary | What can appear in public summaries and on the board |
+## Paper
 
-Do not place raw sensitive records or identity-bearing examples in summaries or on the board. Use aggregated, synthetic, or public examples instead. Track cleaning and derivation steps (source → method → output → location) so the Data view stays trustworthy.
+`3-paper/` holds the outline, manuscript drafts, figures, revisions and responses to reviewers when those exist. Keep each reported result traceable to its originating study, version, evaluation and limitations. Before reusing an old result, check that its scope and definitions still apply.
 
-## Literature Notes
+`3-paper/paper-survey/` holds the reading queue, reading notes and an optional `evidence-matrix.md`. For a source that changes a decision, record the question, method, evidence, key limitation, citation and implication for this project. Link to original sources where redistribution is unclear. Leave existing read-only literature collections in place.
 
-Keep literature under `3-Paper_Survey/` (a reading queue in `README.md`, one note per paper, and an `evidence-matrix.md` when several sources bear on one claim). For each paper or external source, record:
-
-```markdown
-## Paper title
-
-Problem:
-
-Method:
-
-Data or benchmark:
-
-Key finding:
-
-Limitation:
-
-Implication for this project:
-
-Decision impact:
-```
-
-Prefer concise paraphrase and links. Quote only short excerpts when needed.
-
-## Evidence-To-Decision Flow
-
-1. Add the paper to the reading queue in `3-Paper_Survey/README.md`.
-2. Summarize the paper only when it affects a method, benchmark, metric, scope, or decision.
-3. Link the paper note from the relevant doc, attempt, or project overview, and record it in `3-Paper_Survey/evidence-matrix.md` if it supports or conflicts with a project claim.
-4. If the paper changes the next action, update `_ai/task_plan.md`.
-5. If the paper reveals a risk or open question, update `_ai/findings.md`.
-6. If paper evidence changed the References or Data view, sync `PROJECT_BOARD.html` per the Sync Scale.
-
-## LLM Reasoning Example Paper Queue
-
-| Paper | Use in example project |
-| --- | --- |
-| Chain-of-Thought Prompting | Baseline prompting and trace format |
-| Self-Consistency | Sampling-based aggregation attempt |
-| ReAct | Reasoning plus action/tool-use framing |
-| Tree of Thoughts | Search-based subproject structure |
-| Reflexion | Feedback and memory iteration |
-| Graph of Thoughts | Graph-structured reasoning attempts |
-| Towards Large Reasoning Models | Survey context for reinforced reasoning |
-| Agentic Reasoning for Large Language Models | Survey context for planning, action, and learning |
+When a paper suggests a different evaluation, link the evidence to a proposal in the plan discussion. The agreed protocol stays in effect until the researcher changes it. Record the reason for any adopted change and keep earlier results tied to their original protocol.

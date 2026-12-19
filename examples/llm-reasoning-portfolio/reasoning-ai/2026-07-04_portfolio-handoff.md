@@ -20,4 +20,4 @@ Cross-project AI context that should survive a single conversation. Keep it publ
 
 ## Handoff fields
 
-- Status: active. Next: freeze benchmark + run first baseline attempt. Blocker: none at portfolio level. Owner: TBD. Evidence: `reasoning-project/reasoning-baselines/3-Paper_Survey/evidence-matrix.md`. Last sync: 2026-07-04.
+- Status: active. Next: freeze benchmark + run first baseline attempt. Blocker: none at portfolio level. Owner: TBD. Evidence: `reasoning-project/reasoning-baselines/3-paper/paper-survey/evidence-matrix.md`. Last sync: 2026-07-04.

@@ -5,6 +5,6 @@
 - **Owner:** TBD.
 - **Priority:** medium.
 - **Status:** planning.
-- **Next action:** Finish the ToT vs GoT evidence note, then define a small search task where branching plausibly helps.
+- **Next action:** Finish the ToT vs GoT evidence note, then define a small search task.
 - **Touches private data?** No.
-- **Milestones:** (1) ToT vs GoT evidence note; (2) small search task defined; (3) linear vs search comparison with compute logged.
+- **Proposed stages:** (1) ToT vs GoT evidence note; (2) small search task defined; (3) linear vs search comparison with compute logged.

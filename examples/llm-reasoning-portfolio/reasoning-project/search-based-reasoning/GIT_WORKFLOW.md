@@ -1,15 +1,3 @@
-# Git Workflow — search-based-reasoning
+# Git workflow
 
-Configure your own identity before editing:
-
-```bash
-git config user.name "Your name or handle"
-git config user.email "you@example.com"
-```
-
-- Commit after each real change; message like `name: short description`.
-- Stage explicit paths only (never `git add -A` / `git add .`).
-- Never commit data, logs, caches, secrets, or private excerpts.
-- On conflict, missing identity, or possible sensitive data: stop and report.
-
-Run `scripts/init_project_git.sh` once to check identity and hygiene.
+Check the repository and current changes before editing. When committing, use the contributor's configured Git identity. If it is missing, leave the edits for review. Stage explicit files and inspect the diff. Keep data, logs, mail records, private excerpts, tokens and caches out of commits. Preserve other contributors' work. Push or publish only within the agreed scope.

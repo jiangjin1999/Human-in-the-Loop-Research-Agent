@@ -1,0 +1,25 @@
+# Keep local routing, credentials and raw artifacts out of commits.
+.env
+.env.*
+*.key
+*.pem
+*.token
+*.secret
+*.log
+*.pid
+*.tmp
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+node_modules/
+.private/
+2-data/**
+!2-data/DATA.md
+0-projects/**/data/
+0-projects/**/inputs/
+0-projects/**/outputs/
+0-projects/**/inventory/
+0-projects/**/assets/
+3-paper/paper-survey/**/*.pdf

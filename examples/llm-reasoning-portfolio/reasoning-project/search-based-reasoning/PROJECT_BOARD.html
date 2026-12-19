@@ -73,6 +73,19 @@
   .fbpanel input,.fbpanel textarea,.fbpanel select{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12px;}
   .fbpanel .submit{all:unset;cursor:pointer;display:block;text-align:center;margin-top:12px;background:var(--accent);color:#fff;border-radius:8px;padding:9px;font-size:12.5px;font-weight:600;}
   .fbpanel .note{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.5;}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .panel{overflow-wrap:anywhere;}
+  .panel table{overflow-wrap:normal;}
+  #v-materials,#v-references,details.attempt{overflow-x:auto;}
+  .fbpanel{max-width:calc(100vw - 36px);right:18px;}
+  @media(max-width:620px){
+    .topbrand{flex-wrap:wrap;gap:8px;padding:10px 14px;}
+    .wrap{padding:14px 14px 78px;overflow-wrap:anywhere;}
+    .panel,.overview{padding:14px;}
+    .nav{gap:6px;}
+    .nav button{font-size:12px;padding:8px 10px;}
+    table.t{min-width:510px;}
+  }
 </style>
 </head>
 <body>
@@ -87,7 +100,7 @@
 
   <div class="wrap">
     <h1 class="title" id="title"></h1>
-    <div class="sub">Project map · generated from Markdown &amp; <code>_ai/</code> · never edited by hand</div>
+    <div class="sub">Project map · study evidence and <code>5-plan/</code></div>
 
     <!-- persistent overview -->
     <section class="overview" id="overview"></section>
@@ -118,7 +131,7 @@
     <div class="note">Example only — front-end demo; nothing is stored. In the real system this posts to a private store.</div>
   </div>
 
-<script id="BOARD" type="application/json">{"project": "search-based-reasoning", "version": "2026-07-04-v1", "overview": {"question": "When does inference-time search over steps (Tree/Graph of Thoughts) beat linear CoT, and at what compute overhead?", "scope": "In — ToT/GoT step expansion + evaluation, a small search task, compute accounting. Out — training, private data.", "owner": "TBD", "priority": "medium", "status": "planning", "next": "Finish ToT vs GoT evidence note, then define a small search task", "blocker": "", "milestones": ["ToT vs GoT evidence note", "small search task defined", "linear vs search comparison with compute logged"]}, "progress": [{"date": "2026-07-04", "text": "Project initialized from _PROJECT_TEMPLATE; registered on dashboard (medium priority, planning)."}], "plan": ["Finish ToT vs GoT evidence note.", "Pick a small search-friendly task (e.g. Game of 24).", "Compare linear CoT vs ToT vs GoT; log nodes expanded."], "docs": {"note": "Design/method notes live in 1-Docs/. Evidence is in 3-Paper_Survey/evidence-matrix.md.", "tree": [{"name": "1-Docs/", "children": [{"name": "README.md", "note": "index (add task design)"}]}]}, "tasks": [], "materials": [{"dataset": "Game of 24 (public task)", "source": "public", "access": "Public", "version": "TBD", "method": "small search-friendly arithmetic puzzles", "qc": "needs task list freeze", "boundary": "task description + aggregate solve-rate only"}], "references": [{"claim": "Tree of Thoughts (lookahead/backtracking) beats linear CoT on search-heavy tasks", "source": "Yao et al. 2023", "evidence": "Large gains on Game of 24", "effect": "Use ToT as primary search baseline"}, {"claim": "Graph of Thoughts can improve quality/cost over a pure tree", "source": "Besta et al. 2023", "evidence": "Better quality-per-cost on some tasks", "effect": "Compare GoT vs ToT; log compute"}, {"claim": "Search gains come with compute overhead", "source": "Yao 2023; Besta 2023", "evidence": "More node expansions per question", "effect": "Report accuracy vs nodes expanded"}]}</script>
+<script id="BOARD" type="application/json">{"project": "search-based-reasoning", "version": "2026-12-19-v1", "overview": {"question": "When does inference-time search over steps (Tree/Graph of Thoughts) beat linear CoT, and at what compute overhead?", "scope": "In — ToT/GoT step expansion + evaluation, a small search task, compute accounting. Out — training, private data.", "owner": "TBD", "priority": "medium", "status": "planning", "next": "Finish the ToT vs GoT evidence note, then define a small search task.", "blocker": "", "milestones": ["ToT vs GoT evidence note", "small search task defined", "linear vs search comparison with compute logged"]}, "progress": [{"date": "2026-07-04", "text": "Project initialized from _PROJECT_TEMPLATE; registered on dashboard (medium priority, planning)."}], "plan": ["Finish the ToT vs GoT evidence note, then define a small search task.", "Pick a small search-friendly task (e.g. Game of 24).", "Compare linear CoT vs ToT vs GoT; log nodes expanded."], "docs": {"note": "Design/method notes live in 1-Docs/. Evidence is in 3-paper/paper-survey/evidence-matrix.md.", "tree": [{"name": "1-Docs/", "children": [{"name": "README.md", "note": "index (add task design)"}]}, {"name": "3-paper/", "children": [{"name": "paper-survey/", "note": "Reading notes and evidence"}]}, {"name": "5-plan/", "children": [{"name": "README.md"}, {"name": "plan.md"}, {"name": "progress.md"}, {"name": "milestones.md"}]}]}, "tasks": [], "materials": [{"dataset": "Game of 24 (public task)", "source": "public", "access": "Public", "version": "TBD", "method": "small search-friendly arithmetic puzzles", "qc": "needs task list freeze", "boundary": "task description + aggregate solve-rate only"}], "references": [{"claim": "Tree of Thoughts (lookahead/backtracking) beats linear CoT on search-heavy tasks", "source": "Yao et al. 2023", "evidence": "Large gains on Game of 24", "effect": "Use ToT as primary search baseline"}, {"claim": "Graph of Thoughts can improve quality/cost over a pure tree", "source": "Besta et al. 2023", "evidence": "Better quality-per-cost on some tasks", "effect": "Compare GoT vs ToT; log compute"}, {"claim": "Search gains come with compute overhead", "source": "Yao 2023; Besta 2023", "evidence": "More node expansions per question", "effect": "Report accuracy vs nodes expanded"}]}</script>
 <script>
   const B = JSON.parse(document.getElementById('BOARD').textContent);
   const esc = s => (s==null?'':String(s)).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -187,7 +200,7 @@
   function forceFreshReload(){ const u=new URL(location.href); u.searchParams.set('v',Date.now()); location.replace(u.toString()); }
   // feedback
   function toggleFb(){ document.getElementById('fbpanel').classList.toggle('open'); }
-  function fakeSubmit(){ toggleFb(); alert('Thanks — recorded locally only in this example.'); }
+  function fakeSubmit(){ toggleFb(); alert('Demo only. No feedback was sent or stored.'); }
 </script>
 </body>
 </html>

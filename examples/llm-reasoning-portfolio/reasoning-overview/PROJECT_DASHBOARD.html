@@ -106,7 +106,23 @@
   .fbpanel input,.fbpanel textarea,.fbpanel select{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12px;}
   .fbpanel .submit{all:unset;cursor:pointer;display:block;text-align:center;margin-top:12px;background:var(--accent);color:#fff;border-radius:8px;padding:9px;font-size:12.5px;font-weight:600;}
   .fbpanel .note{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.5;}
-  @media(max-width:760px){ .sidebar{display:none;} .norms{grid-template-columns:1fr;} }
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .dgroup{overflow-x:auto;}
+  .fbpanel{max-width:calc(100vw - 36px);right:18px;}
+  @media(max-width:760px){
+    .layout{display:block;}
+    .sidebar{position:static;height:auto;width:100%;padding:10px;border-right:0;border-bottom:1px solid var(--line);}
+    .brand,.side-foot,.nav button .dot{display:none;}
+    .nav{flex-direction:row;gap:4px;margin-top:0;}
+    .nav button{flex:1;justify-content:center;text-align:center;font-size:12px;padding:8px 4px;min-height:28px;}
+    .main{padding:18px 16px 80px;overflow-wrap:anywhere;}
+    .topbar{flex-wrap:wrap;gap:10px;}
+    .overview .stats{gap:16px;}
+    .stat .l{font-size:10px;}
+    .cards,.norms{grid-template-columns:1fr;}
+    .pcard .head{flex-wrap:wrap;}
+    table.data{min-width:540px;}
+  }
 </style>
 </head>
 <body>
@@ -131,7 +147,7 @@
     <div class="topbar">
       <h1>LLM Reasoning — Research Portfolio</h1>
       <div class="right">
-        <span class="ver" id="ver">2026-07-04-v1</span>
+        <span class="ver" id="ver">2026-12-19-v1</span>
         <select class="theme" id="theme" onchange="setTheme(this.value)">
           <option value="slate">Slate</option>
           <option value="graphite">Graphite</option>
@@ -220,9 +236,9 @@
           <div class="fcard"><div class="fname">0-Project/</div><div class="fdesc">Concrete attempts only — each a dated subfolder with its own data/docs/outputs/reports/scripts + TASK_BOARD.md.</div></div>
           <div class="fcard"><div class="fname">1-Docs/</div><div class="fdesc">Design, methods, comparisons. <code>1-Docs/README.md</code> is the fixed index.</div></div>
           <div class="fcard"><div class="fname">2-Data/</div><div class="fdesc">Data notes only in <code>2-Data/DATA.md</code>. Derived data stays here, never written back to global data.</div></div>
-          <div class="fcard"><div class="fname">3-Paper_Survey/</div><div class="fdesc">Literature + evidence: claim, evidence, effect on this project's decisions.</div></div>
+          <div class="fcard"><div class="fname">3-paper/</div><div class="fdesc">Drafts, figures and revisions. Reading notes live in <code>paper-survey/</code>.</div></div>
           <div class="fcard"><div class="fname">4-Skills/</div><div class="fdesc">Project-local prompts/procedures in <code>4-Skills/PROJECT_SKILLS.md</code>.</div></div>
-          <div class="fcard"><div class="fname">_ai/</div><div class="fdesc">AI memory: project_overview, project_board_spec, task_plan, findings, progress.</div></div>
+          <div class="fcard"><div class="fname">5-plan/</div><div class="fdesc">Plan, progress, decisions and review points agreed with the researcher.</div></div>
         </div>
       </div>
 
@@ -232,7 +248,7 @@
           <div class="ncard">
             <h4>Everyday use</h4>
             <ul>
-              <li>Update Markdown / <code>_ai</code> first, then the board, then this dashboard.</li>
+              <li>Update the study and plan first, then the board, then this dashboard.</li>
               <li>Status needs an evidence path before done / paused / blocked.</li>
               <li>Keep <b>next action</b> singular and concrete.</li>
               <li>No raw records, secrets, or private excerpts anywhere public.</li>
@@ -241,10 +257,10 @@
           <div class="ncard">
             <h4>Initialization</h4>
             <ul>
-              <li>Confirm Git identity before creating or editing a project.</li>
+              <li>Discuss the question, previous work and constraints.</li>
               <li>Copy <code>_PROJECT_TEMPLATE</code> → <code>reasoning-project/&lt;name&gt;</code>.</li>
-              <li>Fill <code>_ai/project_overview.md</code>, add a registry row, then sync this dashboard (Level 3).</li>
-              <li>Initialize the project map + public copy under <code>public-dashboard/projects/&lt;slug&gt;/</code>.</li>
+              <li>Agree on the plan and reviews in <code>5-plan/</code>. Add a registry row and sync the card.</li>
+              <li>Prepare a separate public summary only for an authorized release.</li>
             </ul>
           </div>
         </div>
@@ -270,16 +286,16 @@
   // ---- projects data (template pinned first) ----
   const PROJECTS = [
     { slug:"_PROJECT_TEMPLATE", name:"_PROJECT_TEMPLATE", pinned:true, prio:"TBD", owner:"—",
-      status:"template", time:"2026-07-04", next:"Copy to reasoning-project/<name>/ and fill _ai/project_overview.md",
-      page:"../reasoning-project/_PROJECT_TEMPLATE/README.md" },
+      status:"template", time:"2026-12-19", next:"Start with the question and review points in 5-plan/plan.md.",
+      page:"../reasoning-project/_PROJECT_TEMPLATE/PROJECT_BOARD.html" },
     { slug:"reasoning-baselines", name:"reasoning-baselines", prio:"high", owner:"TBD",
-      status:"active (Phase 0)", time:"2026-07-04", next:"Freeze GSM8K split + metric, then run first attempt",
+      status:"active (Phase 0)", time:"2026-12-19", next:"Confirm the exact GSM8K question list and final-answer scoring rule.",
       page:"../reasoning-project/reasoning-baselines/PROJECT_BOARD.html" },
     { slug:"search-based-reasoning", name:"search-based-reasoning", prio:"medium", owner:"TBD",
-      status:"planning", time:"2026-07-04", next:"Finish ToT vs GoT evidence note, then define a small search task",
+      status:"planning", time:"2026-12-19", next:"Finish the ToT vs GoT evidence note, then define a small search task.",
       page:"../reasoning-project/search-based-reasoning/PROJECT_BOARD.html" },
     { slug:"reflection-agents", name:"reflection-agents", prio:"medium", owner:"TBD",
-      status:"planning", time:"2026-07-04", next:"Draft the with/without-reflection comparison note",
+      status:"planning", time:"2026-12-19", next:"Draft the with/without-reflection comparison note.",
       page:"../reasoning-project/reflection-agents/PROJECT_BOARD.html" },
   ];
 
@@ -299,7 +315,7 @@
   function populateOwners(){ const s=document.getElementById('f-owner'); [...new Set(PROJECTS.map(p=>p.owner))].forEach(o=>{const opt=document.createElement('option');opt.value=o;opt.textContent=o;s.appendChild(opt);}); }
   function applyFilters(){
     const o=document.getElementById('f-owner').value, pr=document.getElementById('f-prio').value;
-    renderCards(PROJECTS.filter(p=>(!o||p.owner===o)&&(!pr||p.prio===pr)));
+    renderCards(PROJECTS.filter(p=>p.pinned||((!o||p.owner===o)&&(!pr||p.prio===pr))));
   }
   function resetFilters(){ document.getElementById('f-owner').value=''; document.getElementById('f-prio').value=''; renderCards(PROJECTS); }
 
@@ -313,7 +329,7 @@
   function setTheme(t){ document.documentElement.setAttribute('data-theme',t); localStorage.setItem('reasoning-theme',t); }
   // ---- feedback ----
   function toggleFb(){ document.getElementById('fbpanel').classList.toggle('open'); }
-  function fakeSubmit(){ toggleFb(); alert('Thanks — recorded locally only in this example.'); }
+  function fakeSubmit(){ toggleFb(); alert('Demo only. No feedback was sent or stored.'); }
 
   (function init(){
     const t=localStorage.getItem('reasoning-theme'); if(t){ document.getElementById('theme').value=t; setTheme(t); }

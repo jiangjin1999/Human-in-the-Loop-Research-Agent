@@ -1,15 +1,15 @@
-# _PROJECT_TEMPLATE
+# Portfolio project template
 
-_PROJECT_TEMPLATE is a formal project in the `reasoning` portfolio. It follows the shared single-project template so its map and the portfolio dashboard stay consistent.
+Adapt this project to the research question. Keep draft steps and accepted decisions distinct.
+
+[Plan](5-plan/plan.md) · [Progress](5-plan/progress.md) · [Decisions](5-plan/milestones.md) · [Review index](5-plan/README.md) · [Agent instructions](AGENTS.md)
 
 ## Navigate
 
-- `PROJECT_BOARD.html` — this project's map (single page): a persistent **Back to dashboard** link, version status, a persistent overview, and five views (Progress, Docs, Tasks, Materials, References).
-- `0-Project/` — concrete attempts; each attempt is a dated subfolder with its own data/docs/outputs/reports/scripts and a TASK_BOARD.md.
-- `1-Docs/` — project-level discussions, design, methods, comparisons (`1-Docs/README.md` is the index).
-- `2-Data/` — data notes only (`2-Data/DATA.md`).
-- `3-Paper_Survey/` — literature and evidence (`evidence-matrix.md`).
-- `4-Skills/` — project-local prompts/procedures (`4-Skills/PROJECT_SKILLS.md`).
-- `_ai/` — AI working memory (project_overview, project_board_spec, task_plan, findings, progress).
+- [Project board](PROJECT_BOARD.html) and [local guidelines](PROJECT_GUIDELINES.md).
+- [Studies](0-Project/README.md) and [methods](1-Docs/README.md).
+- [Data notes](2-Data/DATA.md) and [project skills](4-Skills/PROJECT_SKILLS.md).
+- [Manuscript and figures](3-paper/README.md) with a [literature survey](3-paper/paper-survey/README.md).
+- [Portfolio card](_ai/project_overview.md), [board specification](_ai/project_board_spec.md) and [findings](_ai/findings.md).
 
-Edit from this project root. Sync order: Markdown / `_ai` first, then `PROJECT_BOARD.html`, then the portfolio dashboard if a portfolio-level field changed.
+Work from the project root. Record the evidence and update the plan before refreshing the board or portfolio.

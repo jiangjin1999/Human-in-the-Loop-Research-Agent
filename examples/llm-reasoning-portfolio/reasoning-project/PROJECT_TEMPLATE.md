@@ -1,10 +1,8 @@
-# How to start a project
+# Add a project to this portfolio
 
-1. Confirm your Git identity (`git config user.name`, `git config user.email`).
-2. Copy the skeleton: `cp -R _PROJECT_TEMPLATE reasoning-project/<project-name>`.
-3. Fill `_ai/project_overview.md` (question, scope, owner, priority, next step, whether it touches private data).
-4. Add the project as a card row in `reasoning-project/README.md`.
-5. Sync `reasoning-overview/PROJECT_DASHBOARD.html` (Level 3): a new Project Board card and a project-page link.
-6. Initialize the project map `PROJECT_BOARD.html` and its public copy under `reasoning-overview/public-dashboard/projects/<slug>/`.
+1. Start from the [portfolio template](_PROJECT_TEMPLATE/README.md) for a new folder. Register an existing project where it already lives.
+2. Fill in its question, scope, initial steps, acceptance checks and requested human review points. Adapt the project [instructions](_PROJECT_TEMPLATE/AGENTS.md) and [plan](_PROJECT_TEMPLATE/5-plan/plan.md). A draft is a proposal.
+3. Update the [registry](README.md) and [dashboard](../reasoning-overview/PROJECT_DASHBOARD.html). Give the project its own board if needed. Check that the links work.
+4. Prepare a public summary only for an authorized release. No internal review material belongs in the public copy.
 
-The canonical skeleton and its rules are described in `reasoning-overview/PROJECT_TEMPLATE.md`.
+See [the template guide](../reasoning-overview/PROJECT_TEMPLATE.md) for the folder mapping.

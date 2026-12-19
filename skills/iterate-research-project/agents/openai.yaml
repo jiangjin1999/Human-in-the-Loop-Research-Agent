@@ -1,4 +1,4 @@
 interface:
-  display_name: "Iterative Research Project"
-  short_description: "Iterate one research project and keep its PROJECT_BOARD.html in sync"
-  default_prompt: "Use $iterate-research-project to plan the next iteration and sync the project board."
+  display_name: "Human-in-the-Loop Research"
+  short_description: "Plan research, run agreed steps, and review key decisions"
+  default_prompt: "Use $iterate-research-project to discuss my idea, draft a plan and agree on the points I want to review before execution."

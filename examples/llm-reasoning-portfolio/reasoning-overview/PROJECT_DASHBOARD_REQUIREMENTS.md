@@ -19,11 +19,13 @@ This file is the running specification for the portfolio dashboard. Describe a c
 ## Sync scale (how much to change)
 
 - **Level 0** — no dashboard change (typo, internal note).
-- **Level 1** — update Markdown / `_ai` only.
+- **Level 1** — update the project records only.
 - **Level 2** — also update this project's `PROJECT_BOARD.html`.
 - **Level 3** — also update `PROJECT_DASHBOARD.html` because a portfolio-level field changed (project set, owner, priority, status, next, public state, deployment/version).
 
 ## Change log (newest first)
+
+- `2026-12-19-v1` — The template includes a paper area with its survey and a single plan with review points. Link its board from the pinned card. Preserve the older study and data paths. The guide explains the handoff to the researcher. On small screens, place the three navigation buttons above the overview and scroll wide tables inside their panel.
 
 - `2026-07-05-lanes` — clarified that parked future plans and archived/deprecated projects are secondary lanes, not default Project Board work.
 - `2026-07-04-v1` — initial dashboard: overview + three views, focus filters, pinned template card, theme selector, feedback launcher, version status.

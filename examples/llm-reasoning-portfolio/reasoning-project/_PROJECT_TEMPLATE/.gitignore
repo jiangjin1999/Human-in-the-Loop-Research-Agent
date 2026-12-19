@@ -37,3 +37,6 @@ node_modules/
 0-Project/*/outputs/
 0-Project/*/inventory/
 0-Project/*/assets/
+.private/
+0-Project/**/data/
+3-paper/paper-survey/**/*.pdf

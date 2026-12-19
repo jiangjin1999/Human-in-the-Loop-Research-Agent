@@ -73,6 +73,19 @@
   .fbpanel input,.fbpanel textarea,.fbpanel select{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:12px;}
   .fbpanel .submit{all:unset;cursor:pointer;display:block;text-align:center;margin-top:12px;background:var(--accent);color:#fff;border-radius:8px;padding:9px;font-size:12.5px;font-weight:600;}
   .fbpanel .note{font-size:10.5px;color:var(--muted);margin-top:8px;line-height:1.5;}
+  button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  .panel{overflow-wrap:anywhere;}
+  .panel table{overflow-wrap:normal;}
+  #v-materials,#v-references,details.attempt{overflow-x:auto;}
+  .fbpanel{max-width:calc(100vw - 36px);right:18px;}
+  @media(max-width:620px){
+    .topbrand{flex-wrap:wrap;gap:8px;padding:10px 14px;}
+    .wrap{padding:14px 14px 78px;overflow-wrap:anywhere;}
+    .panel,.overview{padding:14px;}
+    .nav{gap:6px;}
+    .nav button{font-size:12px;padding:8px 10px;}
+    table.t{min-width:510px;}
+  }
 </style>
 </head>
 <body>
@@ -87,7 +100,7 @@
 
   <div class="wrap">
     <h1 class="title" id="title"></h1>
-    <div class="sub">Project map · generated from Markdown &amp; <code>_ai/</code> · never edited by hand</div>
+    <div class="sub">Project map · study evidence and <code>5-plan/</code></div>
 
     <!-- persistent overview -->
     <section class="overview" id="overview"></section>
@@ -118,7 +131,7 @@
     <div class="note">Example only — front-end demo; nothing is stored. In the real system this posts to a private store.</div>
   </div>
 
-<script id="BOARD" type="application/json">{"project": "reasoning-baselines", "version": "2026-07-04-v1", "overview": {"question": "How much does Self-Consistency improve over greedy Chain-of-Thought on public reasoning tasks, and at what sampling cost?", "scope": "In — CoT, Self-Consistency, GSM8K/StrategyQA, accuracy+cost. Out — training, private data.", "owner": "TBD", "priority": "high", "status": "active (Phase 0)", "next": "Freeze GSM8K split + exact-match metric, then run first CoT vs Self-Consistency attempt", "blocker": "", "milestones": ["benchmark+metric frozen", "CoT baseline", "Self-Consistency sweep", "accuracy/cost note"]}, "progress": [{"date": "2026-07-04", "text": "Project initialized from _PROJECT_TEMPLATE; registered on dashboard (high priority)."}, {"date": "2026-07-04", "text": "Opened first attempt 0-Project/2026-07-04_cot-vs-self-consistency; drafted frozen metric."}], "plan": ["Freeze GSM8K split + exact-match metric.", "Run greedy CoT baseline.", "Sweep Self-Consistency sample count (5/10/20/40).", "Write accuracy vs cost note."], "docs": {"note": "Design/method notes live in 1-Docs/; the frozen metric is in the attempt's docs/metric.md.", "tree": [{"name": "1-Docs/", "children": [{"name": "README.md", "note": "index (add method comparison)"}]}, {"name": "0-Project/", "children": [{"name": "2026-07-04_cot-vs-self-consistency/", "children": [{"name": "docs/metric.md", "note": "frozen benchmark + metric"}, {"name": "TASK_BOARD.md"}, {"name": "outputs/", "note": "git-ignored"}]}]}]}, "tasks": [{"attempt": "2026-07-04_cot-vs-self-consistency", "open": true, "note": "CoT vs Self-Consistency on a frozen GSM8K split.", "rows": [{"task": "Freeze GSM8K split + exact-match metric", "owner": "TBD", "status": "in progress", "evidence": "docs/metric.md"}, {"task": "Run greedy CoT baseline", "owner": "TBD", "status": "todo", "evidence": "outputs/"}, {"task": "Sweep Self-Consistency sample count (5/10/20/40)", "owner": "TBD", "status": "todo", "evidence": "outputs/"}, {"task": "Write accuracy vs cost note", "owner": "TBD", "status": "todo", "evidence": "reports/"}]}], "materials": [{"dataset": "GSM8K", "source": "public", "access": "Public", "version": "frozen split TBD", "method": "test split, exact-match on final number", "qc": "needs split freeze", "boundary": "name + aggregate accuracy only"}, {"dataset": "StrategyQA", "source": "public", "access": "Public", "version": "TBD", "method": "dev split, yes/no accuracy", "qc": "needs license check", "boundary": "name + aggregate accuracy only"}], "references": [{"claim": "Chain-of-Thought elicits multi-step reasoning and improves math accuracy", "source": "Wei et al. 2022", "evidence": "Large GSM8K gains vs direct answering", "effect": "Use CoT as the baseline decoding"}, {"claim": "Self-Consistency (sample + majority vote) beats greedy CoT", "source": "Wang et al. 2022", "evidence": "Consistent gains across reasoning benchmarks", "effect": "Main comparison; sweep sample count"}, {"claim": "Gains must be read against sampling cost", "source": "Wang et al. 2022", "evidence": "Diminishing returns with more samples", "effect": "Report accuracy vs sample-count cost"}]}</script>
+<script id="BOARD" type="application/json">{"project": "reasoning-baselines", "version": "2026-12-19-v1", "overview": {"question": "How much does Self-Consistency improve over greedy Chain-of-Thought on public reasoning tasks, and at what sampling cost?", "scope": "In — CoT, Self-Consistency, GSM8K/StrategyQA, accuracy+cost. Out — training, private data.", "owner": "TBD", "priority": "high", "status": "active (Phase 0)", "next": "Confirm the exact GSM8K question list and final-answer scoring rule.", "blocker": "", "milestones": ["benchmark+metric frozen", "CoT baseline", "Self-Consistency sweep", "accuracy/cost note"]}, "progress": [{"date": "2026-07-04", "text": "Project initialized from _PROJECT_TEMPLATE; registered on dashboard (high priority)."}, {"date": "2026-07-04", "text": "Defined the final-answer metric. The exact question list remains open."}], "plan": ["Confirm the exact GSM8K question list and final-answer scoring rule.", "Run greedy CoT baseline.", "Sweep Self-Consistency sample count (5/10/20/40).", "Write accuracy vs cost note."], "docs": {"note": "Design/method notes live in 1-Docs/; the frozen metric is in the attempt's docs/metric.md.", "tree": [{"name": "1-Docs/", "children": [{"name": "README.md", "note": "index (add method comparison)"}]}, {"name": "0-Project/", "children": [{"name": "2026-07-04_cot-vs-self-consistency/", "children": [{"name": "docs/metric.md", "note": "frozen benchmark + metric"}, {"name": "TASK_BOARD.md"}, {"name": "outputs/", "note": "git-ignored"}]}]}, {"name": "3-paper/", "children": [{"name": "paper-survey/", "note": "Reading notes and evidence"}]}, {"name": "5-plan/", "children": [{"name": "README.md"}, {"name": "plan.md"}, {"name": "progress.md"}, {"name": "milestones.md"}]}]}, "tasks": [{"attempt": "2026-07-04_cot-vs-self-consistency", "open": true, "note": "CoT vs Self-Consistency on a frozen GSM8K split.", "rows": [{"task": "Freeze GSM8K split + exact-match metric", "owner": "TBD", "status": "in progress", "evidence": "docs/metric.md"}, {"task": "Run greedy CoT baseline", "owner": "TBD", "status": "todo", "evidence": "outputs/"}, {"task": "Sweep Self-Consistency sample count (5/10/20/40)", "owner": "TBD", "status": "todo", "evidence": "outputs/"}, {"task": "Write accuracy vs cost note", "owner": "TBD", "status": "todo", "evidence": "reports/"}]}], "materials": [{"dataset": "GSM8K", "source": "public", "access": "Public", "version": "frozen split TBD", "method": "test split, exact-match on final number", "qc": "needs split freeze", "boundary": "name + aggregate accuracy only"}, {"dataset": "StrategyQA", "source": "public", "access": "Public", "version": "TBD", "method": "dev split, yes/no accuracy", "qc": "needs license check", "boundary": "name + aggregate accuracy only"}], "references": [{"claim": "Chain-of-Thought elicits multi-step reasoning and improves math accuracy", "source": "Wei et al. 2022", "evidence": "Large GSM8K gains vs direct answering", "effect": "Use CoT as the baseline decoding"}, {"claim": "Self-Consistency (sample + majority vote) beats greedy CoT", "source": "Wang et al. 2022", "evidence": "Consistent gains across reasoning benchmarks", "effect": "Main comparison; sweep sample count"}, {"claim": "Gains must be read against sampling cost", "source": "Wang et al. 2022", "evidence": "Diminishing returns with more samples", "effect": "Report accuracy vs sample-count cost"}]}</script>
 <script>
   const B = JSON.parse(document.getElementById('BOARD').textContent);
   const esc = s => (s==null?'':String(s)).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -187,7 +200,7 @@
   function forceFreshReload(){ const u=new URL(location.href); u.searchParams.set('v',Date.now()); location.replace(u.toString()); }
   // feedback
   function toggleFb(){ document.getElementById('fbpanel').classList.toggle('open'); }
-  function fakeSubmit(){ toggleFb(); alert('Thanks — recorded locally only in this example.'); }
+  function fakeSubmit(){ toggleFb(); alert('Demo only. No feedback was sent or stored.'); }
 </script>
 </body>
 </html>

@@ -8,10 +8,10 @@ Default dashboard lane: **mainline projects only**.
 
 | Project | Question | Priority | Owner | Status | Next action | Blocker | Evidence | Last sync |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `_PROJECT_TEMPLATE` | Canonical skeleton — copy this to start a project | TBD | — | template | Copy to `reasoning-project/<name>/` and fill `_ai/project_overview.md` | none | `_PROJECT_TEMPLATE/README.md` | 2026-07-04 |
-| `reasoning-baselines` | Chain-of-Thought vs Self-Consistency on public reasoning tasks | high | TBD | active (Phase 0) | Freeze GSM8K split + metric, then run first attempt | none | `reasoning-baselines/3-Paper_Survey/evidence-matrix.md` | 2026-07-04 |
-| `search-based-reasoning` | Inference-time search over steps (Tree / Graph of Thoughts) | medium | TBD | planning | Finish ToT vs GoT evidence note, then define a small search task | none | `search-based-reasoning/3-Paper_Survey/evidence-matrix.md` | 2026-07-04 |
-| `reflection-agents` | Self-critique and revision loops (Reflexion, Self-Refine, ReAct) | medium | TBD | planning | Draft the with/without-reflection comparison note | shared benchmark freeze | `reflection-agents/3-Paper_Survey/evidence-matrix.md` | 2026-07-04 |
+| [`_PROJECT_TEMPLATE`](_PROJECT_TEMPLATE/README.md) | Canonical skeleton — copy this to start a project | TBD | — | template | Start with the question and review points in 5-plan/plan.md. | none | [Plan](_PROJECT_TEMPLATE/5-plan/plan.md) · [Progress](_PROJECT_TEMPLATE/5-plan/progress.md) | 2026-12-19 |
+| [`reasoning-baselines`](reasoning-baselines/README.md) | Chain-of-Thought vs Self-Consistency on public reasoning tasks | high | TBD | active (Phase 0) | Confirm the exact GSM8K question list and final-answer scoring rule. | none | [Plan](reasoning-baselines/5-plan/plan.md) · [Progress](reasoning-baselines/5-plan/progress.md) | 2026-12-19 |
+| [`search-based-reasoning`](search-based-reasoning/README.md) | Inference-time search over steps (Tree / Graph of Thoughts) | medium | TBD | planning | Finish the ToT vs GoT evidence note, then define a small search task. | none | [Plan](search-based-reasoning/5-plan/plan.md) · [Progress](search-based-reasoning/5-plan/progress.md) | 2026-12-19 |
+| [`reflection-agents`](reflection-agents/README.md) | Self-critique and revision loops (Reflexion, Self-Refine, ReAct) | medium | TBD | planning | Draft the with/without-reflection comparison note. | shared benchmark freeze | [Plan](reflection-agents/5-plan/plan.md) · [Progress](reflection-agents/5-plan/progress.md) | 2026-12-19 |
 
 ## Parked Future Plans
 

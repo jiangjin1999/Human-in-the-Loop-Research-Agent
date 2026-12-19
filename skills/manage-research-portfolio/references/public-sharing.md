@@ -8,10 +8,10 @@ The dashboard is published from a sanitized copy, not from the live workspace.
 
 - Keep a `<slug>-overview/public-dashboard/` directory holding only public-safe files: `index.html`, `PROJECT_DASHBOARD.html`, and `projects/<project-slug>/index.html` for each project's public page.
 - Publish only reviewed static HTML and the minimal state API. Never expose Markdown sources, scripts, logs, pid files, raw feedback files, caches, or any private data as reachable pages.
-- Never deploy the entire workspace. The live `<slug>-project/`, `<slug>-data/`, and `_ai/` areas stay private.
+- Never deploy the entire workspace. The live `<slug>-project/`, `<slug>-data/`, `5-plan/`, and `_ai/` areas stay private.
 - Each project's public page must keep the persistent `Back to dashboard` link and show only high-level, public-safe summaries; unconfirmed facts stay `TBD`.
 - Use a page version `YYYY-MM-DD-vN` and a freshness/refresh indicator so viewers can tell if they have the latest build.
-- When a dashboard change ships, mirror it in the dashboard requirements log and re-publish the copy.
+- Record approved dashboard changes in the requirements log. Publish only when release is authorized.
 
 ## Public-Safe Checklist
 
@@ -28,7 +28,7 @@ A public skill repository that teaches this workflow usually includes:
 - root `README.md` with purpose, install instructions, examples, and discovery links;
 - `LICENSE`;
 - `skills/<skill-name>/SKILL.md`, `skills/<skill-name>/agents/openai.yaml`, `skills/<skill-name>/references/*.md`;
-- a small example workspace outside the skill folders that instantiates the prefixed areas and includes a working `PROJECT_DASHBOARD.html` and at least one `PROJECT_BOARD.html`, so people can see the boards (看板) the skills describe.
+- a standalone example with a question, plan, evidence and review. A separate portfolio can illustrate boards.
 
 Avoid README/CHANGELOG-like files inside individual skill folders unless the skill standard requires them. Keep skill folders focused on agent-useful instructions.
 
