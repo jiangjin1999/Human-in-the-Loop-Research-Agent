@@ -32,10 +32,11 @@ def read_routes(body, nodes, focus):
         if not heading.startswith("- ") or not question.startswith("> "):
             raise ValueError(f"Check route entry: {heading}")
         fields = heading[2:].split(" · ")
-        if len(fields) != 5:
+        if len(fields) < 5:
             raise ValueError(f"Expected ID, parent, title, status and references: {heading}")
-        key, parent, title, status, refs = fields
-        if not BRANCH.fullmatch(key) or key in branches or not title.strip() or not status.strip():
+        key, parent, *parts, status, refs = fields
+        title = " · ".join(parts)
+        if not BRANCH.fullmatch(key) or key in branches or not title.strip(" ·") or not status.strip():
             raise ValueError(f"Invalid or duplicate route or step: {key}")
         if key.startswith("R"):
             if parent not in records or not parent.startswith("I"):

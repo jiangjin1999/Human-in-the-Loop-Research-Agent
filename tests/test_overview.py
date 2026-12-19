@@ -90,6 +90,17 @@ class OverviewTests(unittest.TestCase):
         self.assertEqual(after["routes"][0]["title"], title)
         self.assertNotIn(title, self.page.read_text(encoding="utf-8"))
 
+    def test_route_and_step_titles_can_include_a_middle_dot(self):
+        tree = self.tree.replace("Average all ten responses", "A · Mean · All ten").replace(
+            "Check one exception", "Check · One exception")
+        self.index.write_text(self.sample + "\n" + tree, encoding="utf-8")
+        overview.build(self.root)
+        route, step = self.data()["en"]["routes"][:2]
+        self.assertEqual(route["title"], "A · Mean · All ten")
+        self.assertEqual(route["status"], "Ruled out")
+        self.assertEqual(step["title"], "Check · One exception")
+        self.assertEqual(step["refs"], ["E1"])
+
     def test_invalid_routes_preserve_last_good_view(self):
         self.index.write_text(self.sample + "\n\n" + self.tree, encoding="utf-8")
         overview.build(self.root)

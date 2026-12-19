@@ -126,7 +126,7 @@ Append a separate block after the overview in the same index once there is a met
 <!-- /routes -->
 ```
 
-Each entry has three lines. List the stable ID, earlier parent, title, status and comma-separated P or E references on the first line. Follow with a short summary and a single quoted discussion question. List a parent before its children. For a planned step link its P until there is a real attempt. Translations share the same structure, references and focus.
+Each entry has three lines. List the stable ID, earlier parent, title, status and comma-separated P or E references on the first line. A title may include a spaced middle dot, as in `Baseline · first pass`. Keep the status in one field. Follow with a short summary and a single quoted discussion question. List a parent before its children. For a planned step link its P until there is a real attempt. Translations share the same structure, references and focus.
 
 The opening marker sets the language and which R or M to expand on entry. Use `-` to open **Plans & tests** instead. The current I/P/E stays independent of the selected branch. A link ending in `#M3` opens that step directly. Change views to follow the original evidence or return to the method. Without a routes block the original overview works unchanged.
 
