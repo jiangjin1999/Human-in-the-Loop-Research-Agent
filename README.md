@@ -68,9 +68,11 @@ before we choose a rule for the main experiment.
 
 Open the [example overview](./examples/answer-voting/5-plan/overview.html) locally. Each **I** identifies a question, **P** a plan or revision, and **E** an attempt with its outcome. Dashed arrows lead from results to revised plans.
 
-> “Go back to E2. Why did we rule out the first method? Did the test justify P3?”
+After a break, Codex briefly connects the research goal and last decision to the current finding. You can confirm related settings together. When methods compete, discuss one choice at a time.
 
-Select E2 and choose **Discuss this node** to edit and copy a brief with the surrounding decisions. You can also cite the ID in conversation. Codex records decisions in the source files and [refreshes the overview](./skills/iterate-research-project/references/research-overview.md) from [the index](./examples/answer-voting/5-plan/README.md). The page works offline.
+> “Back to E2. Why did changing the vote order affect our choice of method?”
+
+Select E2 and choose **Discuss this node** to edit a short brief. Use **Add details** for the table and related decisions. You can also cite the ID in conversation. Codex records decisions in the source files and [refreshes the overview](./skills/iterate-research-project/references/research-overview.md) from [the index](./examples/answer-voting/5-plan/README.md). The page works offline.
 
 ### Does the comparison work?
 

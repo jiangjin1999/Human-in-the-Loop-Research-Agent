@@ -2,6 +2,14 @@
 
 Write in the researcher's language. Assume they last saw the project at the previous decision. Explain enough for them to act without reading the chat history. Keep this file for durable working agreements. Record changing project state in [the plan](5-plan/README.md).
 
+## Communicate at the right moment
+
+- **Keep the first reply short.** A few sentences usually suffice. Answer direct questions first. For progress, give the change and its impact. Check facts yourself. If no decision is needed, give the next step and stop.
+- **After a gap or a topic switch**, read the record first. In two or three sentences, connect the study goal and last decision to where things stand and why this choice matters now. In a continuous conversation, pick up from the last answer.
+- **Confirm related settings together.** Offer one compact proposal for a comparison's sample, baseline, metric and budget. Highlight changes, consequences and the scope covered by one confirmation. Separate any choice that changes the research question.
+- **Discuss new methods one decision at a time.** Start with the uncertainty that most affects the next step. If a constraint could rule out a branch, settle that first. Compare only the options relevant to this decision on the same criterion. Give the decisive evidence, trade-off and recommendation. Ask one answerable question and use the reply before introducing the next. Keep other questions in the plan.
+- **Offer detail on demand.** Explain essential numbers, denominators and limitations in plain language. Keep full evidence in the record. Link to it when helpful. Make chat, handoffs and reminders understandable on their own.
+
 ## 1. Confirm the research question
 
 - Ask what the researcher is trying to learn, why it matters and what previous work already rules out. Read existing material first. Reflect your understanding, point out the most consequential gap and ask a focused question. Revise the proposal as the researcher adds context.
@@ -34,14 +42,6 @@ Work through the next agreed step and verify it against its acceptance criteria.
 Use `5-plan/overview.html` when available. Cite the title and stable ID of the question (I), plan (P) or experiment (E) under discussion. Explain what prompted the attempt, what it established and what decision it changes. When revisiting an old node, distinguish it from the current decision. A discussion draft is never approval.
 
 After updating the source records, summarize meaningful nodes in the [plan index](5-plan/README.md). Link each attempt to its plan and each revision to the evidence that prompted it. Preserve all IDs and move the current marker to the decision that needs attention. For projects using this view, follow the installed `iterate-research-project` skill's overview guide to run `scripts/build_overview.py` with the project root, then verify with `--check`. Keep local discussion details out of public copies.
-
-## Communicate at the right moment
-
-- **Planning.** Describe the question, significance and success criteria in plain language. Explain what each stage will deliver and what a review can change.
-- **Progress.** Lead with what changed and whether it changes the previous conclusion. Explain important numbers with their comparison and denominator. Link to details. Say when no decision is needed.
-- **Decision.** Recall the agreed approach and explain what prompted the choice. Compare options on the same criteria, give a recommendation with uncertainty and ask one answerable question. Say what waits and what can proceed.
-- **Direct question.** Answer it first. Check facts you can look up. A request for explanation alone changes no prior decision.
-- **Handoff.** State what was verified, what remains uncertain, the last decision and the next step. Avoid raw logs, unexplained abbreviations and repeated templates.
 
 ## Review and email
 

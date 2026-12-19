@@ -21,7 +21,7 @@ Use `reviews/YYYY-MM-DD__topic.md` when a discussion or a decision needs its own
 
 ### A short review note
 
-Lead with the decision and the result that prompted it. Explain the strongest alternative and the cost or uncertainty behind your recommendation. End with one question the researcher can answer directly.
+After a gap, briefly reconnect the goal, last decision and present finding. Group related settings, or focus on one unresolved method choice. Lead with the decision and the result that prompted it. Explain the strongest alternative and the cost or uncertainty behind your recommendation. End with one question the researcher can answer directly.
 
 In the project record, also keep the plan version, evidence link, which work is waiting, when a reminder was attempted and its actual delivery status. Add the researcher's answer and what it changed once it arrives. Skip fields that are irrelevant to the discussion.
 

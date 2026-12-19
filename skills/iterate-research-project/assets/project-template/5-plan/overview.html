@@ -114,7 +114,9 @@ dialog::backdrop { background:#0f20375e }
 .dialog-head h2 { font-size:20px }
 .close { border:none; padding:7px }
 textarea { width:100%; resize:vertical; min-height:165px; height:min(34vh,320px); border:1px solid var(--path); border-radius:8px; padding:13px; margin:15px 0; background:var(--canvas); font-size:14px; line-height:1.75 }
-#feedback { color:var(--green); flex:1; min-width:90px }
+#feedback { color:var(--green); flex:1 }
+#feedback:empty { min-width:0 }
+#feedback:not(:empty) { min-width:90px }
 @media(min-width:941px) and (max-height:880px) {
   .bar { min-height:55px }
   .hero { padding:19px 0 }
@@ -223,7 +225,7 @@ textarea { width:100%; resize:vertical; min-height:165px; height:min(34vh,320px)
   <div class="dialog-head"><h2 id="dialogTitle"></h2><button class="close" id="close"></button></div>
   <p id="notice"></p>
   <textarea id="draft" aria-labelledby="dialogTitle"></textarea>
-  <div class="buttons"><span id="feedback" role="status"></span><button class="action primary" id="copy"></button></div>
+  <div class="buttons"><button class="action" id="expand"></button><span id="feedback" role="status"></span><button class="action primary" id="copy"></button></div>
 </dialog>
 <script id="research-path" type="application/json">{"en":{"title":"Research project","summary":"The research question is still open.","current":"-","nodes":[]}}</script>
 <script>
@@ -247,7 +249,7 @@ const text = {
     dialogTitle:"准备讨论",notice:"可先修改内容，再粘贴到对话里。这里不会发送消息，也不会更改计划。",
     copy:"复制讨论稿",copied:"已复制",manual:"请选中内容并手动复制",close:"关闭",reference:"节点引用",ask:"讨论问题",past:"当时的讨论问题",
     basis:{I:"研究动机",P:"方案与对照",E:"怎样验证"},result:{I:"定题依据",P:"确认范围与停止条件",E:"结论与影响"},
-    prompt:"请围绕这个节点讨论，先解释依据和局限。暂不改变已确认的决定或启动实验。",
+    expand:"补充依据",prompt:"请简短讨论这一个问题，说明关键依据和建议。暂不改计划或启动实验。",
     related:"关联节点",currentStatus:"项目当前节点",older:"此处回看历史节点",previous:"依据",next:"后续",
     empty:["先明确想回答的问题，查阅已有工作，记录还存在的差异。","列出候选设置和方法，设计一个能区分它们的小实验。","等本轮范围确认后，记录实际尝试、结果和下一步。"],
     start:"从一个问题开始",record:"在计划索引中记录第一个问题。确认研究问题后，再逐轮加入计划、实验和作出的决定。",index:"计划索引",survey:"已有工作",single:"本轮暂无实验记录"
@@ -259,7 +261,7 @@ const text = {
     dialogTitle:"Prepare a discussion",notice:"Edit the text and paste it into your conversation. This page cannot send messages or change the plan.",
     copy:"Copy brief",copied:"Copied",manual:"Select and copy the text manually",close:"Close",reference:"Node reference",ask:"Question",past:"Question at the time",
     basis:{I:"Motivation",P:"Design and comparison",E:"What we checked"},result:{I:"Why this question",P:"Scope and stopping rule",E:"Implications"},
-    prompt:"Discuss this node, including the evidence and limitations. Keep decisions unchanged and do not start experiments.",
+    expand:"Add details",prompt:"Discuss just this question briefly. Give the key evidence and your recommendation. Keep the plan and experiments unchanged.",
     related:"Related nodes",currentStatus:"Current project node",older:"Revisiting an earlier node",previous:"Based on",next:"Led to",
     empty:["Clarify the question, check earlier work and identify the gap.","Choose a small test for an open setting or method.","After approval, record the attempt, outcome and next step."],
     start:"Begin with a question",record:"Record the first question in the plan index. After confirmation, add plans, experiments and decisions as the project develops.",index:"Plan index",survey:"Prior work",single:"No experiment recorded for this plan"
@@ -271,7 +273,7 @@ const text = {
     dialogTitle:"相談内容を準備",notice:"編集してから会話に貼り付けてください。ここでは送信や計画の変更は行いません。",
     copy:"相談文をコピー",copied:"コピーしました",manual:"選択した内容を手動でコピーしてください",close:"閉じる",reference:"項目",ask:"相談したいこと",past:"当時の問い",
     basis:{I:"研究の動機",P:"手法と比較",E:"検証方法"},result:{I:"問いを選んだ理由",P:"範囲と停止条件",E:"結論と影響"},
-    prompt:"この項目の根拠と限界を一緒に検討してください。決定の変更や実験の開始は保留してください。",
+    expand:"根拠を追加",prompt:"この論点に絞り、根拠と提案を短く教えてください。計画の変更や実験の開始は保留してください。",
     related:"関連する項目",currentStatus:"現在の項目",older:"過去の項目を確認中",previous:"根拠",next:"次の項目",
     empty:["問いを整理し、先行研究と何が違うかを記録します。","設定や手法の候補を残し、違いを確かめる小実験を選びます。","承認後に試行、結果と次の一手を記録します。"],
     start:"問いから始める",record:"計画の目次に最初の問いを記録し、確認後に計画、実験、決定を加えます。",index:"計画の目次",survey:"先行研究",single:"この計画の実験記録はまだありません"
@@ -350,7 +352,7 @@ function card(n) {
 
 document.documentElement.lang = lang;
 document.title = model.title+" · "+text.brand;
-for (const id of ["brand","plan","progress","milestones","idea","plans","experiments","dialogTitle","notice","copy"]) {
+for (const id of ["brand","plan","progress","milestones","idea","plans","experiments","dialogTitle","notice","copy","expand"]) {
   $(id).textContent = text[id];
 }
 for (const key of ["plan","progress","milestones"]) $(key).parentNode.prepend(icon(key));
@@ -444,20 +446,38 @@ let selected;
 const panel = $("detail"), box = document.querySelector("dialog");
 const nodeRef = n => [n.id,trialLabel(n),n.title].filter(Boolean).join(" · ");
 function discussion(n) {
-  const lines = [model.title, nodeRef(n)+"  ["+n.date+" · "+n.status+"]",text.ask+" · "+n.question,""];
   const current = byId.get(model.current);
-  if (current !== n) lines.push(text.older+" · "+text.currentStatus+" "+nodeRef(current));
+  const lines = [model.title];
+  if (current !== n) lines.push(text.currentStatus+" · "+nodeRef(current));
+  lines.push(nodeRef(n)+" · "+n.status,n.summary,"",
+    (current === n ? text.ask : text.past)+" · "+n.question,text.prompt,
+    "5-plan/overview.html#"+n.id);
+  return lines.join("\n");
+}
+function details(n) {
+  const lines = [n.date,n.basis,n.result];
+  if (n.table.length) lines.push(...n.table.map(row => row.join(" | ")));
   for (const key of n.parents) {
     const p = byId.get(key);
     lines.push(text.previous+" "+nodeRef(p)+" — "+p.summary);
   }
-  lines.push("",n.summary,n.basis,n.result);
-  if (n.table.length) lines.push(...n.table.map(row => row.join(" | ")));
   for (const child of children(n.id)) lines.push(text.next+" "+nodeRef(child)+" — "+child.summary);
-  lines.push("","5-plan/overview.html#"+n.id,text.prompt);
   return lines.join("\n");
 }
-function openDraft(value, reference=false) {
+function openDraft(value, node=null) {
+  const reference = !node;
+  const expand = $("expand");
+  expand.hidden = reference;
+  expand.onclick = reference ? null : () => {
+    const draft = $("draft");
+    const start = draft.value.length;
+    draft.value += "\n\n"+details(node);
+    draft.focus();
+    draft.setSelectionRange(start,start);
+    draft.scrollTop = draft.scrollHeight;
+    expand.hidden = true;
+    $("feedback").textContent = "";
+  };
   $("dialogTitle").textContent = reference ? text.reference : text.dialogTitle;
   $("feedback").textContent = "";
   $("draft").value = value;
@@ -550,11 +570,11 @@ function fill(n) {
   header.prepend(icon("chat"));
   const reference = action(text.quote,"copy",async () => {
     const value = nodeRef(n)+" · 5-plan/overview.html#"+n.id;
-    if (!(await copyString(value))) return openDraft(value,true);
+    if (!(await copyString(value))) return openDraft(value);
     reference.lastChild.textContent = text.copied;
     setTimeout(() => { reference.lastChild.textContent = text.quote; },1800);
   });
-  buttons.append(action(text.context,"chat",() => openDraft(discussion(n)),"action primary"),reference);
+  buttons.append(action(text.context,"chat",() => openDraft(discussion(n),n),"action primary"),reference);
   ask.append(header,el("p","",n.question),buttons);
   panel.append(ask);
 }

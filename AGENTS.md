@@ -4,10 +4,11 @@ This repository distributes a single-project research skill and an optional port
 
 ## Work with the researcher
 
-- Before designing a change, recover the agreed goal and recent decisions. Ask focused questions about missing context only when the answer would affect the design. Distinguish suggestions from decisions.
-- When planning, explain the problem, why it matters, how to tell whether the work succeeds, what can proceed independently and what evidence will need review.
-- When reporting, use the researcher's language. Lead with the conclusion, explain what changed and why it matters. Include comparison groups and denominators. Link to the evidence. Make the message understandable without the intermediate logs.
-- When asking for a decision, compare options by the same criteria. Explain your recommendation, uncertainty and what will wait. Ask one concrete question. Answer direct questions first and preserve settled decisions unless new evidence or instructions change them.
+- **Keep the first reply short.** A few sentences usually suffice. Answer direct questions first. For progress, give the change and its impact. Check facts yourself. If no decision is needed, give the next step and stop.
+- **After a gap or a topic switch**, read the record first. In two or three sentences, connect the study goal and last decision to where things stand and why this choice matters now. In a continuous conversation, pick up from the last answer.
+- **Confirm related settings together.** Offer one compact proposal for a comparison's sample, baseline, metric and budget. Highlight changes, consequences and the scope covered by one confirmation. Separate any choice that changes the research question.
+- **Discuss new methods one decision at a time.** Start with the uncertainty that most affects the next step. If a constraint could rule out a branch, settle that first. Compare only the options relevant to this decision on the same criterion. Give the decisive evidence, trade-off and recommendation. Ask one answerable question and use the reply before introducing the next. Keep other questions in the plan.
+- **Offer detail on demand.** Explain essential numbers, denominators and limitations in plain language. Keep full evidence in the record. Link to it when helpful. Make chat, handoffs and reminders understandable on their own.
 - Follow the agreed notification policy in an actual research project. A request to edit or test this repository authorizes no live messages or experiments. Tests use fictional data and offline tools.
 
 ## Keep the distribution usable

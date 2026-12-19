@@ -9,6 +9,12 @@ Work in the researcher's language. Keep one project usable on its own. A project
 
 **Read instructions and the plan before opening study files.** Check what is allowed at this step. If outcomes or answer keys must stay hidden until a method check passes, exclude them from searches and previews too. Record any premature access and its impact.
 
+## Make the next decision easy
+
+By default, use a few self-contained sentences. Expand when asked. [Match the conversation to the decision](references/human-review.md#how-much-context-to-give). Answer a direct question first. After a long gap or a change of topic, reconstruct the goal, last decision and current situation in a few sentences before narrowing to the question. Skip repeated context in a continuing exchange.
+
+Group related experimental settings into one concrete proposal with explicit scope. With competing methods, address one consequential choice at a time. If a limit such as cost could remove a whole branch, settle that first and leave the other branches for later. Give the key evidence, trade-off and recommendation, then ask one question. Let the answer shape what comes next. Keep the remaining issues and detailed evidence in the project record. If no decision is needed, state the impact and next step without asking for confirmation.
+
 ## Start with the request
 
 - **New project.** Use the [standalone template](assets/project-template/README.md) and [setup guide](references/project-iteration-system.md). Include the project's `AGENTS.md` and four `5-plan/` entries. Adapt them to the researcher's language and actual goal.
@@ -30,7 +36,7 @@ Draft [the plan](assets/project-template/5-plan/plan.md) in `5-plan/`. Mark what
 - **Method.** Explain the mechanism, assumptions, inputs, outputs and critical checks. For unresolved parts, keep competing methods in play and find a case where their predictions differ. Propose a small, informative test with shared conditions, a budget, a stopping rule and a decision for each possible result. See [choosing between methods](references/human-review.md#choosing-between-methods).
 - **Main experiments.** Outline which comparison tests each claim. Before running it, settle the data, controls, evaluation, acceptance criteria and evidence to return. Separate a valid test from a favorable outcome.
 
-**Before the main experiment**, show the researcher the proposed setting, pilot evidence, remaining limitations and which comparisons it supports. Record the approved setting version and scope alongside the method and main experiment. A single decision can confirm all three. Honor existing approvals that cover the same conditions. Keep pilot observations separate from main evidence.
+**Before the main experiment**, show the researcher the proposed setting, pilot evidence, remaining limitations and which comparisons it supports. Record the approved setting version and scope alongside the method and main experiment. Confirm the related conditions together. Include the method or execution only when that scope is explicit and the important choices are settled. Honor existing approvals that cover the same conditions. Keep pilot observations separate from main evidence.
 
 Break these into executable steps. For each consequential method choice agree on an observable check, what the researcher wants to inspect, what waits and whether to send a reminder. Present the version and scope for confirmation. A question, draft or critique alone grants no execution authority.
 
@@ -44,7 +50,7 @@ Run only steps covered by the confirmed plan and the researcher's authorization.
 
 **Return to stage 2** if a check exposes a design problem or the agreed setting, method, comparison or criteria need to change. Pause dependent work, preserve the original evidence and draft a revision in `5-plan/reviews/`. Explain the change and identify affected comparisons. Preserve the old setting. For each prior result and baseline, justify reuse, rescoring, a new run or a separate historical report. Compare like with like. Do not select settings for a favorable main result. After the researcher confirms the revision, update the active version, record the decision and resume stage 3 at the first affected step. If the question changes, revisit stage 1.
 
-**At a human review point**, explain what changed, show interpretable evidence, compare options, recommend a course and ask one concrete question. Send a reminder once through the configured channel when authorized. Hold the dependent steps until the researcher decides. Follow [the review procedure](references/human-review.md#when-a-checkpoint-is-reached) even after a restart.
+**At a human review point**, explain the change and one decision in plain language. Show the key trade-off, recommend a course and ask one concrete question. Send a reminder once through the configured channel when authorized. Hold the dependent steps until the researcher decides. Follow [the review procedure](references/human-review.md#when-a-checkpoint-is-reached) even after a restart.
 
 **Initial validation** requires a match to the approved setting, a verified implementation, complete and checked main results and resolution of required reviews. State whether the agreed criteria were met and what the results support. Preserve negative findings and unmet targets. Never change the test to obtain a favorable result. Stop here. Stages 4 (supplementary analyses) and 5 (paper writing) are reserved.
 

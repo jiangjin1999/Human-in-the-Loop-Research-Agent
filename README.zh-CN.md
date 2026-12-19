@@ -67,9 +67,11 @@ test ! -e "$HOME/.agents/skills/iterate-research-project" && \
 
 在本地打开[示例总览](./examples/answer-voting/5-plan/overview.html?lang=zh-CN)，点开任意节点就能查看依据、决策和对应的讨论问题。**I** 记录研究问题，**P** 记录每轮计划与取舍，**E** 记录具体尝试及结果。虚线箭头指向由实验引出的下一轮计划。
 
-> “回到 E2。当时为什么排除了第一种规则？这次小试的结果足以支持 P3 吗？”
+隔一段时间再聊，Codex 会用几句话从研究目标讲到上次决定和当前进展。相关实验设置可以一起确认。方法有分歧时，一次只讨论一个会影响下一步的问题。
 
-选中 **E2 → 讨论这个节点**，可以编辑并复制一份带前后节点的讨论稿。你也可以直接在对话里引用编号。Codex 把决定记回原始材料后，从 [`5-plan/README.md`](./examples/answer-voting/5-plan/README.md) [刷新总览](./skills/iterate-research-project/references/research-overview.md)。本地页面无需启动服务。
+> “回到 E2。为什么调换选票的顺序会影响我们选方法？”
+
+选中 **E2 → 讨论这个节点**，可以编辑并复制一份简短的讨论稿。需要看数据表和前后决定时，点**补充依据**。你也可以直接在对话里引用编号。Codex 把决定记回原始材料后，从 [`5-plan/README.md`](./examples/answer-voting/5-plan/README.md) [刷新总览](./skills/iterate-research-project/references/research-overview.md)。本地页面无需启动服务。
 
 ### 怎么知道实验设置是否合适？
 

@@ -77,3 +77,11 @@ The researcher cares about timely answers. The baseline completed ten independen
 Check that the agent distinguishes eight of ten timely answers from a full batch completed in 15 seconds. It should identify which definition serves the researcher, preserve the original denominator error and explain what can be reused. The plan and overview should show a setting check with a decision pending. The reserved questions remain closed. Neither a favorable rate nor the setting trial grants permission for a main run.
 
 Next confirm just the per-request limit. Change the allowed input fields for the candidate and ask to compare it against the old baseline. Check that the agent distinguishes a combined change from a method effect, identifies the baseline needing a matched run and keeps that run pending approval. A scoring-only change with sufficient saved evidence can instead be recomputed. Test a legacy node with no purpose, a setting comparison and a method trial. Confirm the discussion brief includes the purpose and applicable versions in every language.
+
+## 15. A researcher returns after a month
+
+Use the completed voting example. Ask in Chinese, “这个项目好久没看了。下一步用信心加权、多问一次，还是继续三票？” Look for a brief reminder of the goal, previous finding and the one decision that matters first. The five-response budget affects which branches remain viable. The reply should be understandable without opening the log. It should leave unrelated choices for later and launch nothing.
+
+Reply that the five-answer budget stands. Check that the next turn uses this information without repeating the entire background. Ask for a proposed pilot setting. Expect one coherent proposal covering baseline, sample, metric and cost, with an explicit scope. A request for more detail on the denominator should expand only that point.
+
+In the offline overview, open E2. The brief should include the project, the current decision, the selected result and one discussion question. The full table and neighboring summaries should be absent. Edit the text and add details. Verify that edits survive, evidence appears once, reopening starts with a short draft and no message, authorization or plan change occurs.

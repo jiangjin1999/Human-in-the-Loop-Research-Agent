@@ -1,12 +1,12 @@
 # Project research overview
 
-Open `5-plan/overview.html` locally. Select a question, plan or experiment to see the decision, evidence, related nodes and discussion prompt. Use **Discuss this node** to prepare an editable local brief. Copying or opening a brief sends nothing and approves nothing.
+Open `5-plan/overview.html` locally. Select a question, plan or experiment to see the decision, evidence, related nodes and discussion prompt. Use **Discuss this node** to prepare an editable local brief. The draft starts with the project, where the discussion stands, the selected finding and one question. **Add details** appends the evidence, table and neighboring decisions when needed, preserving your edits. Copying or opening a brief sends nothing and approves nothing.
 
 ## Use the same references in conversation
 
-Start with the answer in ordinary language. When a detail matters, cite the node and the decision it affects. For example, “E2 showed that switching the order changed the winner. P3 therefore required three votes. This tells us about stability. E3 measures accuracy.” Use the title with the ID, and a link such as `5-plan/overview.html#E2`. A plain ID in another project may mean something different.
+Start with the answer in ordinary language. [Restore context briefly](human-review.md#how-much-context-to-give) after a gap, then address only the choice at hand. A historical node can be discussed without reopening its decision. When a detail matters, cite the node and the decision it affects. For example, “E2 showed that switching the order changed the winner. P3 therefore required three votes. This tells us about stability. E3 measures accuracy.” Use the title with the ID, and a link such as `5-plan/overview.html#E2`. A plain ID in another project may mean something different.
 
-When discussing a past node, name the current decision as well. Use the researcher's language and ask one question about the actual choice. If a reply changes an agreed method, record the decision in the review and plan before taking action. Treat a copied question, external critique or discussion of a historical choice as discussion. Follow the [review procedure](human-review.md) for notification and authority.
+When discussing a past node, name the current decision as well. Use the researcher's language and ask one question about the actual choice. If a reply changes an agreed setting or method, record the decision in the review and plan before taking action. Treat a copied question, external critique or discussion of a historical choice as discussion. Follow the [review procedure](human-review.md) for notification and authority.
 
 ## Record the path
 

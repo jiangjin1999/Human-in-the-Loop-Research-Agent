@@ -58,7 +58,7 @@ Specify the denominator and how to handle missing or ambiguous outcomes. What re
 | Step and dependency | Deliverable | Check against the method | Action on failure | May proceed independently? |
 | --- | --- | --- | --- | --- |
 
-For each human review point, name the trigger, the evidence to show, one decision, the work that waits and the agreed reminder. Keep private recipients outside this document.
+Group related experimental settings into one proposal. For competing methods, identify the first question that changes what follows. Keep later questions here until needed. For each human review point, name the trigger, the evidence to show, one decision, the work that waits and the agreed reminder. Keep private recipients outside this document.
 
 **Confirmation** · Record the date, version, authorized scope and link to the researcher's decision. Say whether this covers a small test, a conditional next step or the main comparison. A draft leaves execution pending.
 

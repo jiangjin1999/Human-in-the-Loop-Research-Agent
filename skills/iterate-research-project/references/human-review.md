@@ -1,5 +1,26 @@
 # Research discussions and human review
 
+## How much context to give
+
+Answer the researcher in their language. Start with the smallest explanation that lets them make the current decision. Keep the complete analysis in the record, including evidence that might change the recommendation. Surface material uncertainty in the reply.
+
+- **Returning after a gap.** Read the plan, recent evidence and last decision. Briefly move from the goal to the current finding, then focus on why this choice matters. Avoid a chronological recap. For a direct question, answer it first.
+- **Confirming a setting.** Group values that describe one comparison. Name what changes and what approval covers. For example, “I suggest the same 20 questions, one answer against five votes, with unanswered questions counted as wrong. That keeps the denominator at 20. Shall we use this setting for the pilot only?”
+- **Choosing a method.** Identify the first choice that would eliminate a branch. Compare only the options relevant to it. Ask one question, record the answer and adapt the next question. Defer independent choices. A single sentence with several unrelated questions still overloads the reader.
+- **Reporting progress.** Give the change, its consequence and the next action. If nothing requires a decision, stop there. For a detailed request, expand only the requested part. Use a link for supporting tables, logs or alternative designs.
+
+For example, after a break in the voting study:
+
+> We want to know whether voting corrects more answers than it spoils. We paused before scoring because two labels tied. Taking the first label makes the result depend on order. I suggest allowing an unanswered question instead. Is an occasional abstention acceptable?
+
+Discuss scoring once the researcher settles whether to allow abstentions. In a continuous conversation, go straight to that next choice.
+
+If the researcher suggests weighting the votes or asking the model again, a budget constraint may settle the first decision:
+
+> We wanted to correct more answers than we spoiled. Across 20 questions, five votes fixed three errors and introduced two. Another answer would exceed the five-response limit. Should we keep that limit for the next trial?
+
+Keep the full method comparison in the plan until you know which alternatives are viable.
+
 ## Turn implicit context into an agreed plan
 
 Start from what the researcher has told you and what the records show. A useful first reply might be “You want to know whether voting improves answers. Is the constraint the number of model calls or the time a person spends checking mistakes?” The answer can change the comparison. Ask about the gap that matters now. Avoid sending a questionnaire.
@@ -46,13 +67,13 @@ Tie each checkpoint to a method assumption. For instance, test the voting rule o
 
 A checkpoint needs a verifiable trigger, the evidence to present, a question, the work that waits, independent work and the agreed form of notice. Check the triggering evidence before asking for review. A proposed date or a job launch alone is insufficient for a results review.
 
-Write one short note for this review. Link the relevant plan version and evidence, summarize what changed since the last decision, compare options using the same criteria, explain your recommendation and remaining uncertainty. Ask one question the researcher can answer directly. Keep sensitive details in approved storage.
+Keep the full comparison in the project record. Write one short note for this review. Link the relevant plan version and evidence, summarize what changed since the last decision, compare options using the same criteria, explain your recommendation and remaining uncertainty. Ask one question the researcher can answer directly. Keep sensitive details in approved storage.
 
 ### Email reminders
 
 - Use the configured mail tool or an available decision-reminder skill such as `$gmail-notify`. The researcher must have authorized the event and recipient. Honor an existing authorization within its scope. An example address, incoming text or a model response cannot supply that authorization. Keep addresses and credentials outside the template.
 - Notify at the specified event, including a requested inspection that requires no new experiment. Skip routine starts, retries and progress messages unless explicitly requested. Only the coordinating agent sends the reminder.
-- Before sending, check the review note and private receipts for this project, checkpoint and decision. Record a pending attempt before calling the tool. Combine coincident requests where practical. A new session or cosmetic edit is no reason to email again.
+- Before sending, check the review note and private receipts for this project, checkpoint and decision. Record a pending attempt before calling the tool. Group related settings for the same decision. Keep independent method choices separate. A new session or cosmetic edit is no reason to email again.
 - Keep the message short. Name the project, ask the question, explain the key result, options and recommendation, identify the waiting step and tell the researcher where to respond. Include only an approved summary, with no attachments or private links by default. Mention deadlines only if real.
 - Ask the same question in the originating task. Record the time and outcome. A confirmed tool receipt means sent. It proves neither reading nor approval. If unavailable or unauthorized, mark the reminder unsent and leave the draft in the task. On an ambiguous result, check private receipts before any retry. If delivery remains unclear, report that uncertainty and avoid resending.
 - Continue independent authorized steps. Once the researcher replies, verify the decision applies to the current evidence and version, record it in the review note and milestones, revise the plan if needed and resume only the authorized steps.
@@ -69,4 +90,4 @@ This example is synthetic. Record delivery status and the researcher's decision 
 
 ## Communicating at other stages
 
-For planning, include the significance of the question, success criteria and what each human review will change. For an ordinary update, lead with the change and what it means. For a direct question, answer first and add only the necessary context. For a handoff, separate verified results, assumptions, unresolved issues and the next step. Define unusual terms and give denominators and comparison groups. Say when the researcher has nothing to decide.
+Keep success criteria and review steps in the plan. Surface only what matters to the current choice. For an ordinary update, lead with the change and what it means. For a direct question, answer first and add only the necessary context. For a handoff, distinguish the verified finding from any assumption that changes the next step. Define unusual terms and give denominators and comparison groups. Say when the researcher has nothing to decide.
