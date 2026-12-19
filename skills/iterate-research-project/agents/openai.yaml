@@ -1,4 +1,4 @@
 interface:
-  display_name: "AgileResearch"
+  display_name: "Human-in-the-Loop Research Agent"
   short_description: "Check prior work, refine the setting and test methods"
   default_prompt: "Use $iterate-research-project to clarify my idea, check prior work and confirm the question with me. Propose complete routes and break each into steps suited to our evidence and resources. Plan the setting and main experiments. Propose a small test for any open choice. Confirm the setting before the main comparison. Agree on the next round with me."

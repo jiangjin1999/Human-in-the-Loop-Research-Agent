@@ -1,8 +1,6 @@
 <div align="center">
 
-# AgileResearch
-
-**Human-in-the-Loop Research with AI Agents**
+# Human-in-the-Loop Research with AI Agents
 
 Bring an idea. Work with Codex to decide what to test, approve a plan and review the evidence at the points you choose.
 
@@ -39,8 +37,8 @@ The [single-project skill](./skills/iterate-research-project/SKILL.md) includes 
 From a parent directory, install the skill once with Git and a POSIX shell. The link follows the local checkout. Keep it in place and check any existing installation before updating it. [Codex skill locations](https://developers.openai.com/codex/skills/) · [Project instructions](https://developers.openai.com/codex/guides/agents-md/)
 
 ```bash
-git clone https://github.com/jiangjin1999/codex-research-project-skills.git AgileResearch
-cd AgileResearch
+git clone https://github.com/jiangjin1999/Human-in-the-Loop-Research-Agent.git
+cd Human-in-the-Loop-Research-Agent
 mkdir -p "$HOME/.agents/skills"
 test ! -e "$HOME/.agents/skills/iterate-research-project" && \
   ln -s "$PWD/skills/iterate-research-project" "$HOME/.agents/skills/iterate-research-project"

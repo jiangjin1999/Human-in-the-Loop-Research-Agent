@@ -1,8 +1,6 @@
 <div align="center">
 
-# AgileResearch
-
-**研究者が主導し、AI エージェントと実験を重ねるアジャイルな研究**
+# Human-in-the-Loop Research with AI Agents
 
 研究者が着想を持ち寄り、AI と問いを絞って計画を決めます。Codex は実験を進め、研究者が指定した時点で判断に必要な根拠を示します。
 
@@ -39,8 +37,8 @@
 Git と POSIX 互換シェルを使って、リポジトリを置く親ディレクトリから実行します。リンクは手元の変更を反映するのでリポジトリを残してください。同名のスキルがある場合は先に場所を確認します。[スキルの配置](https://developers.openai.com/codex/skills/) · [プロジェクトの指示](https://developers.openai.com/codex/guides/agents-md/)
 
 ```bash
-git clone https://github.com/jiangjin1999/codex-research-project-skills.git AgileResearch
-cd AgileResearch
+git clone https://github.com/jiangjin1999/Human-in-the-Loop-Research-Agent.git
+cd Human-in-the-Loop-Research-Agent
 mkdir -p "$HOME/.agents/skills"
 test ! -e "$HOME/.agents/skills/iterate-research-project" && \
   ln -s "$PWD/skills/iterate-research-project" "$HOME/.agents/skills/iterate-research-project"

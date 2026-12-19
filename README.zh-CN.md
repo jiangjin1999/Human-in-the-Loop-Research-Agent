@@ -1,8 +1,6 @@
 <div align="center">
 
-# AgileResearch
-
-**敏捷科研 · 人主导、AI 执行、实验驱动的持续迭代**
+# Human-in-the-Loop Research with AI Agents
 
 你提出想法，和 AI 一起定题、确认计划。Codex 按计划做实验，在你关心的节点带着证据回来。
 
@@ -39,8 +37,8 @@
 在存放仓库的目录里运行下面的命令，需要 Git 和兼容 POSIX 的终端。软链接会跟随本地仓库更新，请保留仓库目录。已有同名安装时先核对来源。[Codex 技能目录](https://developers.openai.com/codex/skills/) · [项目指令说明](https://developers.openai.com/codex/guides/agents-md/)
 
 ```bash
-git clone https://github.com/jiangjin1999/codex-research-project-skills.git AgileResearch
-cd AgileResearch
+git clone https://github.com/jiangjin1999/Human-in-the-Loop-Research-Agent.git
+cd Human-in-the-Loop-Research-Agent
 mkdir -p "$HOME/.agents/skills"
 test ! -e "$HOME/.agents/skills/iterate-research-project" && \
   ln -s "$PWD/skills/iterate-research-project" "$HOME/.agents/skills/iterate-research-project"
