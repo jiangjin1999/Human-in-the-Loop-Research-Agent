@@ -70,6 +70,8 @@ Open the [example overview](./examples/answer-voting/5-plan/overview.html) local
 
 Open **Method tree** to see the complete routes (**R**) from the idea. Codex uses the data, available resources and early findings to decide which steps (**M**) each route needs. Expand a step to see its attempts. In the example, the same order test **E2** rules out **R1** and lets **R2** proceed to scoring. Switch to **Plans & tests** for the full history.
 
+**Start with the big picture and follow the next question.** “Was voting worth it?” On these 20 illustrative questions, voting fixed three mistakes and introduced two. That’s one extra correct answer for five times as many responses. “How did it spoil a correct answer?” On question 13, the single answer correctly picked A. The votes split 2–2–1, so no label reached three votes. We counted the abstention as a mistake.
+
 After a break, Codex briefly connects the research goal and last decision to the current finding. You can confirm related settings together. When methods compete, discuss one choice at a time.
 
 > “Back to E2. Why did changing the vote order affect our choice of method?”

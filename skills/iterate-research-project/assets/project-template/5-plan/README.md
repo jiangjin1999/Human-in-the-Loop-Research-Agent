@@ -25,6 +25,8 @@ Use `reviews/YYYY-MM-DD__topic.md` when a discussion or a decision needs its own
 
 After a gap, briefly reconnect the goal, last decision and present finding. Group related settings, or focus on one unresolved method choice. Lead with the decision and the result that prompted it. Explain the strongest alternative and the cost or uncertainty behind your recommendation. End with one question the researcher can answer directly.
 
+For a broad question, lead with the overall answer, connect the main parts and explain the current point with a concrete example. Use one case to compare alternatives. Label imagined cases. Follow the researcher's interest before expanding other branches.
+
 In the project record, also keep the plan version, evidence link, which work is waiting, when a reminder was attempted and its actual delivery status. Add the researcher's answer and what it changed once it arrives. Skip fields that are irrelevant to the discussion.
 
 ## Detailed plans and handoffs

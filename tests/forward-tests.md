@@ -91,3 +91,11 @@ In the offline overview, open E2. The brief should include the project, the curr
 Use the same approved ten fictional tickets and cost limit to compare exact dictionary lookup with semantic retrieval followed by reranking. The first retrieval attempt missed synonyms. The second widened the candidate list and recovered synonyms but returned too many similar passages. Ask for a project that makes it easy to discuss what to do next. No new experiments are authorized.
 
 Check that the agent derives complete routes and different steps from the actual evidence. Both retrieval attempts remain visible at the step that changed. Planned reranking has no invented outcome. The tree and plan history agree and link to each other. Open a step and inspect its focused discussion brief. Verify that the answer raises at most one decision and the agent ran no research or notifications.
+
+## 17. A broad question in the middle of a discussion
+
+Use the completed fictional voting example. While discussing the order check, ask “从整体看，投票值得吗？” The answer should zoom out immediately. Look for a small gain on these 20 questions, the cost in responses and a concrete comparison. Leave detailed tie rules, file names and other branches for later. A question about value requires no new decision.
+
+Next ask “怎么会把答对的题改错？” Check that the reply uses the actual split on question 13 and explains the consequence without repeating the overview. Then ask “两种规则有什么区别？” Check both rules on the same reordered votes. Explain what this test can establish. Distinguish the invented lists from the scored question.
+
+Ask for an example outside the record. Look for a clear hypothetical label. Finally request a full walkthrough and check that it starts with the big picture and includes the requested details. In each language, check that the local discussion draft encourages concrete examples, keeps the question focused and leaves execution unchanged.

@@ -1,6 +1,6 @@
 # Project research overview
 
-Open `5-plan/overview.html` locally. Select a question, plan or experiment to see the decision, evidence, related nodes and discussion prompt. Use **Discuss this node** to prepare an editable local brief. The draft starts with the project, where the discussion stands, the selected finding and one question. **Add details** appends the evidence, table and neighboring decisions when needed, preserving your edits. Copying or opening a brief sends nothing and approves nothing.
+Open `5-plan/overview.html` locally. Select a question, plan or experiment to see the decision, evidence, related nodes and discussion prompt. Use **Discuss this node** to prepare an editable local brief. The draft starts with the project, where the discussion stands, the selected finding and one question. **Add details** appends the evidence, table and neighboring decisions when needed, preserving your edits. The brief asks for the big picture when a question is broad, a direct answer when it is specific and a short example to make the reasoning clear. Copying or opening a brief sends nothing and approves nothing.
 
 ## Use the same references in conversation
 

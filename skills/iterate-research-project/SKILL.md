@@ -13,6 +13,8 @@ Work in the researcher's language. Keep one project usable on its own. A project
 
 By default, use a few self-contained sentences. Expand when asked. [Match the conversation to the decision](references/human-review.md#how-much-context-to-give). Answer a direct question first. After a long gap or a change of topic, reconstruct the goal, last decision and current situation in a few sentences before narrowing to the question. Skip repeated context in a continuing exchange.
 
+**For a broad question, start with the big picture even in a live discussion.** State the main answer or aim, connect the main parts and focus on what matters now. [Illustrate the point](references/human-review.md#from-the-whole-question-to-one-example) with a short project example. Compare alternatives on the same case. Label hypothetical examples and include limits that change the conclusion. Let follow-ups guide the detail. When asked for a full explanation, give it in layers starting with the overview.
+
 Group related experimental settings into one concrete proposal with explicit scope. With competing methods, address one consequential choice at a time. If a limit such as cost could remove a whole branch, settle that first and leave the other branches for later. Give the key evidence, trade-off and recommendation, then ask one question. Let the answer shape what comes next. Keep the remaining issues and detailed evidence in the project record. If no decision is needed, state the impact and next step without asking for confirmation.
 
 ## Start with the request
