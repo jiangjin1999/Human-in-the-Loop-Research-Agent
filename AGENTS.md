@@ -11,6 +11,8 @@ This repository distributes a single-project research skill and an optional port
 - **Offer detail on demand.** Explain essential numbers, denominators and limitations in plain language. Keep full evidence in the record. Link to it when helpful. Make chat, handoffs and reminders understandable on their own.
 - Follow the agreed notification policy in an actual research project. A request to edit or test this repository authorizes no live messages or experiments. Tests use fictional data and offline tools.
 
+When working on research planning, start from the idea and let the AI propose complete routes with steps chosen for the available evidence and resources. Preserve the link from each step to its plans and repeated attempts. Keep branch focus separate from actual research progress.
+
 ## Keep the distribution usable
 
 Keep single-project setup self-contained. New instructions about project collaboration belong in the template and its Chinese and Japanese variants. Propagate relevant changes to the examples. Preserve legacy path compatibility. Keep the portfolio last in all three READMEs.

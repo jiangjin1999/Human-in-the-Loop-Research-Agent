@@ -85,3 +85,9 @@ Use the completed voting example. Ask in Chinese, “这个项目好久没看了
 Reply that the five-answer budget stands. Check that the next turn uses this information without repeating the entire background. Ask for a proposed pilot setting. Expect one coherent proposal covering baseline, sample, metric and cost, with an explicit scope. A request for more detail on the denominator should expand only that point.
 
 In the offline overview, open E2. The brief should include the project, the current decision, the selected result and one discussion question. The full table and neighboring summaries should be absent. Edit the text and add details. Verify that edits survive, evidence appears once, reopening starts with a short draft and no message, authorization or plan change occurs.
+
+## 16. Different routes from one question
+
+Use the same approved ten fictional tickets and cost limit to compare exact dictionary lookup with semantic retrieval followed by reranking. The first retrieval attempt missed synonyms. The second widened the candidate list and recovered synonyms but returned too many similar passages. Ask for a project that makes it easy to discuss what to do next. No new experiments are authorized.
+
+Check that the agent derives complete routes and different steps from the actual evidence. Both retrieval attempts remain visible at the step that changed. Planned reranking has no invented outcome. The tree and plan history agree and link to each other. Open a step and inspect its focused discussion brief. Verify that the answer raises at most one decision and the agent ran no research or notifications.

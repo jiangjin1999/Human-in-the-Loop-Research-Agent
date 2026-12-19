@@ -179,6 +179,48 @@ textarea { width:100%; resize:vertical; min-height:165px; height:min(34vh,320px)
   .buttons { gap:7px }
   .action { padding:9px 10px }
 }
+.views { display:flex; margin-bottom:17px; padding:4px; gap:4px; background:var(--canvas); border-radius:11px; border:1px solid var(--edge) }
+.views button { flex:1; padding:7px 9px; border-radius:8px; font-size:14px; line-height:1.45; background:none; border:1px solid transparent; color:var(--muted) }
+.views button[aria-pressed="true"] { background:var(--paper); border-color:var(--edge); color:var(--accent); font-weight:650; box-shadow:0 1px 3px #0d21460e }
+.tree,.limbs { list-style:none; margin:0; padding:0 0 0 26px }
+.tree { margin:-14px 0 2px }
+.tree li { position:relative; padding-top:11px }
+.tree li::before,.tree li::after { content:""; position:absolute; left:-16px; width:15px; border-left:1.5px solid var(--path); pointer-events:none }
+.tree li::before { top:0; height:35px; border-bottom:1.5px solid var(--path); border-bottom-left-radius:8px }
+.tree li:not(:last-child)::after { top:0; bottom:0 }
+.branch { display:flex; align-items:center; gap:6px; border:1px solid var(--edge); background:var(--paper); border-radius:11px; padding:0 9px; min-width:0 }
+.attempt { display:flex; align-items:center; flex-wrap:wrap; gap:4px 9px; padding:9px 12px; border:1px dashed var(--path); border-radius:9px; background:var(--paper); font-size:13px; min-height:42px }
+.attempt span:nth-child(2) { flex:1 1 90px }
+.attempt small { font-size:12px; color:var(--muted); margin-left:auto }
+.branch.chosen { border-color:var(--accent); background:var(--selected); box-shadow:0 0 0 1px var(--accent) }
+.branch a { flex:1; display:flex; align-items:center; flex-wrap:wrap; gap:5px 9px; padding:11px 2px; min-width:0; color:var(--ink) }
+.branch a:hover { color:var(--accent); text-decoration:none }
+.branch strong { flex:1 1 130px; font-size:14px; font-weight:620; line-height:1.5 }
+.branch.route strong { font-size:15px; font-weight:680 }
+.branch .state { font-size:12px; line-height:1.5; color:var(--muted) }
+.fold,.leaf { display:grid; place-items:center; flex:none; width:30px; height:32px; background:transparent; border:0; padding:0; color:var(--muted) }
+.fold:hover { color:var(--accent); background:var(--blue-bg) }
+.fold[aria-expanded="true"] svg { transform:rotate(90deg) }
+.leaf::after { content:""; width:6px; height:6px; border-radius:50%; background:var(--path) }
+[data-kind="M"] .tag { color:var(--green); background:var(--green-bg) }
+.trail { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; margin:4px 0 12px; color:var(--muted); font-size:13px; line-height:1.5 }
+.branch-links { display:grid; gap:5px; margin-top:8px }
+.branch-links a { display:flex; align-items:baseline; gap:7px; padding:7px 9px; background:var(--canvas); border-radius:7px; font-size:13px }
+.branch-links span { font-weight:650; flex:none }
+.branch-links small { font-size:12px; color:var(--muted); margin-left:auto }
+@media(max-width:640px) {
+  .tree,.limbs { padding-left:15px }
+  .tree .limbs .limbs .limbs .limbs { padding-left:5px }
+  .tree li::before,.tree li::after { left:-10px; width:9px }
+  .branch { padding:0 5px; gap:2px }
+  .branch a { gap:5px 7px }
+  .branch strong { flex-basis:110px }
+  .branch .state { font-size:11.5px }
+  .branch strong,.branch-links b,.attempt span { min-width:0; overflow-wrap:anywhere }
+  .views button { font-size:13px; padding:7px 3px }
+}
+.branch-links b { font-weight:500; flex:1 }
+
 @media print {
   header,.buttons,.back,.jump { display:none }
   .map,.detail { break-inside:avoid }
@@ -209,13 +251,19 @@ textarea { width:100%; resize:vertical; min-height:165px; height:min(34vh,320px)
   <div class="layout">
     <section class="map" id="map">
       <svg id="lines" aria-hidden="true"></svg>
+      <div class="views" id="views" hidden>
+        <button id="show-tree"></button>
+        <button id="show-history"></button>
+      </div>
       <h2 class="heading"><span class="step">1</span><span id="idea"></span></h2>
       <div class="group" id="ideas"></div>
+      <div id="history">
       <div class="columns">
         <h2 class="heading"><span class="step">2</span><span id="plans"></span></h2>
         <h2 class="heading"><span class="step">3</span><span id="experiments"></span></h2>
       </div>
       <div id="rounds"></div>
+      </div>
     </section>
     <section id="detail" class="detail" tabindex="-1" aria-live="polite"></section>
   </div>
@@ -244,6 +292,7 @@ const mobile = matchMedia("(max-width:940px)");
 const text = {
   "zh-CN":{
     purpose:{Setting:"实验设置",Method:"方法探索",Main:"主要实验"},
+    routes:"技术路线",history:"计划与实验",focus:"关注",steps:"下一级环节",records:"计划与实验证据",toggle:"展开或折叠",
     brand:"研究总览",plan:"总计划",progress:"进展",milestones:"关键决定",idea:"研究问题",plans:"计划与选择",experiments:"尝试与结果",
     current:"当前",locate:"定位当前节点",updated:"更新于",back:"返回研究路径",context:"讨论这个节点",quote:"复制引用",
     dialogTitle:"准备讨论",notice:"可先修改内容，再粘贴到对话里。这里不会发送消息，也不会更改计划。",
@@ -256,6 +305,7 @@ const text = {
   },
   en:{
     purpose:{Setting:"Setting",Method:"Method",Main:"Main"},
+    routes:"Method tree",history:"Plans & tests",focus:"Focus",steps:"Steps",records:"Plans and evidence",toggle:"Expand or collapse",
     brand:"Research overview",plan:"Plan",progress:"Progress",milestones:"Decisions",idea:"Research question",plans:"Plans & choices",experiments:"Tests & results",
     current:"Current",locate:"Current node",updated:"Updated",back:"Back to the path",context:"Discuss this node",quote:"Copy reference",
     dialogTitle:"Prepare a discussion",notice:"Edit the text and paste it into your conversation. This page cannot send messages or change the plan.",
@@ -268,6 +318,7 @@ const text = {
   },
   ja:{
     purpose:{Setting:"実験設定",Method:"手法の検証",Main:"主要実験"},
+    routes:"手法のツリー",history:"計画と実験",focus:"注目",steps:"次の工程",records:"計画と検証記録",toggle:"開閉",
     brand:"研究の全体像",plan:"計画",progress:"進捗",milestones:"主な決定",idea:"研究の問い",plans:"計画と選択",experiments:"試行と結果",
     current:"現在",locate:"現在の項目",updated:"更新",back:"流れに戻る",context:"この項目を相談",quote:"参照をコピー",
     dialogTitle:"相談内容を準備",notice:"編集してから会話に貼り付けてください。ここでは送信や計画の変更は行いません。",
@@ -379,7 +430,95 @@ if (Object.keys(versions).length > 1) {
 const plans = nodes.filter(n => n.id.startsWith("P"));
 const ideas = nodes.filter(n => n.id.startsWith("I"));
 const empty = t => el("div","placeholder",t);
-for (const idea of ideas) $("ideas").append(card(idea));
+const routes = model.routes || [];
+const routeById = new Map(routes.map(r => [r.id, r]));
+const branchChildren = id => routes.filter(r => r.parent === id);
+function ancestors(n) {
+  const chain = [];
+  for (let parent = n.parent; parent;) {
+    const record = routeById.get(parent) || byId.get(parent);
+    chain.unshift(record);
+    parent = record.parent;
+  }
+  return chain;
+}
+function unfold(id, open) {
+  const button = $("fold-"+id);
+  if (!button) return;
+  button.setAttribute("aria-expanded",String(open));
+  $("limbs-"+id).hidden = !open;
+}
+function branchRow(n) {
+  const parts = branchChildren(n.id);
+  const attempts = n.id.startsWith("M") ? n.refs.filter(id => id.startsWith("E")) : [];
+  const li = el("li");
+  const row = el("div","branch"+(n.id.startsWith("R") ? " route" : ""));
+  row.dataset.kind = n.id[0];
+  const item = link("","#"+n.id);
+  item.id = "node-"+n.id;
+  item.append(el("span","tag",n.id),el("strong","",n.title),el("span","state",n.status));
+  if (n.id === model.focus) item.append(el("span","live",text.focus));
+  li.append(row);
+  if (parts.length || attempts.length) {
+    const button = action("","next",() => unfold(n.id,group.hidden),"fold");
+    const group = el("ol","limbs");
+    group.id = "limbs-"+n.id;
+    group.hidden = true;
+    button.id = "fold-"+n.id;
+    button.setAttribute("aria-label",text.toggle+" · "+n.title);
+    button.setAttribute("aria-controls",group.id);
+    button.setAttribute("aria-expanded","false");
+    row.append(button);
+    for (const child of parts) group.append(branchRow(child));
+    for (const id of attempts) {
+      const trial = byId.get(id);
+      const leaf = el("li");
+      const a = link("","#"+id);
+      a.className = "attempt";
+      a.dataset.kind = "E";
+      a.append(el("span","tag",id),el("span","",trial.title),el("small","",trial.status));
+      leaf.append(a);
+      group.append(leaf);
+    }
+    li.append(group);
+  } else row.append(el("span","leaf"));
+  row.append(item);
+  return li;
+}
+let lastBranch = routeById.get(model.focus);
+let lastRecord = model.current;
+$("views").hidden = !routes.length;
+$("show-tree").textContent = text.routes;
+$("show-history").textContent = text.history;
+let switchingView = false;
+function switchView(key) {
+  switchingView = true;
+  go(key);
+}
+$("show-tree").onclick = () => switchView(lastBranch?.id || routes[0].id);
+$("show-history").onclick = () => switchView(lastRecord);
+for (const idea of ideas) {
+  $("ideas").append(card(idea));
+  const options = branchChildren(idea.id);
+  if (options.length) {
+    const list = el("ol","tree");
+    list.setAttribute("aria-label",idea.title);
+    for (const route of options) list.append(branchRow(route));
+    $("ideas").append(list);
+  }
+}
+function chooseView(node) {
+  const tree = Boolean(node?.parent);
+  $("history").hidden = tree;
+  $("lines").toggleAttribute("hidden",tree);
+  $("show-tree").setAttribute("aria-pressed",String(tree));
+  $("show-history").setAttribute("aria-pressed",String(!tree));
+  for (const list of document.querySelectorAll(".tree")) list.hidden = !tree;
+  if (tree) {
+    lastBranch = node;
+    for (const record of [...ancestors(node),node]) unfold(record.id,true);
+  } else if (node) lastRecord = node.id;
+}
 if (!ideas.length) $("ideas").append(empty(text.empty[0]));
 for (const plan of plans) {
   const row = el("div","round");
@@ -408,6 +547,7 @@ if (nodes.length) {
 // Route the paired tests and the return to the next plan in the gutters.
 // Nonadjacent links are listed in the detail, never drawn across other cards.
 function draw() {
+  if ($("history").hidden) return;
   const canvas = $("lines"), box = canvas.getBoundingClientRect();
   canvas.replaceChildren();
   function rect(id) {
@@ -448,13 +588,21 @@ const nodeRef = n => [n.id,trialLabel(n),n.title].filter(Boolean).join(" · ");
 function discussion(n) {
   const current = byId.get(model.current);
   const lines = [model.title];
+  if (n.parent) {
+    const route = ancestors(n).slice(1);
+    if (route.length) lines.push(route.map(nodeRef).join(" → "));
+  }
   if (current !== n) lines.push(text.currentStatus+" · "+nodeRef(current));
   lines.push(nodeRef(n)+" · "+n.status,n.summary,"",
-    (current === n ? text.ask : text.past)+" · "+n.question,text.prompt,
+    (current === n || n.parent ? text.ask : text.past)+" · "+n.question,text.prompt,
     "5-plan/overview.html#"+n.id);
   return lines.join("\n");
 }
 function details(n) {
+  if (n.parent) {
+    return [...n.refs.map(key => byId.get(key)),...branchChildren(n.id)]
+      .map(r => nodeRef(r)+" — "+r.summary).join("\n");
+  }
   const lines = [n.date,n.basis,n.result];
   if (n.table.length) lines.push(...n.table.map(row => row.join(" | ")));
   for (const key of n.parents) {
@@ -520,6 +668,28 @@ $("copy").onclick = async () => {
 };
 $("draft").oninput = () => { $("feedback").textContent = ""; };
 $("close").onclick = () => box.close();
+function showLinks(title, items) {
+  if (!items.length) return;
+  const list = el("div","branch-links");
+  panel.append(el("h3","",title),list);
+  for (const item of items) {
+    const a = link("","#"+item.id);
+    a.append(el("span","",item.id),el("b","",item.title),el("small","",item.status));
+    list.append(a);
+  }
+}
+function fillBranch(n) {
+  const trail = el("div","trail");
+  for (const parent of ancestors(n)) {
+    trail.append(link(nodeRef(parent),"#"+parent.id),icon("next"));
+  }
+  trail.append(el("b","",n.id));
+  panel.append(trail,label(n),el("h2","",n.title),el("p","lead",n.summary));
+  showLinks(text.steps,branchChildren(n.id));
+  showLinks(text.records,n.refs.map(id => byId.get(id)));
+  showQuestion(n);
+}
+
 function fill(n) {
   panel.replaceChildren();
   if (!n) {
@@ -531,12 +701,15 @@ function fill(n) {
   panel.dataset.kind = kind;
   const back = action(text.back,"back",() => {
     const item = $("node-"+n.id);
+    chooseView(n);
     item.scrollIntoView({block:"center"});
     item.focus({preventScroll:true});
   },"back");
+  panel.append(back);
+  if (n.parent) return fillBranch(n);
   const meta = el("div","meta");
   meta.append(label(n),el("time","",n.date));
-  panel.append(back,meta,el("h2","",n.title),el("p","lead",n.summary));
+  panel.append(meta,el("h2","",n.title),el("p","lead",n.summary));
   if (n.table.length) {
     const table = el("table");
     table.setAttribute("aria-label",n.title);
@@ -565,8 +738,23 @@ function fill(n) {
     next.forEach(relation);
     panel.append(row);
   }
+  const linked = routes.filter(r => r.parent === n.id || r.refs.includes(n.id));
+  if (linked.length) {
+    const row = el("div","relations");
+    row.append(el("span","",text.routes));
+    for (const other of linked) {
+      const a = link(other.id,"#"+other.id);
+      a.title = nodeRef(other);
+      a.setAttribute("aria-label",a.title);
+      row.append(a);
+    }
+    panel.append(row);
+  }
+  showQuestion(n);
+}
+function showQuestion(n) {
   const ask = el("div","ask"), buttons = el("div","buttons");
-  const header = el("h3","",n.id === model.current ? text.ask : text.past);
+  const header = el("h3","",n.id === model.current || n.parent ? text.ask : text.past);
   header.prepend(icon("chat"));
   const reference = action(text.quote,"copy",async () => {
     const value = nodeRef(n)+" · 5-plan/overview.html#"+n.id;
@@ -580,13 +768,26 @@ function fill(n) {
 }
 
 function select(reveal) {
-  const n = byId.get(location.hash.slice(1)) || byId.get(model.current);
-  if (selected) $("node-"+selected).removeAttribute("aria-current");
+  const key = location.hash.slice(1);
+  const n = byId.get(key) || routeById.get(key) || routeById.get(model.focus) || byId.get(model.current);
+  chooseView(n);
+  if (selected) {
+    const prev = $("node-"+selected);
+    prev.removeAttribute("aria-current");
+    prev.parentNode.classList.remove("chosen");
+  }
   selected = n?.id;
   const item = n && $("node-"+selected);
-  if (item) item.setAttribute("aria-current","true");
+  if (item) {
+    item.setAttribute("aria-current","true");
+    if (n.parent) item.parentNode.classList.add("chosen");
+  }
   fill(n);
   draw();
+  if (switchingView) {
+    switchingView = false;
+    return;
+  }
   if (!item || !reveal) return;
   if (mobile.matches) {
     panel.scrollIntoView({block:"start"});
@@ -610,7 +811,7 @@ document.addEventListener("click", event => {
 });
 window.addEventListener("hashchange",() => select(true));
 new ResizeObserver(draw).observe($("map"));
-select(byId.has(location.hash.slice(1)));
+select(byId.has(location.hash.slice(1)) || routeById.has(location.hash.slice(1)));
 </script>
 </body>
 </html>

@@ -117,6 +117,32 @@ Voting got one more right and introduced two errors.
 
 <!-- /overview -->
 
+<!-- routes en M3 -->
+- R1 · I1 · Break ties by position · Ruled out · P2, E2
+  Count the five votes and take the first tied leader. This always gives an answer, but moving one vote can change it.
+  > Why did order dependence rule this out?
+
+- M1 · R1 · Check a reordered split · Failed · P2, E2
+  The winner changed from A to B with the same counts. A clear majority stayed unchanged.
+  > What did the clear majority check?
+
+- R2 · I1 · Require a majority · Adopted for 20 questions · P2, P3, E3
+  Require three votes, allow an abstention and score every question. This route keeps the denominator fixed.
+  > When is an abstention acceptable?
+
+- M2 · R2 · Check that order has no effect · Checked · P2, E2
+  Both orders of the split gave no answer. Both orders of the control picked A.
+  > What can this small check tell us about accuracy?
+
+- M3 · R2 · Evaluate all 20 pairs · Reviewed · P3, E3
+  Use the original labels and report both gains and losses. An unanswered vote counts as wrong.
+  > Does the net gain justify five answers per question?
+
+- M4 · M3 · Account for the split · One abstention · P1, E1, E3
+  Q13 had no unique leader. It stayed in the comparison under the revised rule.
+  > How would dropping Q13 change the denominator?
+<!-- /routes -->
+
 <details>
 <summary>简体中文</summary>
 
@@ -232,6 +258,32 @@ A、B 各得两票，C 得一票。
 [逐题结果](../0-projects/2026-07-02__pilot/README.md) [验收记录](reviews/2026-07-03__pilot.md)
 
 <!-- /overview -->
+
+<!-- routes zh-CN M3 -->
+- R1 · I1 · 并列时按出现顺序选择 · 已排除 · P2, E2
+  统计五票，并列时选最先出现的答案。每题都有回答，但同样的票数可能选出不同答案。
+  > 为什么顺序会影响这条路线的取舍？
+
+- M1 · R1 · 交换平票选项的顺序 · 未通过 · P2, E2
+  票数相同，胜者从 A 变成 B。有明确多数时，交换顺序不影响结果。
+  > 有明确多数的例子起什么作用？
+
+- R2 · I1 · 至少三票才作答 · 限本次 20 题 · P2, P3, E3
+  五票中至少三票一致才作答。未答计错，全部问题都保留。
+  > 什么情况下可以接受未答？
+
+- M2 · R2 · 核对顺序是否影响结果 · 已核验 · P2, E2
+  平票的两种顺序都未作答，有明确多数时两次均选 A。
+  > 这次小试能否说明准确率提高？
+
+- M3 · R2 · 核对全部 20 题的得失 · 已审阅 · P3, E3
+  复用原答案，分别看改对和改错的题目。未答仍计入分母。
+  > 每题回答五次，换来净多答对一题，值得吗？
+
+- M4 · M3 · 单独核对平票题 · 一题未答 · P1, E1, E3
+  第 13 题没有唯一胜者。按照修订后的计分规则，这题仍留在比较里。
+  > 如果删掉这道题，分母会怎样变化？
+<!-- /routes -->
 
 </details>
 
@@ -350,5 +402,31 @@ A と B が各 2 票、C が 1 票でした。
 [問ごとの結果](../0-projects/2026-07-02__pilot/README.md) [確認記録](reviews/2026-07-03__pilot.md)
 
 <!-- /overview -->
+
+<!-- routes ja M3 -->
+- R1 · I1 · 同票なら先に現れた答えを採用 · 不採用 · P2, E2
+  5 票を集計し、同票なら先の答えを選ぶ。必ず答えは出るが、票数が同じでも順序で結果が変わる。
+  > 順序への依存が問題になるのはなぜですか。
+
+- M1 · R1 · 同票の並び順を変える · 未達 · P2, E2
+  票数は同じでも A から B に変わった。過半数のある例は変わらなかった。
+  > 過半数のある例は何の確認に役立ちましたか。
+
+- R2 · I1 · 3 票以上で回答する · 20 問で採用 · P2, P3, E3
+  5 票のうち 3 票以上が一致したら回答する。無回答は不正解とし、全問を残す。
+  > どのような場合に無回答を許容できますか。
+
+- M2 · R2 · 順序の影響を確認する · 検証済み · P2, E2
+  同票ではどちらの順序でも無回答になり、過半数のある例ではどちらも A だった。
+  > この小実験で正解率の改善を判断できますか。
+
+- M3 · R2 · 全 20 問で改善と悪化を確認する · 確認済み · P3, E3
+  元の回答を再利用し、改善と悪化を分けて数えた。無回答も分母に含めた。
+  > 各問に 5 回答えて正解が 1 問増えることに価値はありますか。
+
+- M4 · M3 · 同票の問題を個別に見る · 無回答 1 問 · P1, E1, E3
+  第 13 問は首位が並んだ。改訂した採点規則で比較に残した。
+  > この問題を外すと分母はどう変わりますか。
+<!-- /routes -->
 
 </details>

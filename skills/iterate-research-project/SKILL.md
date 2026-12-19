@@ -31,6 +31,8 @@ Once the question is clear, **automatically check for prior work**. Search earli
 
 Draft [the plan](assets/project-template/5-plan/plan.md) in `5-plan/`. Mark what is settled, what remains open and what can run now. The researcher can approve a round of small tests while the main experiments are still provisional.
 
+**Build the method tree from the idea.** Propose complete technical routes first. For each one, use the actual data, prior findings, budget and dependencies to decide how to get from inputs to a testable result. Decompose it yourself, including different steps and depths where useful. Let the researcher settle the strategic choice. See [managing routes and attempts](references/research-overview.md#method-tree).
+
 - **Experimental setting.** Define the task, population, splits, inputs, baseline, comparison unit, metrics and budget. Keep unresolved conditions open. [Test the setting](references/human-review.md#testing-an-experimental-setting) on permitted pilot material. A useful test might reveal that the baseline lacks fields, a window is too short, or an outcome cannot be measured. Alternate these checks with method trials when needed. For each test record what varies, what stays fixed, the decision rule and limits.
 
 - **Method.** Explain the mechanism, assumptions, inputs, outputs and critical checks. For unresolved parts, keep competing methods in play and find a case where their predictions differ. Propose a small, informative test with shared conditions, a budget, a stopping rule and a decision for each possible result. See [choosing between methods](references/human-review.md#choosing-between-methods).
@@ -56,9 +58,9 @@ Run only steps covered by the confirmed plan and the researcher's authorization.
 
 ## Discuss the project from the overview
 
-Use the [research overview](references/research-overview.md) to discuss a specific question (I), plan (P) or experiment (E). For new experiments label the purpose `Setting`, `Method` or `Main` and cite the setting version when known. Keep older and administrative records unclassified when evidence is insufficient. Follow the researcher's reference to the evidence and explain how it affects the next decision. For example, “E2 ruled out the order-sensitive method, so P3 kept the other candidate.” A historical question never reopens the experiment by itself.
+Use the [research overview](references/research-overview.md) to discuss a specific question (I), route (R), step (M), plan (P) or experiment (E). For new experiments label the purpose `Setting`, `Method` or `Main` and cite the setting version when known. Keep older and administrative records unclassified when evidence is insufficient. Follow the researcher's reference to the evidence and explain how it affects the next decision. For example, “E2 ruled out the order-sensitive method, so P3 kept the other candidate.” A historical question never reopens the experiment by itself.
 
-New projects include `5-plan/overview.html`. After recording a meaningful choice, attempt or outcome, update the path in `5-plan/README.md` and [regenerate the page](references/research-overview.md#refresh-and-check). Keep earlier IDs and the link from each revision back to its evidence. Set the current ID to the node that needs attention. Respect existing layouts when adding this view to an older project.
+New projects include `5-plan/overview.html`. After recording a meaningful choice, attempt or outcome, update the path in `5-plan/README.md` and [regenerate the page](references/research-overview.md#refresh-and-check). Keep earlier IDs and the link from each revision back to its evidence. Keep the current I/P/E aligned with actual progress. When a method is in play, update its tree and focus on the R or M that needs attention. Respect existing layouts when adding this view to an older project.
 
 ## Leave a usable record
 

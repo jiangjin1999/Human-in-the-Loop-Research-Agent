@@ -16,6 +16,11 @@
 
 **Initially open** · How should we handle a split? After Q13 exposed the gap, the researcher approved [only a four-list test](reviews/2026-07-02__split-vote.md#confirm-one-small-test). It changed vote order while keeping counts fixed. The earliest tied leader changed, so the researcher selected the three-vote rule and then approved the main comparison. No exploratory rows enter the main counts.
 
+## Two routes from the same votes
+
+- **R1** would choose the earliest tied leader and score the winner. Swapping the order changed the answer (M1), so this route stopped before scoring.
+- **R2** requires three votes. Reuse the same order test (M2), score all pairs (M3), then reconcile the unanswered row within that count (M4). Follow the [tree](overview.html) to see how each step uses the evidence.
+
 ## Confirmed method
 
 Pair one baseline label with five separately supplied labels per question. Require at least three votes for the same label. Without a majority, mark the vote unanswered and score it as incorrect. Retain that question and count abstentions separately. Compare both outputs with the same answer key by exact match.

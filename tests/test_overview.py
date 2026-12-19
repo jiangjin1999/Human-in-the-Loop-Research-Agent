@@ -23,6 +23,7 @@ class OverviewTests(unittest.TestCase):
         self.page = self.root / "5-plan/overview.html"
         guide = (SKILL / "references/research-overview.md").read_text(encoding="utf-8")
         self.sample = guide.split("```markdown\n", 1)[1].split("\n```", 1)[0]
+        self.tree = guide.split("```text\n", 1)[1].split("\n```", 1)[0]
 
     def data(self):
         script = self.page.read_text(encoding="utf-8").split(overview.SLOT, 1)[1]
@@ -58,6 +59,64 @@ class OverviewTests(unittest.TestCase):
         self.assertEqual(self.data()["en"]["current"], "E1")
         self.assertEqual(self.data()["en"]["nodes"][-1]["table"][-1][-1], "300 ms")
         overview.build(self.root, check=True)
+
+    def test_method_tree_uses_existing_approvals_and_shared_attempts(self):
+        editions = overview.read_index(EXAMPLE / "5-plan/README.md")
+        for edition in editions.values():
+            routes = {r["id"]: r for r in edition["routes"]}
+            self.assertEqual(edition["focus"], "M3")
+            self.assertEqual(edition["current"], "E3")
+            self.assertEqual(routes["R1"]["parent"], "I1")
+            self.assertEqual(routes["R2"]["parent"], "I1")
+            self.assertEqual(routes["M4"]["parent"], "M3")
+            self.assertEqual(routes["M4"]["refs"], ["P1", "E1", "E3"])
+            self.assertIn("E2", routes["M1"]["refs"])
+            self.assertIn("E2", routes["M2"]["refs"])
+            self.assertEqual(sum(n["id"] == "E2" for n in edition["nodes"]), 1)
+
+    def test_optional_tree_keeps_original_records_and_escapes_text(self):
+        self.index.write_text(self.sample, encoding="utf-8")
+        overview.build(self.root)
+        before = self.data()["en"]
+        self.assertNotIn("routes", before)
+        title = "Rate </script><script>alert(1)</script>"
+        tree = self.tree.replace("en M3 -->", "en - -->").replace("Average all ten responses", title)
+        self.index.write_text(self.sample + "\n\n" + tree, encoding="utf-8")
+        overview.build(self.root)
+        after = self.data()["en"]
+        self.assertEqual(after["focus"], "-")
+        self.assertEqual(after["current"], before["current"])
+        self.assertEqual(after["nodes"], before["nodes"])
+        self.assertEqual(after["routes"][0]["title"], title)
+        self.assertNotIn(title, self.page.read_text(encoding="utf-8"))
+
+    def test_invalid_routes_preserve_last_good_view(self):
+        self.index.write_text(self.sample + "\n\n" + self.tree, encoding="utf-8")
+        overview.build(self.root)
+        before = self.page.read_bytes()
+        for old, new in [
+            ("en M3 -->", "en M42 -->"), ("en M3 -->", "ja M3 -->"),
+            ("R1 · I1", "R1 · P1"), ("R2 · I1", "R1 · I1"),
+            ("M1 · R1", "M1 · M1"), ("M1 · R1", "M1 · R3"),
+            ("M1 · R1", "M1 · I1"), ("P1, E1", "P1, I1"),
+            ("P1, E1", "P1, E77"), ("P1, E1", "E1, E1"),
+            ("<!-- /routes -->", ""), ("> Why did", "Why did"),
+        ]:
+            with self.subTest(change=new):
+                self.assertIn(old, self.tree)
+                self.index.write_text(self.sample + "\n" + self.tree.replace(old, new), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    overview.build(self.root)
+                self.assertEqual(self.page.read_bytes(), before)
+
+    def test_tree_translations_must_link_the_same_records(self):
+        shutil.copytree(EXAMPLE, self.root, dirs_exist_ok=True)
+        translated = (EXAMPLE / "5-plan/README.md").read_text(encoding="utf-8")
+        for old, new in [("routes en M3", "routes en M4"), ("M4 · M3", "M4 · R2"),
+                         ("P1, E1, E3", "P1, E3")]:
+            self.index.write_text(translated.replace(old, new, 1), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Translations"):
+                overview.build(self.root)
 
     def test_multiple_attempts_can_feed_a_revised_plan(self):
         tail = """

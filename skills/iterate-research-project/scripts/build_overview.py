@@ -16,6 +16,44 @@ LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 TRIAL = re.compile(r"(Setting|Method|Main)(?: (S[1-9]\d*(?:/S[1-9]\d*)*))?")
 
 
+ROUTES = re.compile(r"^<!-- routes (en|zh-CN|ja) (\S+) -->\n(.*?)^<!-- /routes -->$", re.M | re.S)
+BRANCH = re.compile(r"[RM][1-9]\d*")
+
+
+def read_routes(body, nodes, focus):
+    """Keep method decomposition separate from the chronology of approvals and trials."""
+    records = {node["id"] for node in nodes}
+    branches = {}
+    lines = [line.strip() for line in body.splitlines() if line.strip()]
+    if not lines or len(lines) % 3:
+        raise ValueError("Each route or step needs a heading, a summary and a discussion question")
+    for i in range(0, len(lines), 3):
+        heading, summary, question = lines[i:i + 3]
+        if not heading.startswith("- ") or not question.startswith("> "):
+            raise ValueError(f"Check route entry: {heading}")
+        fields = heading[2:].split(" · ")
+        if len(fields) != 5:
+            raise ValueError(f"Expected ID, parent, title, status and references: {heading}")
+        key, parent, title, status, refs = fields
+        if not BRANCH.fullmatch(key) or key in branches or not title.strip() or not status.strip():
+            raise ValueError(f"Invalid or duplicate route or step: {key}")
+        if key.startswith("R"):
+            if parent not in records or not parent.startswith("I"):
+                raise ValueError(f"{key}: a complete route starts at an idea")
+        elif parent not in branches:
+            raise ValueError(f"{key}: a step belongs to a preceding route or step")
+        links = [ref.strip() for ref in refs.split(",")]
+        if len(set(links)) != len(links) or any(
+            ref not in records or not ref.startswith(("P", "E")) for ref in links
+        ):
+            raise ValueError(f"{key}: reference existing plans or attempts once each")
+        branches[key] = dict(id=key, parent=parent, title=title, status=status,
+                             refs=links, summary=summary, question=question[2:])
+    if focus != "-" and focus not in branches:
+        raise ValueError(f"Unknown route focus: {focus}")
+    return list(branches.values())
+
+
 def evidence(line, directory):
     """Validate paths without opening any linked document or reserved outcome."""
     links = LINK.findall(line)
@@ -100,14 +138,30 @@ def read_index(index):
                               nodes=list(nodes.values()))
     if not versions or len(versions) != raw.count("<!-- overview ") or len(versions) != raw.count("<!-- /overview -->"):
         raise ValueError("Check the overview markers in the plan index")
+    blocks = ROUTES.findall(raw)
+    if len(blocks) != raw.count("<!-- routes ") or len(blocks) != raw.count("<!-- /routes -->"):
+        raise ValueError("Check the route markers in the plan index")
+    for lang, focus, body in blocks:
+        if lang not in versions or "routes" in versions[lang]:
+            raise ValueError(f"Missing overview or duplicate routes for {lang}")
+        edition = versions[lang]
+        edition["routes"] = read_routes(body, edition["nodes"], focus)
+        edition["focus"] = focus
+
+    def route_signature(edition):
+        return (edition.get("focus"), tuple(
+            (r["id"], r["parent"], tuple(r["refs"])) for r in edition.get("routes", [])
+        ))
+
     # Optional translations must describe the same research path.
     def signature(node):
         return (node["id"], node["date"], tuple(node["parents"]), node["purpose"],
                 node["setting"], tuple(url for _, url in node["links"]))
 
-    shapes = {(v["current"], tuple(map(signature, v["nodes"]))) for v in versions.values()}
+    shapes = {(v["current"], tuple(map(signature, v["nodes"])), route_signature(v))
+              for v in versions.values()}
     if len(shapes) != 1:
-        raise ValueError("Translations disagree on nodes, dates, parents, purposes, settings or evidence")
+        raise ValueError("Translations disagree on routes, nodes, dates, parents, purposes, settings or evidence")
     return versions
 
 

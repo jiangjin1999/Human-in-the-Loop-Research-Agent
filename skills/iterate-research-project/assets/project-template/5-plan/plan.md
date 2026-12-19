@@ -33,6 +33,8 @@ If open, compare settings on pilot material. Alternate with method tests as need
 
 Explain the proposed mechanism, assumptions and constraints. Describe the inputs, operations, expected outputs and how to recognize a mistake before it affects the comparison. Specify when any withheld labels or outcomes may be opened.
 
+For each end-to-end route, describe how the idea leads to a testable result with the available data and resources. Give it its own steps. Split a step again if it has a separate uncertainty or checkpoint. Record the input, action, output, check and response to failure for each step. Attach repeated experiments to that step in the [method tree](README.md). Identify any shared tests and what distinguishes the routes.
+
 ### Choosing between methods, if needed
 
 Focus on one uncertain part. Skip this section when the method is clear.

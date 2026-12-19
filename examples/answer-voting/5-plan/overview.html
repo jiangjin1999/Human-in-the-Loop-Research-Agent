@@ -179,6 +179,48 @@ textarea { width:100%; resize:vertical; min-height:165px; height:min(34vh,320px)
   .buttons { gap:7px }
   .action { padding:9px 10px }
 }
+.views { display:flex; margin-bottom:17px; padding:4px; gap:4px; background:var(--canvas); border-radius:11px; border:1px solid var(--edge) }
+.views button { flex:1; padding:7px 9px; border-radius:8px; font-size:14px; line-height:1.45; background:none; border:1px solid transparent; color:var(--muted) }
+.views button[aria-pressed="true"] { background:var(--paper); border-color:var(--edge); color:var(--accent); font-weight:650; box-shadow:0 1px 3px #0d21460e }
+.tree,.limbs { list-style:none; margin:0; padding:0 0 0 26px }
+.tree { margin:-14px 0 2px }
+.tree li { position:relative; padding-top:11px }
+.tree li::before,.tree li::after { content:""; position:absolute; left:-16px; width:15px; border-left:1.5px solid var(--path); pointer-events:none }
+.tree li::before { top:0; height:35px; border-bottom:1.5px solid var(--path); border-bottom-left-radius:8px }
+.tree li:not(:last-child)::after { top:0; bottom:0 }
+.branch { display:flex; align-items:center; gap:6px; border:1px solid var(--edge); background:var(--paper); border-radius:11px; padding:0 9px; min-width:0 }
+.attempt { display:flex; align-items:center; flex-wrap:wrap; gap:4px 9px; padding:9px 12px; border:1px dashed var(--path); border-radius:9px; background:var(--paper); font-size:13px; min-height:42px }
+.attempt span:nth-child(2) { flex:1 1 90px }
+.attempt small { font-size:12px; color:var(--muted); margin-left:auto }
+.branch.chosen { border-color:var(--accent); background:var(--selected); box-shadow:0 0 0 1px var(--accent) }
+.branch a { flex:1; display:flex; align-items:center; flex-wrap:wrap; gap:5px 9px; padding:11px 2px; min-width:0; color:var(--ink) }
+.branch a:hover { color:var(--accent); text-decoration:none }
+.branch strong { flex:1 1 130px; font-size:14px; font-weight:620; line-height:1.5 }
+.branch.route strong { font-size:15px; font-weight:680 }
+.branch .state { font-size:12px; line-height:1.5; color:var(--muted) }
+.fold,.leaf { display:grid; place-items:center; flex:none; width:30px; height:32px; background:transparent; border:0; padding:0; color:var(--muted) }
+.fold:hover { color:var(--accent); background:var(--blue-bg) }
+.fold[aria-expanded="true"] svg { transform:rotate(90deg) }
+.leaf::after { content:""; width:6px; height:6px; border-radius:50%; background:var(--path) }
+[data-kind="M"] .tag { color:var(--green); background:var(--green-bg) }
+.trail { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; margin:4px 0 12px; color:var(--muted); font-size:13px; line-height:1.5 }
+.branch-links { display:grid; gap:5px; margin-top:8px }
+.branch-links a { display:flex; align-items:baseline; gap:7px; padding:7px 9px; background:var(--canvas); border-radius:7px; font-size:13px }
+.branch-links span { font-weight:650; flex:none }
+.branch-links small { font-size:12px; color:var(--muted); margin-left:auto }
+@media(max-width:640px) {
+  .tree,.limbs { padding-left:15px }
+  .tree .limbs .limbs .limbs .limbs { padding-left:5px }
+  .tree li::before,.tree li::after { left:-10px; width:9px }
+  .branch { padding:0 5px; gap:2px }
+  .branch a { gap:5px 7px }
+  .branch strong { flex-basis:110px }
+  .branch .state { font-size:11.5px }
+  .branch strong,.branch-links b,.attempt span { min-width:0; overflow-wrap:anywhere }
+  .views button { font-size:13px; padding:7px 3px }
+}
+.branch-links b { font-weight:500; flex:1 }
+
 @media print {
   header,.buttons,.back,.jump { display:none }
   .map,.detail { break-inside:avoid }
@@ -209,13 +251,19 @@ textarea { width:100%; resize:vertical; min-height:165px; height:min(34vh,320px)
   <div class="layout">
     <section class="map" id="map">
       <svg id="lines" aria-hidden="true"></svg>
+      <div class="views" id="views" hidden>
+        <button id="show-tree"></button>
+        <button id="show-history"></button>
+      </div>
       <h2 class="heading"><span class="step">1</span><span id="idea"></span></h2>
       <div class="group" id="ideas"></div>
+      <div id="history">
       <div class="columns">
         <h2 class="heading"><span class="step">2</span><span id="plans"></span></h2>
         <h2 class="heading"><span class="step">3</span><span id="experiments"></span></h2>
       </div>
       <div id="rounds"></div>
+      </div>
     </section>
     <section id="detail" class="detail" tabindex="-1" aria-live="polite"></section>
   </div>
@@ -227,7 +275,7 @@ textarea { width:100%; resize:vertical; min-height:165px; height:min(34vh,320px)
   <textarea id="draft" aria-labelledby="dialogTitle"></textarea>
   <div class="buttons"><button class="action" id="expand"></button><span id="feedback" role="status"></span><button class="action primary" id="copy"></button></div>
 </dialog>
-<script id="research-path" type="application/json">{"en":{"title":"Is voting on five answers worth it?","summary":"On 20 illustrative questions, voting fixed three mistakes and introduced two. One extra correct answer took five times as many responses.","current":"E3","nodes":[{"id":"I1","title":"Count gains and losses separately","date":"2026-07-01","parents":[],"status":"Agreed","purpose":"","setting":"","summary":"Earlier work covers voting. We want to see what changes on our own questions.","basis":"Five responses per question is the limit. An average can hide newly introduced mistakes.","result":"The researcher chose a local comparison of a known method.","table":[],"question":"Which changes would affect the decision to use voting?","links":[["Discussion","reviews/2026-07-01__idea.md"],["Prior work","../3-paper/paper-survey/README.md"]]},{"id":"P1","title":"Compare the same 20 questions","date":"2026-07-01","parents":["I1"],"status":"v1 agreed","purpose":"","setting":"","summary":"One answer against a vote of five.","basis":"Record paired outcomes and count both gains and regressions.","result":"Check for a unique winner first. Keep the key closed if the rule is unclear.","table":[],"question":"Do five votes always give a unique winner?","links":[["Original plan","reviews/2026-07-01__idea.md#plan-v1"]]},{"id":"E1","title":"A split vote on Q13","date":"2026-07-02","parents":["P1"],"status":"Paused","purpose":"Setting","setting":"S1","summary":"Two votes for A, two for B and one for C.","basis":"The plan assumed a single winner. One of the 20 vote lists has two leaders.","result":"Keep all answers. Leave the key closed and pause scoring until a rule is agreed.","table":[["Choice","A","B","C"],["Votes","2","2","1"]],"question":"Should voting always return a label or allow abstentions?","links":[["Review note","reviews/2026-07-02__split-vote.md"],["Votes","../0-projects/2026-07-02__pilot/answers.csv"]]},{"id":"P2","title":"Vary only the order","date":"2026-07-02","parents":["E1"],"status":"Pilot only","purpose":"","setting":"","summary":"Try two rules on four invented lists.","basis":"Take the earliest tied leader or require three votes and otherwise abstain.","result":"Test a split and a majority in two orders each. Reject order dependence. Keep both if the test cannot distinguish them. Main scoring waits.","table":[],"question":"Can these four lists reveal an order effect?","links":[["Small test","reviews/2026-07-02__split-vote.md#confirm-one-small-test"]]},{"id":"E2","title":"Order changed the winner","date":"2026-07-02","parents":["P2"],"status":"Checked","purpose":"Method","setting":"S1","summary":"Same split, different winner under the first rule.","basis":"Hold counts fixed and swap the order. A clear majority checks that both methods pick the winner.","result":"The first rule depends on order. The three-vote rule passed this check. Accuracy is still unknown.","table":[["Split","First tied","Three votes"],["2 / 2 / 1","A → B","Abstain twice"],["3 / 2","Both A","Both A"]],"question":"Is order independence worth occasionally abstaining?","links":[["Comparison","reviews/2026-07-02__split-vote.md#compare-the-candidates"],["Four lists","../0-projects/2026-07-02__pilot/order-check.csv"]]},{"id":"P3","title":"Require three votes","date":"2026-07-02","parents":["E2"],"status":"v2 agreed","purpose":"","setting":"","summary":"Keep all 20 and score abstentions as incorrect.","basis":"The researcher chose a strict majority. Count abstentions separately and keep the denominator fixed.","result":"Recheck the original votes before opening the key. Leave the four pilot lists out of the main results.","table":[],"question":"Why keep unanswered questions in the denominator?","links":[["Decision","reviews/2026-07-02__split-vote.md#confirm-the-main-experiment"],["Revised plan","plan.md"]]},{"id":"E3","title":"Check all 20 pairs","date":"2026-07-03","parents":["P3"],"status":"Reviewed","purpose":"Main","setting":"S2","summary":"Voting got one more right and introduced two errors.","basis":"Three answers improved and two got worse. One loss was a split vote and the other a wrong majority.","result":"The researcher accepted the local comparison. It cannot establish a general benefit. No expansion was authorized.","table":[["Method","Correct","Responses"],["Single","14 / 20","20"],["Vote","15 / 20","100"]],"question":"Is one more correct answer worth 80 extra responses?","links":[["Paired results","../0-projects/2026-07-02__pilot/README.md"],["Review","reviews/2026-07-03__pilot.md"]]}]},"zh-CN":{"title":"让模型答五次再投票，值得吗？","summary":"在 20 道示例题上，投票改对了 3 道，也把 2 道改错。多答对 1 道，使用的答案数是原来的 5 倍。","current":"E3","nodes":[{"id":"I1","title":"投票能纠正多少错误，又会引入多少新错误？","date":"2026-07-01","parents":[],"status":"已定题","purpose":"","setting":"","summary":"已有研究探索过多次采样。我们关心固定预算下逐题的得失。","basis":"每题最多生成五个答案。只比较平均正确率，可能漏掉本来答对却被改错的题。","result":"已有工作覆盖了投票思路。研究者决定只做这组题的对照，不主张提出了新方法。","table":[],"question":"哪些变化会影响我们是否采用投票？","links":[["定题讨论","reviews/2026-07-01__idea.md"],["已有工作","../3-paper/paper-survey/README.md"]]},{"id":"P1","title":"20 道题，两种答法","date":"2026-07-01","parents":["I1"],"status":"v1 已确认","purpose":"","setting":"","summary":"每题单答一次，另取五个答案投票。","basis":"在同一批 20 道题上比较。逐题记录两种方法的正误，分别统计改对和改错的题数。","result":"先检查是否都能选出唯一答案。出现歧义就暂停，未解决前不打开标准答案。","table":[],"question":"五张选票一定能选出唯一答案吗？","links":[["原计划 v1","reviews/2026-07-01__idea.md#plan-v1"]]},{"id":"E1","title":"第 13 题遇到平票","date":"2026-07-02","parents":["P1"],"status":"暂停计分","purpose":"Setting","setting":"S1","summary":"A、B 各得两票，C 得一票。","basis":"核对 20 组投票时发现，原方案假设最高票只有一个选项。","result":"保留全部选票，先讨论处理规则。此时没有打开答案，也没有给两种方法打分。","table":[["选项","A","B","C"],["得票","2","2","1"]],"question":"平票时必须给出答案，还是允许未答？","links":[["暂停记录","reviews/2026-07-02__split-vote.md"],["原始选票","../0-projects/2026-07-02__pilot/answers.csv"]]},{"id":"P2","title":"只改变选票顺序","date":"2026-07-02","parents":["E1"],"status":"小试获批","purpose":"","setting":"","summary":"先用四组虚构选票比较两种规则。","basis":"规则一在并列时取最早出现的选项。规则二要求至少三票，否则未答。","result":"一组平票、一组多数票，各试两种顺序。只要顺序改变答案，就排除该规则。若无法区分则保留两者，主实验仍暂停。","table":[],"question":"这四组输入够判断顺序有没有影响吗？","links":[["小试计划","reviews/2026-07-02__split-vote.md#confirm-one-small-test"]]},{"id":"E2","title":"调换顺序，答案变了","date":"2026-07-02","parents":["P2"],"status":"已核验","purpose":"Method","setting":"S1","summary":"票数不变，答案却从 A 变成 B。","basis":"只调换 A 和 B 的顺序。有三票支持同一个答案时，两种规则都能选出它。","result":"并列时取最先出现的答案，会受顺序影响，因此排除这条规则。三票规则通过了顺序检查，准确率还没有比较。","table":[["票型","平票取先出现的选项","至少三票"],["2 / 2 / 1","A → B","均未答"],["3 / 2","均选 A","均选 A"]],"question":"如果要求结果不受顺序影响，能接受有些题不作答吗？","links":[["小试结果","reviews/2026-07-02__split-vote.md#compare-the-candidates"],["四组选票","../0-projects/2026-07-02__pilot/order-check.csv"]]},{"id":"P3","title":"三票才作答，未答计错","date":"2026-07-02","parents":["E2"],"status":"v2 已确认","purpose":"","setting":"","summary":"保留全部 20 道题，另记未答数量。","basis":"研究者采纳三票规则。未答不删题，避免两个方法的分母不同。","result":"复用已收齐的选票，从投票规则检查继续。通过后才看答案，四组小试不进入正式结果。","table":[],"question":"为什么未答也要保留在分母里？","links":[["确认记录","reviews/2026-07-02__split-vote.md#confirm-the-main-experiment"],["新版计划","plan.md"]]},{"id":"E3","title":"核对 20 道题的得失","date":"2026-07-03","parents":["P3"],"status":"初步验证完成","purpose":"Main","setting":"S2","summary":"投票多答对 1 道，但引入了 2 个新错误。","basis":"两种方法各核对 20 道题。3 道由错转对，2 道由对转错，其中 1 道未答，1 道多数票选错。","result":"研究者接受本次对照。样本很小，不能据此断言投票普遍更好。未批准扩样。","table":[["方法","正确","使用答案"],["单次回答","14 / 20","20 份"],["五次投票","15 / 20","100 份"]],"question":"多用 80 个答案换来多答对 1 道，值不值得？","links":[["逐题结果","../0-projects/2026-07-02__pilot/README.md"],["验收记录","reviews/2026-07-03__pilot.md"]]}]},"ja":{"title":"5 回の回答で多数決を取る価値はあるか","summary":"架空の 20 問で、3 問が改善し 2 問が悪化しました。正解は 1 問増え、回答数は 5 倍になりました。","current":"E3","nodes":[{"id":"I1","title":"改善と悪化を別々に数える","date":"2026-07-01","parents":[],"status":"確定","purpose":"","setting":"","summary":"既存の投票手法を手元の問題で確かめます。","basis":"上限は 1 問につき 5 回です。平均では新たな誤りを見落とす可能性があります。","result":"先行研究を確認し、手法の新規性は主張せず、手元で比較する方針に合意しました。","table":[],"question":"どの変化が投票を採用する判断に影響しますか。","links":[["相談","reviews/2026-07-01__idea.md"],["先行研究","../3-paper/paper-survey/README.md"]]},{"id":"P1","title":"同じ 20 問で比べる","date":"2026-07-01","parents":["I1"],"status":"v1 承認","purpose":"","setting":"","summary":"1 回の回答と 5 票の結果を比較します。","basis":"各問で正誤を記録し、改善と悪化を数えます。","result":"まず答えが一つに決まるか確認し、曖昧な場合は正解を伏せたまま止めます。","table":[],"question":"5 票で必ず答えが一つに決まりますか。","links":[["当初の計画","reviews/2026-07-01__idea.md#plan-v1"]]},{"id":"E1","title":"13 問目で最多票が同数","date":"2026-07-02","parents":["P1"],"status":"採点保留","purpose":"Setting","setting":"S1","summary":"A と B が各 2 票、C が 1 票でした。","basis":"当初の計画では最多票の選択肢が一つに決まると想定していました。","result":"全回答を保存し、正解の確認と採点を保留しました。","table":[["選択肢","A","B","C"],["票数","2","2","1"]],"question":"必ず答えを出すべきですか。無回答も認めますか。","links":[["記録","reviews/2026-07-02__split-vote.md"],["投票列","../0-projects/2026-07-02__pilot/answers.csv"]]},{"id":"P2","title":"順番だけを変える","date":"2026-07-02","parents":["E1"],"status":"小実験のみ","purpose":"","setting":"","summary":"架空の 4 列で規則を比べます。","basis":"同数なら先に出た方を選ぶ規則と、3 票未満なら無回答とする規則を試します。","result":"同数と過半数の各例で順番を変え、答えが変わる規則を除きます。区別できなければ両方残し、採点は保留します。","table":[],"question":"この 4 列で順番の影響が分かりますか。","links":[["小実験の計画","reviews/2026-07-02__split-vote.md#confirm-one-small-test"]]},{"id":"E2","title":"順番で答えが変わった","date":"2026-07-02","parents":["P2"],"status":"確認済み","purpose":"Method","setting":"S1","summary":"票数は同じでも選択が A から B に変わりました。","basis":"票数を固定し順番を交換します。過半数が明らかな例でも確かめました。","result":"先に出た方を採る規則を除きます。3 票以上の規則はこの確認を通りました。正答率はまだ不明です。","table":[["票数","先に出た方","3 票以上"],["2 / 2 / 1","A → B","共に無回答"],["3 / 2","共に A","共に A"]],"question":"無回答が生じても順番に依存しない方がよいですか。","links":[["比較結果","reviews/2026-07-02__split-vote.md#compare-the-candidates"],["4 つの投票列","../0-projects/2026-07-02__pilot/order-check.csv"]]},{"id":"P3","title":"3 票以上で確定","date":"2026-07-02","parents":["E2"],"status":"v2 承認","purpose":"","setting":"","summary":"全 20 問を残し無回答は不正解とします。","basis":"研究者は過半数の規則を選びました。無回答は別に数え、分母を揃えます。","result":"元の投票を再確認してから正解を照合します。小実験の 4 列は集計から外します。","table":[],"question":"無回答も分母に含める理由は何ですか。","links":[["決定","reviews/2026-07-02__split-vote.md#confirm-the-main-experiment"],["改訂計画","plan.md"]]},{"id":"E3","title":"20 問の変化を確認","date":"2026-07-03","parents":["P3"],"status":"初期検証完了","purpose":"Main","setting":"S2","summary":"正解が 1 問増え、新たな誤りは 2 問でした。","basis":"3 問が改善しました。悪化した 2 問は無回答と多数決による誤答が 1 問ずつでした。","result":"研究者は今回の比較を承認しました。一般的な効果は不明で、拡大の承認はありません。","table":[["手法","正解","回答数"],["1 回","14 / 20","20"],["多数決","15 / 20","100"]],"question":"正解 1 問を増やすために回答を 80 回増やす価値はありますか。","links":[["問ごとの結果","../0-projects/2026-07-02__pilot/README.md"],["確認記録","reviews/2026-07-03__pilot.md"]]}]}}</script>
+<script id="research-path" type="application/json">{"en":{"title":"Is voting on five answers worth it?","summary":"On 20 illustrative questions, voting fixed three mistakes and introduced two. One extra correct answer took five times as many responses.","current":"E3","nodes":[{"id":"I1","title":"Count gains and losses separately","date":"2026-07-01","parents":[],"status":"Agreed","purpose":"","setting":"","summary":"Earlier work covers voting. We want to see what changes on our own questions.","basis":"Five responses per question is the limit. An average can hide newly introduced mistakes.","result":"The researcher chose a local comparison of a known method.","table":[],"question":"Which changes would affect the decision to use voting?","links":[["Discussion","reviews/2026-07-01__idea.md"],["Prior work","../3-paper/paper-survey/README.md"]]},{"id":"P1","title":"Compare the same 20 questions","date":"2026-07-01","parents":["I1"],"status":"v1 agreed","purpose":"","setting":"","summary":"One answer against a vote of five.","basis":"Record paired outcomes and count both gains and regressions.","result":"Check for a unique winner first. Keep the key closed if the rule is unclear.","table":[],"question":"Do five votes always give a unique winner?","links":[["Original plan","reviews/2026-07-01__idea.md#plan-v1"]]},{"id":"E1","title":"A split vote on Q13","date":"2026-07-02","parents":["P1"],"status":"Paused","purpose":"Setting","setting":"S1","summary":"Two votes for A, two for B and one for C.","basis":"The plan assumed a single winner. One of the 20 vote lists has two leaders.","result":"Keep all answers. Leave the key closed and pause scoring until a rule is agreed.","table":[["Choice","A","B","C"],["Votes","2","2","1"]],"question":"Should voting always return a label or allow abstentions?","links":[["Review note","reviews/2026-07-02__split-vote.md"],["Votes","../0-projects/2026-07-02__pilot/answers.csv"]]},{"id":"P2","title":"Vary only the order","date":"2026-07-02","parents":["E1"],"status":"Pilot only","purpose":"","setting":"","summary":"Try two rules on four invented lists.","basis":"Take the earliest tied leader or require three votes and otherwise abstain.","result":"Test a split and a majority in two orders each. Reject order dependence. Keep both if the test cannot distinguish them. Main scoring waits.","table":[],"question":"Can these four lists reveal an order effect?","links":[["Small test","reviews/2026-07-02__split-vote.md#confirm-one-small-test"]]},{"id":"E2","title":"Order changed the winner","date":"2026-07-02","parents":["P2"],"status":"Checked","purpose":"Method","setting":"S1","summary":"Same split, different winner under the first rule.","basis":"Hold counts fixed and swap the order. A clear majority checks that both methods pick the winner.","result":"The first rule depends on order. The three-vote rule passed this check. Accuracy is still unknown.","table":[["Split","First tied","Three votes"],["2 / 2 / 1","A → B","Abstain twice"],["3 / 2","Both A","Both A"]],"question":"Is order independence worth occasionally abstaining?","links":[["Comparison","reviews/2026-07-02__split-vote.md#compare-the-candidates"],["Four lists","../0-projects/2026-07-02__pilot/order-check.csv"]]},{"id":"P3","title":"Require three votes","date":"2026-07-02","parents":["E2"],"status":"v2 agreed","purpose":"","setting":"","summary":"Keep all 20 and score abstentions as incorrect.","basis":"The researcher chose a strict majority. Count abstentions separately and keep the denominator fixed.","result":"Recheck the original votes before opening the key. Leave the four pilot lists out of the main results.","table":[],"question":"Why keep unanswered questions in the denominator?","links":[["Decision","reviews/2026-07-02__split-vote.md#confirm-the-main-experiment"],["Revised plan","plan.md"]]},{"id":"E3","title":"Check all 20 pairs","date":"2026-07-03","parents":["P3"],"status":"Reviewed","purpose":"Main","setting":"S2","summary":"Voting got one more right and introduced two errors.","basis":"Three answers improved and two got worse. One loss was a split vote and the other a wrong majority.","result":"The researcher accepted the local comparison. It cannot establish a general benefit. No expansion was authorized.","table":[["Method","Correct","Responses"],["Single","14 / 20","20"],["Vote","15 / 20","100"]],"question":"Is one more correct answer worth 80 extra responses?","links":[["Paired results","../0-projects/2026-07-02__pilot/README.md"],["Review","reviews/2026-07-03__pilot.md"]]}],"routes":[{"id":"R1","parent":"I1","title":"Break ties by position","status":"Ruled out","refs":["P2","E2"],"summary":"Count the five votes and take the first tied leader. This always gives an answer, but moving one vote can change it.","question":"Why did order dependence rule this out?"},{"id":"M1","parent":"R1","title":"Check a reordered split","status":"Failed","refs":["P2","E2"],"summary":"The winner changed from A to B with the same counts. A clear majority stayed unchanged.","question":"What did the clear majority check?"},{"id":"R2","parent":"I1","title":"Require a majority","status":"Adopted for 20 questions","refs":["P2","P3","E3"],"summary":"Require three votes, allow an abstention and score every question. This route keeps the denominator fixed.","question":"When is an abstention acceptable?"},{"id":"M2","parent":"R2","title":"Check that order has no effect","status":"Checked","refs":["P2","E2"],"summary":"Both orders of the split gave no answer. Both orders of the control picked A.","question":"What can this small check tell us about accuracy?"},{"id":"M3","parent":"R2","title":"Evaluate all 20 pairs","status":"Reviewed","refs":["P3","E3"],"summary":"Use the original labels and report both gains and losses. An unanswered vote counts as wrong.","question":"Does the net gain justify five answers per question?"},{"id":"M4","parent":"M3","title":"Account for the split","status":"One abstention","refs":["P1","E1","E3"],"summary":"Q13 had no unique leader. It stayed in the comparison under the revised rule.","question":"How would dropping Q13 change the denominator?"}],"focus":"M3"},"zh-CN":{"title":"让模型答五次再投票，值得吗？","summary":"在 20 道示例题上，投票改对了 3 道，也把 2 道改错。多答对 1 道，使用的答案数是原来的 5 倍。","current":"E3","nodes":[{"id":"I1","title":"投票能纠正多少错误，又会引入多少新错误？","date":"2026-07-01","parents":[],"status":"已定题","purpose":"","setting":"","summary":"已有研究探索过多次采样。我们关心固定预算下逐题的得失。","basis":"每题最多生成五个答案。只比较平均正确率，可能漏掉本来答对却被改错的题。","result":"已有工作覆盖了投票思路。研究者决定只做这组题的对照，不主张提出了新方法。","table":[],"question":"哪些变化会影响我们是否采用投票？","links":[["定题讨论","reviews/2026-07-01__idea.md"],["已有工作","../3-paper/paper-survey/README.md"]]},{"id":"P1","title":"20 道题，两种答法","date":"2026-07-01","parents":["I1"],"status":"v1 已确认","purpose":"","setting":"","summary":"每题单答一次，另取五个答案投票。","basis":"在同一批 20 道题上比较。逐题记录两种方法的正误，分别统计改对和改错的题数。","result":"先检查是否都能选出唯一答案。出现歧义就暂停，未解决前不打开标准答案。","table":[],"question":"五张选票一定能选出唯一答案吗？","links":[["原计划 v1","reviews/2026-07-01__idea.md#plan-v1"]]},{"id":"E1","title":"第 13 题遇到平票","date":"2026-07-02","parents":["P1"],"status":"暂停计分","purpose":"Setting","setting":"S1","summary":"A、B 各得两票，C 得一票。","basis":"核对 20 组投票时发现，原方案假设最高票只有一个选项。","result":"保留全部选票，先讨论处理规则。此时没有打开答案，也没有给两种方法打分。","table":[["选项","A","B","C"],["得票","2","2","1"]],"question":"平票时必须给出答案，还是允许未答？","links":[["暂停记录","reviews/2026-07-02__split-vote.md"],["原始选票","../0-projects/2026-07-02__pilot/answers.csv"]]},{"id":"P2","title":"只改变选票顺序","date":"2026-07-02","parents":["E1"],"status":"小试获批","purpose":"","setting":"","summary":"先用四组虚构选票比较两种规则。","basis":"规则一在并列时取最早出现的选项。规则二要求至少三票，否则未答。","result":"一组平票、一组多数票，各试两种顺序。只要顺序改变答案，就排除该规则。若无法区分则保留两者，主实验仍暂停。","table":[],"question":"这四组输入够判断顺序有没有影响吗？","links":[["小试计划","reviews/2026-07-02__split-vote.md#confirm-one-small-test"]]},{"id":"E2","title":"调换顺序，答案变了","date":"2026-07-02","parents":["P2"],"status":"已核验","purpose":"Method","setting":"S1","summary":"票数不变，答案却从 A 变成 B。","basis":"只调换 A 和 B 的顺序。有三票支持同一个答案时，两种规则都能选出它。","result":"并列时取最先出现的答案，会受顺序影响，因此排除这条规则。三票规则通过了顺序检查，准确率还没有比较。","table":[["票型","平票取先出现的选项","至少三票"],["2 / 2 / 1","A → B","均未答"],["3 / 2","均选 A","均选 A"]],"question":"如果要求结果不受顺序影响，能接受有些题不作答吗？","links":[["小试结果","reviews/2026-07-02__split-vote.md#compare-the-candidates"],["四组选票","../0-projects/2026-07-02__pilot/order-check.csv"]]},{"id":"P3","title":"三票才作答，未答计错","date":"2026-07-02","parents":["E2"],"status":"v2 已确认","purpose":"","setting":"","summary":"保留全部 20 道题，另记未答数量。","basis":"研究者采纳三票规则。未答不删题，避免两个方法的分母不同。","result":"复用已收齐的选票，从投票规则检查继续。通过后才看答案，四组小试不进入正式结果。","table":[],"question":"为什么未答也要保留在分母里？","links":[["确认记录","reviews/2026-07-02__split-vote.md#confirm-the-main-experiment"],["新版计划","plan.md"]]},{"id":"E3","title":"核对 20 道题的得失","date":"2026-07-03","parents":["P3"],"status":"初步验证完成","purpose":"Main","setting":"S2","summary":"投票多答对 1 道，但引入了 2 个新错误。","basis":"两种方法各核对 20 道题。3 道由错转对，2 道由对转错，其中 1 道未答，1 道多数票选错。","result":"研究者接受本次对照。样本很小，不能据此断言投票普遍更好。未批准扩样。","table":[["方法","正确","使用答案"],["单次回答","14 / 20","20 份"],["五次投票","15 / 20","100 份"]],"question":"多用 80 个答案换来多答对 1 道，值不值得？","links":[["逐题结果","../0-projects/2026-07-02__pilot/README.md"],["验收记录","reviews/2026-07-03__pilot.md"]]}],"routes":[{"id":"R1","parent":"I1","title":"并列时按出现顺序选择","status":"已排除","refs":["P2","E2"],"summary":"统计五票，并列时选最先出现的答案。每题都有回答，但同样的票数可能选出不同答案。","question":"为什么顺序会影响这条路线的取舍？"},{"id":"M1","parent":"R1","title":"交换平票选项的顺序","status":"未通过","refs":["P2","E2"],"summary":"票数相同，胜者从 A 变成 B。有明确多数时，交换顺序不影响结果。","question":"有明确多数的例子起什么作用？"},{"id":"R2","parent":"I1","title":"至少三票才作答","status":"限本次 20 题","refs":["P2","P3","E3"],"summary":"五票中至少三票一致才作答。未答计错，全部问题都保留。","question":"什么情况下可以接受未答？"},{"id":"M2","parent":"R2","title":"核对顺序是否影响结果","status":"已核验","refs":["P2","E2"],"summary":"平票的两种顺序都未作答，有明确多数时两次均选 A。","question":"这次小试能否说明准确率提高？"},{"id":"M3","parent":"R2","title":"核对全部 20 题的得失","status":"已审阅","refs":["P3","E3"],"summary":"复用原答案，分别看改对和改错的题目。未答仍计入分母。","question":"每题回答五次，换来净多答对一题，值得吗？"},{"id":"M4","parent":"M3","title":"单独核对平票题","status":"一题未答","refs":["P1","E1","E3"],"summary":"第 13 题没有唯一胜者。按照修订后的计分规则，这题仍留在比较里。","question":"如果删掉这道题，分母会怎样变化？"}],"focus":"M3"},"ja":{"title":"5 回の回答で多数決を取る価値はあるか","summary":"架空の 20 問で、3 問が改善し 2 問が悪化しました。正解は 1 問増え、回答数は 5 倍になりました。","current":"E3","nodes":[{"id":"I1","title":"改善と悪化を別々に数える","date":"2026-07-01","parents":[],"status":"確定","purpose":"","setting":"","summary":"既存の投票手法を手元の問題で確かめます。","basis":"上限は 1 問につき 5 回です。平均では新たな誤りを見落とす可能性があります。","result":"先行研究を確認し、手法の新規性は主張せず、手元で比較する方針に合意しました。","table":[],"question":"どの変化が投票を採用する判断に影響しますか。","links":[["相談","reviews/2026-07-01__idea.md"],["先行研究","../3-paper/paper-survey/README.md"]]},{"id":"P1","title":"同じ 20 問で比べる","date":"2026-07-01","parents":["I1"],"status":"v1 承認","purpose":"","setting":"","summary":"1 回の回答と 5 票の結果を比較します。","basis":"各問で正誤を記録し、改善と悪化を数えます。","result":"まず答えが一つに決まるか確認し、曖昧な場合は正解を伏せたまま止めます。","table":[],"question":"5 票で必ず答えが一つに決まりますか。","links":[["当初の計画","reviews/2026-07-01__idea.md#plan-v1"]]},{"id":"E1","title":"13 問目で最多票が同数","date":"2026-07-02","parents":["P1"],"status":"採点保留","purpose":"Setting","setting":"S1","summary":"A と B が各 2 票、C が 1 票でした。","basis":"当初の計画では最多票の選択肢が一つに決まると想定していました。","result":"全回答を保存し、正解の確認と採点を保留しました。","table":[["選択肢","A","B","C"],["票数","2","2","1"]],"question":"必ず答えを出すべきですか。無回答も認めますか。","links":[["記録","reviews/2026-07-02__split-vote.md"],["投票列","../0-projects/2026-07-02__pilot/answers.csv"]]},{"id":"P2","title":"順番だけを変える","date":"2026-07-02","parents":["E1"],"status":"小実験のみ","purpose":"","setting":"","summary":"架空の 4 列で規則を比べます。","basis":"同数なら先に出た方を選ぶ規則と、3 票未満なら無回答とする規則を試します。","result":"同数と過半数の各例で順番を変え、答えが変わる規則を除きます。区別できなければ両方残し、採点は保留します。","table":[],"question":"この 4 列で順番の影響が分かりますか。","links":[["小実験の計画","reviews/2026-07-02__split-vote.md#confirm-one-small-test"]]},{"id":"E2","title":"順番で答えが変わった","date":"2026-07-02","parents":["P2"],"status":"確認済み","purpose":"Method","setting":"S1","summary":"票数は同じでも選択が A から B に変わりました。","basis":"票数を固定し順番を交換します。過半数が明らかな例でも確かめました。","result":"先に出た方を採る規則を除きます。3 票以上の規則はこの確認を通りました。正答率はまだ不明です。","table":[["票数","先に出た方","3 票以上"],["2 / 2 / 1","A → B","共に無回答"],["3 / 2","共に A","共に A"]],"question":"無回答が生じても順番に依存しない方がよいですか。","links":[["比較結果","reviews/2026-07-02__split-vote.md#compare-the-candidates"],["4 つの投票列","../0-projects/2026-07-02__pilot/order-check.csv"]]},{"id":"P3","title":"3 票以上で確定","date":"2026-07-02","parents":["E2"],"status":"v2 承認","purpose":"","setting":"","summary":"全 20 問を残し無回答は不正解とします。","basis":"研究者は過半数の規則を選びました。無回答は別に数え、分母を揃えます。","result":"元の投票を再確認してから正解を照合します。小実験の 4 列は集計から外します。","table":[],"question":"無回答も分母に含める理由は何ですか。","links":[["決定","reviews/2026-07-02__split-vote.md#confirm-the-main-experiment"],["改訂計画","plan.md"]]},{"id":"E3","title":"20 問の変化を確認","date":"2026-07-03","parents":["P3"],"status":"初期検証完了","purpose":"Main","setting":"S2","summary":"正解が 1 問増え、新たな誤りは 2 問でした。","basis":"3 問が改善しました。悪化した 2 問は無回答と多数決による誤答が 1 問ずつでした。","result":"研究者は今回の比較を承認しました。一般的な効果は不明で、拡大の承認はありません。","table":[["手法","正解","回答数"],["1 回","14 / 20","20"],["多数決","15 / 20","100"]],"question":"正解 1 問を増やすために回答を 80 回増やす価値はありますか。","links":[["問ごとの結果","../0-projects/2026-07-02__pilot/README.md"],["確認記録","reviews/2026-07-03__pilot.md"]]}],"routes":[{"id":"R1","parent":"I1","title":"同票なら先に現れた答えを採用","status":"不採用","refs":["P2","E2"],"summary":"5 票を集計し、同票なら先の答えを選ぶ。必ず答えは出るが、票数が同じでも順序で結果が変わる。","question":"順序への依存が問題になるのはなぜですか。"},{"id":"M1","parent":"R1","title":"同票の並び順を変える","status":"未達","refs":["P2","E2"],"summary":"票数は同じでも A から B に変わった。過半数のある例は変わらなかった。","question":"過半数のある例は何の確認に役立ちましたか。"},{"id":"R2","parent":"I1","title":"3 票以上で回答する","status":"20 問で採用","refs":["P2","P3","E3"],"summary":"5 票のうち 3 票以上が一致したら回答する。無回答は不正解とし、全問を残す。","question":"どのような場合に無回答を許容できますか。"},{"id":"M2","parent":"R2","title":"順序の影響を確認する","status":"検証済み","refs":["P2","E2"],"summary":"同票ではどちらの順序でも無回答になり、過半数のある例ではどちらも A だった。","question":"この小実験で正解率の改善を判断できますか。"},{"id":"M3","parent":"R2","title":"全 20 問で改善と悪化を確認する","status":"確認済み","refs":["P3","E3"],"summary":"元の回答を再利用し、改善と悪化を分けて数えた。無回答も分母に含めた。","question":"各問に 5 回答えて正解が 1 問増えることに価値はありますか。"},{"id":"M4","parent":"M3","title":"同票の問題を個別に見る","status":"無回答 1 問","refs":["P1","E1","E3"],"summary":"第 13 問は首位が並んだ。改訂した採点規則で比較に残した。","question":"この問題を外すと分母はどう変わりますか。"}],"focus":"M3"}}</script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -244,6 +292,7 @@ const mobile = matchMedia("(max-width:940px)");
 const text = {
   "zh-CN":{
     purpose:{Setting:"实验设置",Method:"方法探索",Main:"主要实验"},
+    routes:"技术路线",history:"计划与实验",focus:"关注",steps:"下一级环节",records:"计划与实验证据",toggle:"展开或折叠",
     brand:"研究总览",plan:"总计划",progress:"进展",milestones:"关键决定",idea:"研究问题",plans:"计划与选择",experiments:"尝试与结果",
     current:"当前",locate:"定位当前节点",updated:"更新于",back:"返回研究路径",context:"讨论这个节点",quote:"复制引用",
     dialogTitle:"准备讨论",notice:"可先修改内容，再粘贴到对话里。这里不会发送消息，也不会更改计划。",
@@ -256,6 +305,7 @@ const text = {
   },
   en:{
     purpose:{Setting:"Setting",Method:"Method",Main:"Main"},
+    routes:"Method tree",history:"Plans & tests",focus:"Focus",steps:"Steps",records:"Plans and evidence",toggle:"Expand or collapse",
     brand:"Research overview",plan:"Plan",progress:"Progress",milestones:"Decisions",idea:"Research question",plans:"Plans & choices",experiments:"Tests & results",
     current:"Current",locate:"Current node",updated:"Updated",back:"Back to the path",context:"Discuss this node",quote:"Copy reference",
     dialogTitle:"Prepare a discussion",notice:"Edit the text and paste it into your conversation. This page cannot send messages or change the plan.",
@@ -268,6 +318,7 @@ const text = {
   },
   ja:{
     purpose:{Setting:"実験設定",Method:"手法の検証",Main:"主要実験"},
+    routes:"手法のツリー",history:"計画と実験",focus:"注目",steps:"次の工程",records:"計画と検証記録",toggle:"開閉",
     brand:"研究の全体像",plan:"計画",progress:"進捗",milestones:"主な決定",idea:"研究の問い",plans:"計画と選択",experiments:"試行と結果",
     current:"現在",locate:"現在の項目",updated:"更新",back:"流れに戻る",context:"この項目を相談",quote:"参照をコピー",
     dialogTitle:"相談内容を準備",notice:"編集してから会話に貼り付けてください。ここでは送信や計画の変更は行いません。",
@@ -379,7 +430,95 @@ if (Object.keys(versions).length > 1) {
 const plans = nodes.filter(n => n.id.startsWith("P"));
 const ideas = nodes.filter(n => n.id.startsWith("I"));
 const empty = t => el("div","placeholder",t);
-for (const idea of ideas) $("ideas").append(card(idea));
+const routes = model.routes || [];
+const routeById = new Map(routes.map(r => [r.id, r]));
+const branchChildren = id => routes.filter(r => r.parent === id);
+function ancestors(n) {
+  const chain = [];
+  for (let parent = n.parent; parent;) {
+    const record = routeById.get(parent) || byId.get(parent);
+    chain.unshift(record);
+    parent = record.parent;
+  }
+  return chain;
+}
+function unfold(id, open) {
+  const button = $("fold-"+id);
+  if (!button) return;
+  button.setAttribute("aria-expanded",String(open));
+  $("limbs-"+id).hidden = !open;
+}
+function branchRow(n) {
+  const parts = branchChildren(n.id);
+  const attempts = n.id.startsWith("M") ? n.refs.filter(id => id.startsWith("E")) : [];
+  const li = el("li");
+  const row = el("div","branch"+(n.id.startsWith("R") ? " route" : ""));
+  row.dataset.kind = n.id[0];
+  const item = link("","#"+n.id);
+  item.id = "node-"+n.id;
+  item.append(el("span","tag",n.id),el("strong","",n.title),el("span","state",n.status));
+  if (n.id === model.focus) item.append(el("span","live",text.focus));
+  li.append(row);
+  if (parts.length || attempts.length) {
+    const button = action("","next",() => unfold(n.id,group.hidden),"fold");
+    const group = el("ol","limbs");
+    group.id = "limbs-"+n.id;
+    group.hidden = true;
+    button.id = "fold-"+n.id;
+    button.setAttribute("aria-label",text.toggle+" · "+n.title);
+    button.setAttribute("aria-controls",group.id);
+    button.setAttribute("aria-expanded","false");
+    row.append(button);
+    for (const child of parts) group.append(branchRow(child));
+    for (const id of attempts) {
+      const trial = byId.get(id);
+      const leaf = el("li");
+      const a = link("","#"+id);
+      a.className = "attempt";
+      a.dataset.kind = "E";
+      a.append(el("span","tag",id),el("span","",trial.title),el("small","",trial.status));
+      leaf.append(a);
+      group.append(leaf);
+    }
+    li.append(group);
+  } else row.append(el("span","leaf"));
+  row.append(item);
+  return li;
+}
+let lastBranch = routeById.get(model.focus);
+let lastRecord = model.current;
+$("views").hidden = !routes.length;
+$("show-tree").textContent = text.routes;
+$("show-history").textContent = text.history;
+let switchingView = false;
+function switchView(key) {
+  switchingView = true;
+  go(key);
+}
+$("show-tree").onclick = () => switchView(lastBranch?.id || routes[0].id);
+$("show-history").onclick = () => switchView(lastRecord);
+for (const idea of ideas) {
+  $("ideas").append(card(idea));
+  const options = branchChildren(idea.id);
+  if (options.length) {
+    const list = el("ol","tree");
+    list.setAttribute("aria-label",idea.title);
+    for (const route of options) list.append(branchRow(route));
+    $("ideas").append(list);
+  }
+}
+function chooseView(node) {
+  const tree = Boolean(node?.parent);
+  $("history").hidden = tree;
+  $("lines").toggleAttribute("hidden",tree);
+  $("show-tree").setAttribute("aria-pressed",String(tree));
+  $("show-history").setAttribute("aria-pressed",String(!tree));
+  for (const list of document.querySelectorAll(".tree")) list.hidden = !tree;
+  if (tree) {
+    lastBranch = node;
+    for (const record of [...ancestors(node),node]) unfold(record.id,true);
+  } else if (node) lastRecord = node.id;
+}
 if (!ideas.length) $("ideas").append(empty(text.empty[0]));
 for (const plan of plans) {
   const row = el("div","round");
@@ -408,6 +547,7 @@ if (nodes.length) {
 // Route the paired tests and the return to the next plan in the gutters.
 // Nonadjacent links are listed in the detail, never drawn across other cards.
 function draw() {
+  if ($("history").hidden) return;
   const canvas = $("lines"), box = canvas.getBoundingClientRect();
   canvas.replaceChildren();
   function rect(id) {
@@ -448,13 +588,21 @@ const nodeRef = n => [n.id,trialLabel(n),n.title].filter(Boolean).join(" · ");
 function discussion(n) {
   const current = byId.get(model.current);
   const lines = [model.title];
+  if (n.parent) {
+    const route = ancestors(n).slice(1);
+    if (route.length) lines.push(route.map(nodeRef).join(" → "));
+  }
   if (current !== n) lines.push(text.currentStatus+" · "+nodeRef(current));
   lines.push(nodeRef(n)+" · "+n.status,n.summary,"",
-    (current === n ? text.ask : text.past)+" · "+n.question,text.prompt,
+    (current === n || n.parent ? text.ask : text.past)+" · "+n.question,text.prompt,
     "5-plan/overview.html#"+n.id);
   return lines.join("\n");
 }
 function details(n) {
+  if (n.parent) {
+    return [...n.refs.map(key => byId.get(key)),...branchChildren(n.id)]
+      .map(r => nodeRef(r)+" — "+r.summary).join("\n");
+  }
   const lines = [n.date,n.basis,n.result];
   if (n.table.length) lines.push(...n.table.map(row => row.join(" | ")));
   for (const key of n.parents) {
@@ -520,6 +668,28 @@ $("copy").onclick = async () => {
 };
 $("draft").oninput = () => { $("feedback").textContent = ""; };
 $("close").onclick = () => box.close();
+function showLinks(title, items) {
+  if (!items.length) return;
+  const list = el("div","branch-links");
+  panel.append(el("h3","",title),list);
+  for (const item of items) {
+    const a = link("","#"+item.id);
+    a.append(el("span","",item.id),el("b","",item.title),el("small","",item.status));
+    list.append(a);
+  }
+}
+function fillBranch(n) {
+  const trail = el("div","trail");
+  for (const parent of ancestors(n)) {
+    trail.append(link(nodeRef(parent),"#"+parent.id),icon("next"));
+  }
+  trail.append(el("b","",n.id));
+  panel.append(trail,label(n),el("h2","",n.title),el("p","lead",n.summary));
+  showLinks(text.steps,branchChildren(n.id));
+  showLinks(text.records,n.refs.map(id => byId.get(id)));
+  showQuestion(n);
+}
+
 function fill(n) {
   panel.replaceChildren();
   if (!n) {
@@ -531,12 +701,15 @@ function fill(n) {
   panel.dataset.kind = kind;
   const back = action(text.back,"back",() => {
     const item = $("node-"+n.id);
+    chooseView(n);
     item.scrollIntoView({block:"center"});
     item.focus({preventScroll:true});
   },"back");
+  panel.append(back);
+  if (n.parent) return fillBranch(n);
   const meta = el("div","meta");
   meta.append(label(n),el("time","",n.date));
-  panel.append(back,meta,el("h2","",n.title),el("p","lead",n.summary));
+  panel.append(meta,el("h2","",n.title),el("p","lead",n.summary));
   if (n.table.length) {
     const table = el("table");
     table.setAttribute("aria-label",n.title);
@@ -565,8 +738,23 @@ function fill(n) {
     next.forEach(relation);
     panel.append(row);
   }
+  const linked = routes.filter(r => r.parent === n.id || r.refs.includes(n.id));
+  if (linked.length) {
+    const row = el("div","relations");
+    row.append(el("span","",text.routes));
+    for (const other of linked) {
+      const a = link(other.id,"#"+other.id);
+      a.title = nodeRef(other);
+      a.setAttribute("aria-label",a.title);
+      row.append(a);
+    }
+    panel.append(row);
+  }
+  showQuestion(n);
+}
+function showQuestion(n) {
   const ask = el("div","ask"), buttons = el("div","buttons");
-  const header = el("h3","",n.id === model.current ? text.ask : text.past);
+  const header = el("h3","",n.id === model.current || n.parent ? text.ask : text.past);
   header.prepend(icon("chat"));
   const reference = action(text.quote,"copy",async () => {
     const value = nodeRef(n)+" · 5-plan/overview.html#"+n.id;
@@ -580,13 +768,26 @@ function fill(n) {
 }
 
 function select(reveal) {
-  const n = byId.get(location.hash.slice(1)) || byId.get(model.current);
-  if (selected) $("node-"+selected).removeAttribute("aria-current");
+  const key = location.hash.slice(1);
+  const n = byId.get(key) || routeById.get(key) || routeById.get(model.focus) || byId.get(model.current);
+  chooseView(n);
+  if (selected) {
+    const prev = $("node-"+selected);
+    prev.removeAttribute("aria-current");
+    prev.parentNode.classList.remove("chosen");
+  }
   selected = n?.id;
   const item = n && $("node-"+selected);
-  if (item) item.setAttribute("aria-current","true");
+  if (item) {
+    item.setAttribute("aria-current","true");
+    if (n.parent) item.parentNode.classList.add("chosen");
+  }
   fill(n);
   draw();
+  if (switchingView) {
+    switchingView = false;
+    return;
+  }
   if (!item || !reveal) return;
   if (mobile.matches) {
     panel.scrollIntoView({block:"start"});
@@ -610,7 +811,7 @@ document.addEventListener("click", event => {
 });
 window.addEventListener("hashchange",() => select(true));
 new ResizeObserver(draw).observe($("map"));
-select(byId.has(location.hash.slice(1)));
+select(byId.has(location.hash.slice(1)) || routeById.has(location.hash.slice(1)));
 </script>
 </body>
 </html>

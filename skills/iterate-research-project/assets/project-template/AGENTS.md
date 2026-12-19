@@ -25,6 +25,10 @@ Before the main comparison, show evidence and limits, then record the researcher
 
 When several methods are plausible, keep them open. Find a case where they predict different outcomes and propose a cheap test under the same conditions. Agree on the budget, stopping point and how to interpret each outcome, including an inconclusive one. A researcher can approve just this test. Break agreed work into steps. Tie each review to a method check, evidence, decision, reminder and work that waits. Record the version and scope.
 
+**Organize methods by complete technical route.** Starting from the idea, use the available evidence, data, dependencies and resources to propose end-to-end approaches. For each one, decide which steps are needed, their inputs and outputs, checks and stopping conditions. Subdivide a step where useful. Different routes can have different sequences and depths. One sound route is enough.
+
+Keep repeated attempts under the same step with distinct experiment IDs, settings, outcomes and reasons for the decision. Retain failed branches. Give a different core mechanism its own route. Reference shared evidence once per relevant branch. Connect the tree to actual plans and attempts in the [index](5-plan/README.md). Discuss only the current choice. Decomposing the method grants no permission to run it.
+
 ## 3. Execute and validate
 
 Work within the confirmed scope. After a small test, record what it ruled out, which alternatives remain and why. Follow any preapproved next step or return to stage 2. A small test alone cannot authorize or replace the main experiment. Check the method as it runs. If a design problem arises, pause affected steps, preserve evidence and return to stage 2. Draft the change, impact and restart point in `5-plan/reviews/`. After the researcher confirms the revised plan, record it and resume from the first affected step. Recover routine interruptions under the unchanged plan when safe.
@@ -39,7 +43,7 @@ Work through the next agreed step and verify it against its acceptance criteria.
 
 ## Discuss a specific node
 
-Use `5-plan/overview.html` when available. Cite the title and stable ID of the question (I), plan (P) or experiment (E) under discussion. Explain what prompted the attempt, what it established and what decision it changes. When revisiting an old node, distinguish it from the current decision. A discussion draft is never approval.
+Use `5-plan/overview.html` when available. Cite the title and stable ID of the question (I), route (R), step (M), plan (P) or experiment (E) under discussion. Explain what prompted the attempt, what it established and what decision it changes. When revisiting an old node, distinguish it from the current decision. A discussion draft is never approval.
 
 After updating the source records, summarize meaningful nodes in the [plan index](5-plan/README.md). Link each attempt to its plan and each revision to the evidence that prompted it. Preserve all IDs and move the current marker to the decision that needs attention. For projects using this view, follow the installed `iterate-research-project` skill's overview guide to run `scripts/build_overview.py` with the project root, then verify with `--check`. Keep local discussion details out of public copies.
 

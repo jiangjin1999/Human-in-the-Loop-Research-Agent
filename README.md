@@ -68,6 +68,8 @@ before we choose a rule for the main experiment.
 
 Open the [example overview](./examples/answer-voting/5-plan/overview.html) locally. Each **I** identifies a question, **P** a plan or revision, and **E** an attempt with its outcome. Dashed arrows lead from results to revised plans.
 
+Open **Method tree** to see the complete routes (**R**) from the idea. Codex uses the data, available resources and early findings to decide which steps (**M**) each route needs. Expand a step to see its attempts. In the example, the same order test **E2** rules out **R1** and lets **R2** proceed to scoring. Switch to **Plans & tests** for the full history.
+
 After a break, Codex briefly connects the research goal and last decision to the current finding. You can confirm related settings together. When methods compete, discuss one choice at a time.
 
 > “Back to E2. Why did changing the vote order affect our choice of method?”
